@@ -160,7 +160,7 @@ nav button svg{transition:transform .15s}
 nav button[aria-current=page] svg{width:44px;height:30px;padding:4px 10px;border-radius:12px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),0 5px 10px -5px var(--c2)}
 nav button[data-k=hoy]{--c1:var(--g1-hoy);--c2:var(--g2-hoy)}nav button[data-k=prac]{--c1:var(--g1-prac);--c2:var(--g2-prac)}nav button[data-k=mem]{--c1:var(--g1-mem);--c2:var(--g2-mem)}nav button[data-k=estr]{--c1:var(--g1-estr);--c2:var(--g2-estr)}nav button[data-k=av]{--c1:var(--g1-av);--c2:var(--g2-av)}
 @media (min-width:1000px){.band{border-radius:0 0 0 32px}nav button[aria-current=page] svg{width:40px;height:40px;padding:8px}}
-.tile svg,.go svg{width:44px;height:44px;padding:10px}nav button{font-size:.72rem}@media (min-width:1000px){nav button{font-size:.95rem}.tile svg,.go svg{width:46px;height:46px}h1{font-size:2.6rem}.band .num{font-size:2.2rem}}.clue{font-size:1.1rem;font-weight:600;background:var(--redt);border-radius:12px;padding:12px 14px;margin:8px 0 12px}textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.refl{border-left:5px solid var(--g2)}.got{margin-top:14px}.got li{margin:.4em 0}.shake{animation:shk .35s}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.chips button[aria-pressed=true]{opacity:.6}.recall{padding-left:1.4em}.recall li{margin:8px 0}.recall input.iok{border-color:var(--ok);background:var(--okb)}.recall input.ino{border-color:var(--no);background:var(--nob)}.fix{display:block;color:var(--no);font-weight:700;margin-top:2px}</style>
+.tile svg,.go svg{width:44px;height:44px;padding:10px}nav button{font-size:.72rem}@media (min-width:1000px){nav button{font-size:.95rem}.tile svg,.go svg{width:46px;height:46px}h1{font-size:2.6rem}.band .num{font-size:2.2rem}}.clue{font-size:1.1rem;font-weight:600;background:var(--redt);border-radius:12px;padding:12px 14px;margin:8px 0 12px}textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.refl{border-left:5px solid var(--g2)}.got{margin-top:14px}.got li{margin:.4em 0}.shake{animation:shk .35s}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.chips button[aria-pressed=true]{opacity:.6}.recall{padding-left:1.4em}.recall li{margin:8px 0}.recall input.iok{border-color:var(--ok);background:var(--okb)}.recall input.ino{border-color:var(--no);background:var(--nob)}.fix{display:block;color:var(--no);font-weight:700;margin-top:2px}.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lead);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:20;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media (max-width:999px){h1{font-size:1.75rem}.band{padding-top:14px;padding-bottom:18px}.band .num{font-size:1.6rem}.go{padding:13px 14px}.card{padding:14px}h2{font-size:1.3rem;margin-top:24px}.qtxt{font-size:1.02rem}}</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -239,7 +239,7 @@ const HOST_THEME=document.documentElement.dataset.theme||"";
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
 function applyTheme(){const t=L.get("nb_theme","auto"),r=document.documentElement;if(t==="auto"){if(HOST_THEME)r.dataset.theme=HOST_THEME;else delete r.dataset.theme}else r.dataset.theme=t;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=isDark()?"#121318":"#1f5fbf"}
 function setNav(){const br=el("div","brand");br.append(el("strong",null,"Práctica para el nombramiento"),el("small",null,"Primaria · Minedu"));navEl.replaceChildren(br,...[["hoy","Hoy"],["prac","Practicar"],["mem","Memoriza"],["estr","Estrategias"],["av","Avance"]].map(([k,n])=>{const b=btn(null,null,()=>{tab=k;render()});b.dataset.k=k;b.append(icon(k),el("span",null,n));if(tab===k)b.setAttribute("aria-current","page");return b}))}
-function render(){ttsStop();document.body.dataset.sec=tab;clearInterval(timer);S=null;document.body.classList.remove("focus");setNav();({hoy,prac,mem,estr,av})[tab]();scrollTop()}
+function render(){ttsStop();document.body.dataset.sec=tab;clearInterval(timer);S=null;document.body.classList.remove("focus");setNav();({hoy,prac,mem,estr,av})[tab]();mark("t:"+tab);scrollTop()}
 /* ---------- datos de estudio ---------- */
 function grade(q,ok,sure,ms){
   const s=SR[q.id]||{b:0,d:0,n:0,k:0,l:0,u:0,t:0,c:0};const k=day();
@@ -314,6 +314,7 @@ function prac(){
 }
 function strat(k,open){const t=k==="retro"?RETRO:T[k],w=el("div","strat");if(t.d)w.append(el("p",null,t.d));const ol=el("ol");t.p.forEach(x=>ol.append(el("li",null,x)));w.append(ol);const o=el("p","ojo");o.append(el("strong",null,"Ojo: "),document.createTextNode(t.o));w.append(o);if(t.f){const f=el("p","fast");f.append(el("strong",null,"Para ir rápido: "),document.createTextNode(t.f));w.append(f)}w.prepend(spk("Escuchar",()=>stratText(k)));return w}
 function typePage(k){
+  mark("type:"+k);
   document.body.classList.remove("focus");const t=k==="retro"?RETRO:T[k],qs=k==="retro"?Q.filter(q=>q.r):Q.filter(q=>q.s===k),x=k==="retro"?null:typeStats(k);
   setTop(band(t.n,k==="retro"?"Pedagogía, en todas las áreas":AREA[t.a]));
   const c=el("section","card");c.append(el("h3",null,"Cómo resolverla"),strat(k));
@@ -323,6 +324,7 @@ function typePage(k){
   scrollTop();
 }
 function examPage(y){
+  mark("exam:"+y);
   const l=Q.filter(q=>q.y===y).sort((a,b)=>a.n-b.n),by=a=>l.filter(q=>q.t===a);
   setTop(band("Examen "+y,l.length+" preguntas"));
   const s=el("div","stack");
@@ -404,6 +406,7 @@ function mem(openId){
   if(openId){const e=document.getElementById("tk-"+openId);if(e)setTimeout(()=>e.scrollIntoView({block:"start"}),50)}else scrollTop();
 }
 function flash(){
+  mark("game");
   const pri=t=>MEM[t.id]===0?0:MEM[t.id]==null?1:2,list=shuf(TRU.M).sort((a,b)=>pri(a)-pri(b)).slice(0,10);let n=0,ok=0;
   clearInterval(timer);document.body.classList.add("focus");
   const card=()=>{
@@ -446,6 +449,7 @@ function gItem(kind){
   const lab=u=>u.m+" — "+u.t;return {t,kind:"cual",head:"¿De qué truco es?",mn:"",prompt:"Lee la idea y elige la sigla a la que pertenece:",clue:x[0]+": "+x[1],opts:shuf([lab(t),...pool.map(lab)]),a:lab(t),why:"Es de «"+t.t+"» ("+t.m+"). "+t.f}}
 function gBar(title,sub,frac,onx){const sb=el("div","sbar"),inner=el("div"),x=btn(null,"ib",onx||(()=>{clearInterval(timer);tab="mem";render()}));x.append(icon("close"));x.setAttribute("aria-label","Salir");const info=el("div","sinfo");info.append(el("strong",null,title),el("span",null,sub));inner.append(x,info);const c=el("span","clock");c.id="gclock";inner.append(c);const pr=el("div","prog"),f=el("i");f.style.width=(frac*100)+"%";pr.append(f);sb.append(inner,pr);setTop(sb)}
 function gPlay(kind){
+  mark("game");
   const timed=kind==="reto",N=timed?999:10;let n=0,ok=0,pts=0,run=0,end=Date.now()+60000;
   clearInterval(timer);document.body.classList.add("focus");main.className="qa";
   if(timed)timer=setInterval(()=>{const c=document.getElementById("gclock"),left=end-Date.now();if(c)c.textContent=mmss(Math.max(0,left));if(left<=0){clearInterval(timer);over()}},250);
@@ -468,6 +472,7 @@ function gPlay(kind){
   round()}
 function stars(ok,n){const r=n?ok/n:0;return (r>=.9?"⭐⭐⭐ Lo dominas.":r>=.6?"⭐⭐ Vas bien; repasa las que fallaste.":"⭐ Sigue jugando: las que fallaste vuelven primero en «Ponme a prueba».")}
 function gOrder(){
+  mark("game");
   const list=shuf(TRU.M.filter(t=>t.l.length>=3&&t.l.length<=5)).slice(0,5);let n=0,ok=0,pts=0;
   clearInterval(timer);document.body.classList.add("focus");main.className="qa";
   const round=()=>{if(n>=list.length){document.body.classList.remove("focus");setNav();const B=L.get("nb_game",{}),rec=pts>(B.ord||0);if(rec){B.ord=pts;L.set("nb_game",B)}
@@ -490,6 +495,7 @@ function routeBox(){const done=TRU.M.filter(t=>(LV[t.id]||0)>=3).length,w=el("di
   w.append(go("play","Ruta de dominio","Una sigla en 5 pasos: mira, arma, recuerda sin ayuda, aplica en preguntas de examen y reflexiona · "+done+" de "+TRU.M.length+" dominadas",()=>gRoute()));
   const b=el("div","bar");const i=el("i");i.style.width=(done/TRU.M.length*100)+"%";b.append(i);w.append(b);return w}
 function gRoute(t){
+  mark("game");
   t=t||nextTrick();clearInterval(timer);document.body.classList.add("focus");main.className="qa";
   const steps=["Mira","Arma","Recuerda","Aplica","Reflexiona"];let score=0,max=0;
   const bar=k=>gBar("Paso "+(k+1)+" de 5 · "+steps[k],t.t,k/5,()=>{tab="mem";render()});
@@ -543,6 +549,7 @@ function buildSim(C){
   return out;
 }
 function simPage(){
+  mark("sim");
   const C=Object.assign({},SIMDEF,L.get("nb_sim",{}));clearInterval(timer);S=null;document.body.classList.remove("focus");setNav();
   setTop(band("Arma tu simulacro","Tú eliges cuántas preguntas y qué mezclar"));main.replaceChildren();
   const sec=(t,sub,...kids)=>{const c=el("section","card");c.append(el("h3",null,t));if(sub)c.append(el("p","mut",sub));c.append(...kids);return c};
@@ -612,7 +619,7 @@ function areaOrder(list){const o="PRH";return cluster(list.slice().sort((a,b)=>o
 function start(list,mode,name,o={}){
   if(!list.length)return;list=areaOrder(list);
   S={ids:list.map(q=>q.id),mode,name,n:0,res:[],ans:[],flag:[],rq:[],kind:o.kind||"",end:mode==="exam"?Date.now()+(o.rest!=null?o.rest:list.length*180000):0,t0:Date.now(),done:false};
-  clearInterval(timer);timer=setInterval(tick,500);document.body.classList.add("focus");show();
+  clearInterval(timer);timer=setInterval(tick,500);document.body.classList.add("focus");mark("ses");show();
 }
 function tick(){if(!S)return;const c=document.getElementById("clock"),qc=document.getElementById("qclock");const ms=Date.now()-S.t0,left=180000-ms,txt=left>=0?mmss(left):"+"+mmss(-left),late=left<0;if(S.mode==="exam"){if(c)c.textContent=hms(S.end-Date.now());if(qc){qc.textContent=txt;qc.classList.toggle("late",late)}if(Date.now()>=S.end)finish()}else if(c&&!S.done){c.textContent=txt;c.classList.toggle("late",late)}}
 function quit(){keep();render()}
@@ -705,13 +712,34 @@ document.addEventListener("keydown",e=>{
   if(S.mode==="exam"&&k==="f"){const f=q(".flag");if(f){f.click();e.preventDefault()}return}
   const b=m&&q('[data-k="'+m+'"]');if(vis(b)){b.click();e.preventDefault()}
 });
+/* ---------- navegación: atrás y recarga en la misma página ---------- */
+let ROUTING=false,lastBack=0;
+function mark(v){L.set("nb_view",v);if(ROUTING)return;if(location.hash!=="#"+v)history.pushState(null,"","#"+v)}
+function toast(t){const d=el("div","toast",t);document.body.append(d);setTimeout(()=>d.remove(),2300)}
+function resumeSession(){const r=resume();if(!r)return false;start(r.ids.map(i=>byId[i]),r.mode,r.name,{rest:r.rest,kind:r.kind});Object.assign(S,{n:r.n,res:r.res,ans:r.ans,flag:r.flag||[],rq:r.rq||[]});show();return true}
+function route(v){ROUTING=true;try{
+  if(S)keep();
+  const [a,b]=String(v||"").split(":");
+  if(a==="t"&&["hoy","prac","mem","estr","av"].includes(b)){tab=b;render()}
+  else if(a==="type"&&(T[b]||b==="retro"))typePage(b);
+  else if(a==="exam"&&+b)examPage(+b);
+  else if(a==="sim")simPage();
+  else if(a==="ses"&&resumeSession()){}
+  else if(a==="game"){tab="mem";render()}
+  else render();
+}finally{ROUTING=false}}
+window.addEventListener("popstate",()=>{if(L.get("nb_ok",null)!==CODE)return;const v=decodeURIComponent(location.hash.slice(1));
+  if(!v||v==="root"){if(Date.now()-lastBack<2500){history.back();return}lastBack=Date.now();toast("Desliza otra vez para salir");history.pushState(null,"","#t:hoy");route("t:hoy");return}
+  route(v)});
+function boot(){let v=decodeURIComponent(location.hash.slice(1));if(!v||v==="root")v=L.get("nb_view","t:hoy");history.replaceState(null,"","#root");history.pushState(null,"","#"+v);route(v)}
+
 /* ---------- entrada ---------- */
 const CODE="MAESTRO2027";
 function enter(){
-  if(L.get("nb_ok",null)===CODE){render();return}
+  if(L.get("nb_ok",null)===CODE){boot();return}
   document.body.classList.add("focus");setTop(band("Práctica para el nombramiento","Concurso de nombramiento · primaria"));
   const f=el("form","stack"),i=el("input"),m=el("p","mut"),b=el("button","pri","Entrar");i.id="code";i.placeholder="Escribe el código";i.autocomplete="off";i.setAttribute("aria-label","Código de acceso");b.type="submit";f.append(i,b,m);
-  f.onsubmit=e=>{e.preventDefault();if(i.value.trim().toUpperCase()===CODE){L.set("nb_ok",CODE);render()}else m.textContent="Ese código no es. Pídelo a quien te envió el enlace."};
+  f.onsubmit=e=>{e.preventDefault();if(i.value.trim().toUpperCase()===CODE){L.set("nb_ok",CODE);boot()}else m.textContent="Ese código no es. Pídelo a quien te envió el enlace."};
   main.replaceChildren(el("p",null,"Ingresa tu código de acceso."),f);
 }
 document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";
