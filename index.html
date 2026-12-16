@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="apple-touch-icon" href="icon-192.png"><title>Práctica para el nombramiento</title>
+<meta name="claude:search" content="App de estudio en castellano para el examen de nombramiento docente de primaria. Cada día arma un repaso con preguntas de exámenes anteriores, explica cada respuesta y por qué fallan las otras, enseña estrategias y trucos para memorizar con tarjetas, muestra el avance por tema y lee en voz alta preguntas, lecturas y trucos. Cada sección tiene su color y hay modo claro y oscuro. Tiene simulacros con reloj que uno mismo arma eligiendo años, áreas y cantidad, y una hoja de respuestas con burbujas, como una ficha óptica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#fff;--panel:#f6f4f0;--ink:#1b1d22;--mut:#5b606c;--line:#e3e0da;--lead:#22252b;--ok:#0f6e3a;--okb:#e0f2e6;--no:#a0122d;--nob:#fde6ea;--warn:#9a5d00;--b-hoy:#1f5fbf;--a-hoy:#1f5fbf;--t-hoy:#e3ecfb;--b-prac:#0c7a54;--a-prac:#0c7a54;--t-prac:#ddf3ea;--b-mem:#c23d22;--a-mem:#c23d22;--t-mem:#fbe4dc;--b-estr:#6d44c9;--a-estr:#6d44c9;--t-estr:#ece5fa;--b-av:#087482;--a-av:#087482;--t-av:#dcf2f4;--h:#2563eb;--r:#c26a00;--p:#7c3aed;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121318;--panel:#1c1e25;--ink:#eceef3;--mut:#a7adba;--line:#30333d;--lead:#e8eaf0;--ok:#73d69b;--okb:#13301f;--no:#ff94a7;--nob:#3b1620;--warn:#ffc46b;--b-hoy:#1d4a8f;--a-hoy:#8db7ff;--t-hoy:#17263f;--b-prac:#0b5a40;--a-prac:#62d6a6;--t-prac:#122e24;--b-mem:#8a2c18;--a-mem:#ff8f70;--t-mem:#3a1d15;--b-estr:#4b2f91;--a-estr:#bca4ff;--t-estr:#251c3d;--b-av:#075763;--a-av:#5ed3e2;--t-av:#11303a;--h:#8ab4ff;--r:#ffbe5c;--p:#c4a3ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121318;--panel:#1c1e25;--ink:#eceef3;--mut:#a7adba;--line:#30333d;--lead:#e8eaf0;--ok:#73d69b;--okb:#13301f;--no:#ff94a7;--nob:#3b1620;--warn:#ffc46b;--b-hoy:#1d4a8f;--a-hoy:#8db7ff;--t-hoy:#17263f;--b-prac:#0b5a40;--a-prac:#62d6a6;--t-prac:#122e24;--b-mem:#8a2c18;--a-mem:#ff8f70;--t-mem:#3a1d15;--b-estr:#4b2f91;--a-estr:#bca4ff;--t-estr:#251c3d;--b-av:#075763;--a-av:#5ed3e2;--t-av:#11303a;--h:#8ab4ff;--r:#ffbe5c;--p:#c4a3ff;color-scheme:dark}
+body{--red:var(--a-hoy);--band:var(--b-hoy);--redt:var(--t-hoy)}body[data-sec=hoy]{--red:var(--a-hoy);--band:var(--b-hoy);--redt:var(--t-hoy)}body[data-sec=prac]{--red:var(--a-prac);--band:var(--b-prac);--redt:var(--t-prac)}body[data-sec=mem]{--red:var(--a-mem);--band:var(--b-mem);--redt:var(--t-mem)}body[data-sec=estr]{--red:var(--a-estr);--band:var(--b-estr);--redt:var(--t-estr)}body[data-sec=av]{--red:var(--a-av);--band:var(--b-av);--redt:var(--t-av)}
+nav button[data-k=hoy]{--ic:var(--a-hoy)}nav button[data-k=prac]{--ic:var(--a-prac)}nav button[data-k=mem]{--ic:var(--a-mem)}nav button[data-k=estr]{--ic:var(--a-estr)}nav button[data-k=av]{--ic:var(--a-av)}nav button svg{color:var(--ic)}
+.a-H{--dc:var(--h)}.a-R{--dc:var(--r)}.a-P{--dc:var(--p)}h3.a-H,h3.a-R,h3.a-P{color:var(--dc)}.chip.a-H,.chip.a-R,.chip.a-P{color:var(--dc);border-color:var(--dc)}
+.bar i.ar-H{background:var(--h)}.bar i.ar-R{background:var(--r)}.bar i.ar-P{background:var(--p)}
+.band{position:relative}.band>div>small,.band>div>h1{padding-right:52px}.thm{position:absolute;top:10px;right:max(10px,env(safe-area-inset-right));width:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:50%}.thm svg{width:22px;height:22px}
+html{font-size:18px;-webkit-text-size-adjust:100%}html[data-size=s]{font-size:16px}html[data-size=l]{font-size:20.5px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:.005em}
+h1{font-size:2.2rem;margin:0}h2{font-size:1.45rem;margin:30px 0 10px}h3{font-size:1.2rem;margin:0}
+p{margin:.45em 0}small,.mut{color:var(--mut)}.mut{font-size:.88rem}
+img{max-width:100%}
+.band{background:var(--band);color:#fff;padding:18px max(16px,env(safe-area-inset-left)) 22px}
+.band>div{max-width:680px;margin:0 auto}.band small{color:#fff;opacity:.88;font-size:.82rem;display:block;margin-bottom:2px}
+.band .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.band .stats div{border-top:1px solid rgba(255,255,255,.45);padding-top:6px}
+.band .num{font-size:2rem;display:block}.band .stats small{font-size:.78rem}
+main{max-width:680px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;text-align:left;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}
+.pri{background:var(--band);border-color:var(--band);color:#fff;font-weight:700}
+.go{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px}.go svg{flex:none;width:30px;height:30px}.go span{flex:1}.go small{display:block;color:inherit;opacity:.9;font-weight:400;font-size:.85rem}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.row small{white-space:nowrap}
+.card{background:var(--panel);border-radius:16px;padding:16px;margin-top:14px}
+.tile{display:flex;gap:12px;align-items:center}.tile svg{flex:none;width:26px;height:26px;color:var(--red)}.tile small{display:block;font-size:.82rem}
+.pri.tile svg,.pri.tile small{color:#fff}
+.sheet .area{margin-top:14px}.sheet .area:first-of-type{margin-top:8px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--dc,var(--red));opacity:.55}
+.dots i.p{opacity:1;border-color:var(--dc,var(--lead));background:linear-gradient(90deg,var(--dc,var(--lead)) 50%,transparent 50%)}
+.dots i.m{opacity:1;border-color:var(--dc,var(--lead));background:var(--dc,var(--lead))}
+.dots i.x{opacity:1;border:3px solid var(--no)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.8rem;color:var(--mut)}.key span{display:flex;align-items:center;gap:6px}.key .dots{margin:0}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}.bar i.l{background:var(--lead)}
+.big{font:700 3.6rem/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.chip{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:12px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:32px;align-items:center}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 1.4rem/1 "Barlow Condensed",sans-serif;color:var(--red)}details[open]>summary::after{content:"−"}
+ol,ul{padding-left:1.3em;margin:.5em 0}li{margin:.3em 0}
+.ojo{border-left:4px solid var(--red);padding:2px 0 2px 12px;margin-top:10px}.fast{background:var(--redt);border-radius:10px;padding:8px 12px;margin-top:10px}.wrong p{margin:.5em 0}
+/* sesión */
+.sbar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.sbar>div{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:6px max(12px,env(safe-area-inset-left))}
+.ib{width:48px;flex:none;padding:0;display:grid;place-items:center;border:0;background:none}.ib svg{width:26px;height:26px}
+.sinfo{flex:1;line-height:1.25}.sinfo strong{display:block}.sinfo span{font-size:.8rem;color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clock{font:700 1.3rem "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.clock.late{color:var(--warn)}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.ctx{background:var(--panel);border-radius:12px;padding:4px 14px;margin:14px 0;border:0}.ctx>summary{font-weight:700}
+.ctx .pre{font-size:.95rem}.ctx img{display:block;margin:10px 0;background:#fff;border-radius:6px}
+.pre{white-space:pre-line}.qtxt{font-size:1.08rem;margin:16px 0 4px}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px}
+.opt .b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font:700 1rem/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.opt.sel{border-color:var(--lead)}.opt.sel .b{background:var(--lead);border-color:var(--lead);color:var(--bg)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.ok .b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--nob);border-color:var(--no)}.opt.no .b{background:var(--no);border-color:var(--no);color:#fff}
+.conf{background:var(--panel);border-radius:14px;padding:14px;margin-top:14px}
+.verdict{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:12px;font-weight:700}
+.verdict svg{flex:none;width:28px;height:28px}.verdict.ok{background:var(--okb);color:var(--ok)}.verdict.no{background:var(--nob);color:var(--no)}
+.why{margin-top:10px}.why h3{font-size:1.15rem;color:var(--red);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{width:auto;border-radius:999px;padding:8px 14px;min-height:44px;font-size:.9rem}.chips button[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:var(--bg)}
+.mn{font:700 1.7rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--red);margin:6px 0 4px}.hook{font-style:italic}.tl{padding-left:1.1em}.tk>summary span{display:flex;flex-direction:column;gap:2px}.mnx{color:var(--red);font-weight:700;font-size:.85rem}.chip.tu{border-color:var(--red);color:var(--red);align-self:flex-start}.chip.nu{align-self:flex-start}.fc h2{margin-top:0}
+.spk{width:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;font-size:.88rem;margin:6px 0;color:var(--red);border-color:var(--red)}.spk svg{width:20px;height:20px}
+select{font:inherit;font-size:1rem;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0}
+.ttsbar{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:8px;background:var(--lead);color:var(--bg);border-radius:16px;padding:6px 8px 6px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.ttsbar>svg{width:22px;height:22px;flex:none}.ttsbar .tl1{flex:1;line-height:1.2}.ttsbar .tl1 strong,.ttsbar .tl1 small{display:block;color:inherit}.ttsbar .tl1 small{opacity:.8;font-size:.78rem}.ttsbar .ib{color:inherit;width:44px}.ttsbar .spd{width:auto;min-height:40px;padding:6px 10px;font-size:.8rem;background:transparent;color:inherit;border-color:currentColor;border-radius:999px}body.focus .ttsbar{bottom:calc(10px + env(safe-area-inset-bottom))}.ttsbar[hidden]{display:none}
+.flag svg{width:22px;height:22px;flex:none}.simg>.card{margin-top:12px}.simg .chips button{text-align:left}.simbar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 6px;border-top:1px solid var(--line);margin-top:16px;z-index:3}.simbar p{margin:0 0 6px;font-size:.82rem;color:var(--mut)}
+.flag[aria-pressed=true]{background:var(--redt);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:12px}
+.grid button{padding:4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem;min-height:56px}
+.grid button i{width:16px;height:16px;border-radius:50%;border:2px solid var(--red)}.grid button.a i{background:var(--lead);border-color:var(--lead)}.grid button.f{border-color:var(--red);background:var(--redt)}.grid button.c{outline:2px solid var(--lead)}
+.seg{display:flex;gap:6px;margin-top:8px}.seg button{text-align:center;padding:10px 6px}.seg button[aria-pressed=true]{background:var(--lead);color:var(--bg);border-color:var(--lead)}
+input{font:inherit;font-size:1rem;width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav>div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;color:var(--mut);min-height:60px;padding:8px 2px;text-align:center}
+nav button svg{width:24px;height:24px}nav button[aria-current=page]{color:var(--ic);font-weight:700}
+body.focus nav{display:none}
+.res td,.res th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.res{width:100%;border-collapse:collapse;margin-top:10px}.tw{overflow-x:auto;background:var(--bg);border-radius:10px;padding:4px 10px;margin:10px 0}.res td:last-child,.res th:last-child{text-align:right}
+.dash>div>.first{margin-top:12px}.g3.types>div{min-width:0}.kbd{display:none}.brand{display:none}
+@media (min-width:1000px){
+html{font-size:18px}
+body:not(.focus){padding-left:250px}
+nav{top:0;bottom:0;right:auto;width:250px;border-top:0;border-right:1px solid var(--line);padding:22px 14px;background:var(--panel)}
+nav>div{display:flex;flex-direction:column;gap:4px;max-width:none}
+.brand{display:block;padding:4px 12px 20px;border-bottom:1px solid var(--line);margin-bottom:12px}.brand strong{display:block;font:700 1.35rem/1.05 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--red)}.brand small{font-size:.8rem}
+nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:.98rem;min-height:50px;padding:10px 14px;border-radius:12px;text-align:left}
+nav button[aria-current=page]{background:var(--bg);box-shadow:inset 4px 0 0 var(--ic)}
+.band{padding:30px 48px 34px}.band>div{max-width:1160px}h1{font-size:2.9rem}.band .stats{max-width:720px}.band .num{font-size:2.4rem}
+main{max-width:1240px;padding:30px 48px 70px}
+.dash{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:0 36px;align-items:start}
+.dots i{width:14px;height:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3.cards>.card{margin-top:0;height:100%}.simbar{bottom:0}.ttsbar,body.focus .ttsbar{left:auto;right:24px;bottom:24px;width:440px}.simg{gap:0 14px;align-items:start}.g3:not(.types):not(.cards){align-items:stretch}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.mgrid>details,.mgrid>details:last-child{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg)}
+.mgrid>details[open]{border-color:var(--red)}
+.sbar>div,.prog{max-width:none}.sbar>div{padding:8px 48px}
+main.qa{max-width:820px}
+main.qa.twoc{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start}
+main.qa.twoc .qleft{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-right:6px}
+.qtxt{font-size:1.15rem;margin-top:0}main.qa:not(.twoc) .qtxt{margin-top:14px}
+.ctx{margin-top:12px}.ctx .pre{font-size:1rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.fc{padding:28px 32px}.fc .mn{font-size:2.3rem}
+}
+@media (min-width:1000px) and (hover:hover){.kbd{display:block;margin-top:14px}.opt:hover:not(:disabled){border-color:var(--red)}nav button:hover{background:var(--bg)}button.tile:hover,.mgrid summary:hover{color:var(--red)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:999px){nav{padding-bottom:calc(env(safe-area-inset-bottom) + 66px)}main{padding-bottom:190px}}.clocks{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.qclock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem}.qclock.late{color:#e5484d}.clocks .clock{font-size:.78rem;opacity:.8}</style>
+</head>
+<body>
+<div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
+<main id="main"><p>Cargando preguntas…</p></main>
+<nav id="nav" aria-label="Secciones"><div></div></nav>
+<script>
+{
+const main=document.getElementById("main"),topEl=document.getElementById("top"),navEl=document.querySelector("#nav>div");
+const L={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const day=()=>{const t=new Date();return Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)};
+const IV=[0,1,3,7,14,30],PTS={H:2,R:2,P:3};
+const AREA={H:"Comprensión de textos",R:"Razonamiento",P:"Pedagogía y área"};
+const T={
+h_dato:{a:"H",n:"Buscar un dato del texto",d:"La respuesta está escrita en el texto, aunque con otras palabras.",p:["Lee primero la pregunta y subraya la palabra clave: un nombre, un año, una causa.","Ubica el párrafo donde aparece y léelo entero.","Elige la alternativa que dice lo mismo que ese párrafo, aunque use otras palabras."],o:"Hay alternativas que copian palabras del texto pero cambian el sentido o mezclan dos párrafos. Compara con la frase exacta.",f:"Busca en el texto la palabra más rara de la pregunta (un nombre, una cifra): la respuesta está cerca de ahí."},
+h_infer:{a:"H",n:"Deducir o concluir",d:"Algo que el texto no dice tal cual, pero que se sigue de lo que dice.",p:["Toma cada alternativa y pregúntate: ¿qué parte del texto la sostiene?","Si no encuentras una prueba, descártala.","Si la pregunta dice NO, busca la que contradice el texto o la que agrega algo que el texto nunca sugiere."],o:"Las alternativas con «siempre», «todos» o «solo» casi nunca se pueden concluir. Tampoco las que repiten un dato sin deducir nada.",f:"Descarta primero las que exageran y las que solo copian una frase del texto; casi siempre queda una."},
+h_idea:{a:"H",n:"Idea principal y tema",d:"De qué trata el texto o el párrafo y qué dice sobre eso.",p:["Responde dos preguntas: ¿de qué habla? y ¿qué dice de eso?","Mira el inicio y el final: ahí suele estar la idea que se repite.","La correcta abarca todo el texto (o todo el párrafo que te piden), no una parte."],o:"Una alternativa puede ser verdadera y ser solo un detalle. Idea principal no es lo mismo que dato cierto.",f:"La idea principal suele estar en la primera o en la última oración. Empieza por ahí."},
+h_prop:{a:"H",n:"Propósito del autor",d:"Para qué escribió el texto, o para qué usó un ejemplo, una cita o una pregunta.",p:["Mira el verbo de cada alternativa: informar, explicar, convencer, criticar, contar.","Pregunta qué hace el autor con ese dato: ¿lo usa como ejemplo, como prueba o como contraste?","Elige el verbo que encaja con todo el texto."],o:"Si el texto solo informa, descarta «criticar» o «cuestionar». Si defiende una idea, descarta «describir».",f:"Lee solo los verbos de las alternativas (informar, criticar, explicar) y quédate con el que va con el tono del texto."},
+h_post:{a:"H",n:"Opiniones, argumentos y comentarios",d:"Qué piensa el autor, qué lo apoya y qué va en contra; separar hechos de opiniones.",p:["Escribe en una línea la postura del autor: a favor o en contra de qué.","Un hecho se puede comprobar; una opinión valora («mejor», «debería», «es injusto»).","Si te piden lo que apoya un comentario, busca el dato del texto que da la misma razón."],o:"«Inconsistente con la postura» pide lo que el autor NO diría. Lee la pregunta dos veces.",f:"Subraya qué pide la pregunta: hecho, opinión, apoyo o contradicción. Cada palabra descarta alternativas distintas."},
+h_sent:{a:"H",n:"Palabras, frases y conectores",d:"Qué significa una palabra o frase en ese lugar, o qué conector une dos ideas.",p:["Vuelve a leer la oración completa, con la anterior y la siguiente.","Cambia la palabra por cada alternativa y lee: la correcta no altera el sentido.","Conectores: suma (además), contraste (pero, sin embargo), causa (porque), consecuencia (por eso)."],o:"El significado de diccionario puede no ser el del texto. Manda lo que dice el párrafo.",f:"Reemplaza la palabra por cada alternativa y lee la oración en voz baja."},
+h_orden:{a:"H",n:"Orden de los hechos",d:"Qué pasó primero, después y al final.",p:["Pon un número a cada hecho de las alternativas según cuándo ocurrió.","Busca fechas, edades y palabras como «luego», «antes», «tras».","Revisa: el texto no siempre cuenta los hechos en orden."],o:"Algo que se menciona al inicio pudo ocurrir al final, por ejemplo en un recuerdo.",f:"Mira solo el primer hecho de cada alternativa; si ya está mal ubicado, descártala sin leer el resto."},
+h_pers:{a:"H",n:"Personajes y rasgos",d:"Cómo es un personaje según lo que hace.",p:["Junta dos o tres acciones del personaje.","Pregunta qué tienen en común esas acciones.","Elige el rasgo que se ve en todo el relato, no en una sola escena."],o:"Repasa palabras de carácter que suelen salir: suspicaz, codicioso, tozudo, perseverante, indiscreto, decidido.",f:"Piensa en lo que el personaje hace más de una vez."},
+r_orden:{a:"R",n:"Orden, posiciones y quién es quién",d:"Ordenar personas o cosas, o saber quién hace qué.",p:["Dibuja: una fila, una mesa o una tabla de doble entrada.","Empieza por el dato más seguro, el que fija un lugar.","Coloca los demás y tacha en la tabla lo que no puede ser.","Revisa las alternativas contra tu dibujo, no de memoria."],o:"«Inmediatamente delante» no es lo mismo que «delante». En mesa circular, «frente a» es el asiento opuesto.",f:"Dibuja en 20 segundos. No lo resuelvas de memoria."},
+r_logica:{a:"R",n:"Lógica: todos, si… entonces, verdad o mentira",d:"Conclusiones que se siguen sí o sí de unas frases.",p:["«Todos los A son B»: si es A, es B. Al revés no vale.","«Si p, entonces q» permite: si no q, entonces no p.","En verdad o mentira, supón quién miente y mira si todo encaja; si no, prueba con otro."],o:"Si el río creció, no sabes si llovió: hay otras causas. Lo posible no es lo mismo que lo necesario.",f:"La correcta sigue la cadena A → B → C. Las que la invierten (B → A) son la trampa."},
+r_conj:{a:"R",n:"Conjuntos y cuadros de doble entrada",d:"Grupos que se cruzan, o datos con dos características.",p:["Dibuja dos círculos que se cruzan o un cuadro de 2 × 2.","Llena primero la parte común (los de «ambos»).","Resta para hallar «solo A» y «solo B»; lo que sobra del total es «ninguno»."],o:"Sumar los dos grupos sin restar los de «ambos» cuenta dos veces a las mismas personas.",f:"Ninguno = total − (A + B − ambos)."},
+r_porc:{a:"R",n:"Porcentajes y fracciones",d:"Partes de un total, descuentos y aumentos.",p:["Usa fracciones fáciles: 25 % = 1/4, 20 % = 1/5, 10 % = 1/10, 75 % = 3/4.","Aumentos: si subió 25 %, el precio final es el 125 %.","Para «el resto», calcula sobre lo que queda, no sobre el total."],o:"Subir 25 % y luego bajar 25 % no te deja igual: la segunda vez el total es otro.",f:"Saca el 10 % quitando un cero y arma desde ahí: 5 %, 20 %, 30 %."},
+r_prop:{a:"R",n:"Equivalencias, trueques y proporciones",d:"Cambiar una cosa por otra o mantener la misma razón.",p:["Escribe cada equivalencia en una línea: 3 gallinas = 1 cuy + 1 conejo.","Encadena las equivalencias hasta llegar a lo que piden.","En recetas y escalas, halla cuánto corresponde a 1 y multiplica."],o:"Revisa las unidades: centímetros con metros, gramos con kilos.",f:"Haz que una misma cosa aparezca igual en las dos equivalencias (multiplica una) y compara lo demás."},
+r_comb:{a:"R",n:"Conteo y combinaciones",d:"De cuántas formas se puede elegir u ordenar.",p:["Si eliges una cosa de cada grupo, multiplica: 4 sabores × 3 coberturas = 12.","Si eliges una cosa u otra, suma.","Todos contra todos, una vez: 4 + 3 + 2 + 1."],o:"Si hay condiciones (iniciales distintas, sin repetir), cuenta todo y resta los casos prohibidos.",f:"«Y» multiplica, «o» suma."},
+r_sec:{a:"R",n:"Secuencias, patrones y analogías",d:"Encontrar la regla que se repite.",p:["Escribe las diferencias entre términos; si no son iguales, mira las diferencias de las diferencias.","Si algo se repite cada n lugares, divide la posición entre n y mira el residuo.","En analogías de números, prueba suma, resta, producto y división entre los dos primeros."],o:"Comprueba la regla con todos los ejemplos, no solo con el primero.",f:"Divide la posición entre el largo del ciclo: el residuo te dice el lugar."},
+r_tiempo:{a:"R",n:"Horas, calendario y velocidad",d:"Duraciones, horarios, husos horarios, distancia y tiempo.",p:["Cuenta por partes: hasta la hora en punto y luego los minutos.","Husos horarios: donde amanece antes, el reloj va adelantado.","Distancia = velocidad × tiempo."],o:"Una hora tiene 60 minutos: 3 h 15 min no es 3,15 h.",f:"Pasa todo a minutos, opera y vuelve a horas."},
+r_cant:{a:"R",n:"Operaciones y cantidades",d:"Repartos, diferencias, comparaciones y medidas.",p:["Anota en una línea los datos y lo que te piden.","Haz un dibujo simple o una tabla.","Estima antes de calcular y descarta lo absurdo."],o:"Mira si piden «como mínimo» o «como máximo»: cambia cómo redondeas.",f:"Si te trabas, prueba cada alternativa en el problema: la que cumple todo es la respuesta."},
+p_sis:{a:"P",n:"Sistema de escritura (1.° y 2.°)",d:"Cómo avanza el niño en entender cómo se escribe.",p:["El niño escribe como cree; eso muestra su nivel (presilábico, silábico, silábico-alfabético, alfabético).","La buena acción lo hace comparar su idea con algo escrito: nombres conocidos, carteles, el título.","Usa palabras que tengan la parte que le falta («trapo», «tren» para escribir «trucha»)."],o:"Copiar planas, repetir sílabas o completar fichas no cambia lo que el niño piensa sobre la escritura.",f:"Elige la acción donde el niño compara su escritura con una escritura real."},
+p_lee:{a:"P",n:"Lectura",d:"Preguntas y acciones para que los estudiantes comprendan textos.",p:["Fíjate qué nivel pide: dato explícito, deducción o reflexión (opinar sobre el texto con razones).","Literal: la respuesta está escrita. Inferencial: hay que unir pistas. Crítico: juzgar el texto.","Si el niño interpreta mal, gana la acción que lo hace releer y buscar la prueba él mismo."],o:"Si la docente explica el texto o da la interpretación hecha, el niño ya no lee.",f:"Decide si piden literal, inferencial o crítico, y busca la pregunta o acción que exige justo eso."},
+p_esc:{a:"P",n:"Escritura",d:"Planificar, escribir y revisar textos.",p:["En la primera versión importa lo global: que trate el tema y cumpla su propósito.","Después la cohesión (conectores, orden) y al final ortografía y puntuación.","Retroalimentar es señalar dónde mirar, no reescribir por el niño."],o:"Antes de buscar errores, mira qué hace bien: también te preguntan por logros.",f:"En primera versión gana el contenido; en retroalimentación, subrayar o preguntar."},
+p_oral:{a:"P",n:"Oralidad",d:"Exposiciones, diálogos, entrevistas y textos orales.",p:["Adecuación: a quién se habla y con qué palabras.","Coherencia: las ideas tratan un mismo tema y avanzan.","Cohesión: conectores y referencias que unen las ideas.","Recursos no verbales y paraverbales: gestos, mirada, volumen, pausas."],o:"Distingue bien esos cuatro aspectos: la pregunta suele pedir uno solo.",f:"Ponle nombre al aspecto que piden (adecuación, coherencia, cohesión o recursos) antes de leer las alternativas."},
+p_cant:{a:"P",n:"Matemática: cantidad",d:"Números, operaciones, valor posicional y fracciones.",p:["Primero material concreto (base diez, semillas en paquetes), luego dibujo y al final el número.","Si el niño no entiende un problema, otro igual con números pequeños le muestra la relación.","En fracciones, deja claro cuál es la unidad."],o:"Explicar el algoritmo («le pide prestado al vecino») no suele ser la acción más adecuada.",f:"Busca material concreto o un problema más sencillo; descarta las que explican el algoritmo."},
+p_reg:{a:"P",n:"Matemática: regularidad y equivalencia",d:"Patrones, balanzas y ecuaciones.",p:["Gana la pregunta que hace ver qué cambia y qué se mantiene.","Patrón de repetición (se repite un núcleo), de crecimiento (aumenta) o de recurrencia (cada término sale del anterior).","En la balanza, quitar lo mismo de ambos lados mantiene el equilibrio."],o:"Contar figuras o colores no lleva a la regla.",f:"La buena pregunta compara un término o figura con el siguiente."},
+p_forma:{a:"P",n:"Matemática: forma, medida y ubicación",d:"Área, perímetro, figuras, medidas y croquis.",p:["Área es lo que cubre; perímetro es el borde. Que el niño cubra y recorra.","Primero unidades no convencionales, luego convencionales.","En croquis, que describa rutas con puntos de referencia."],o:"Dar la fórmula antes de que el niño entienda qué mide es la alternativa que hay que descartar.",f:"Elige la acción donde el niño cubre, recorre o mide con sus manos."},
+p_datos:{a:"P",n:"Matemática: datos y probabilidad",d:"Tablas, gráficos, medidas de tendencia central y azar.",p:["Barras para comparar categorías, líneas para cambios en el tiempo, circular para partes de un todo.","Que los niños decidan ejes y escala y expliquen por qué.","En probabilidad, que experimenten y comparen resultados."],o:"Moda: el que más se repite. Media: suma entre cantidad. Mediana: el del medio, ya ordenados.",f:"Tipo de dato → tipo de gráfico. En probabilidad, experimentar."},
+p_cyt:{a:"P",n:"Ciencia y tecnología",d:"Indagación y explicación del mundo natural.",p:["Variable independiente: lo que se cambia a propósito. Dependiente: lo que se mide. Lo demás se mantiene igual.","Si cambian dos cosas a la vez, no se sabe cuál causó el efecto: hay que dejar una sola diferente.","Ante un error de concepto, gana la experiencia o la pregunta que lo pone a prueba."],o:"Repasa lo básico: la planta fabrica su alimento con la fotosíntesis, respira de día y de noche, y el agua sube por el tallo.",f:"Pregúntate: ¿qué cambian ellos a propósito? (independiente) ¿qué miden? (dependiente)."},
+p_id:{a:"P",n:"Identidad, emociones y ética",d:"Autorregulación, empatía, autonomía y reflexión moral.",p:["Primero reconocer la emoción, luego pensar en el otro, después buscar otra forma de actuar.","En ética, comparar la acción con la intención y dar razones.","En un dilema moral chocan dos cosas valiosas; si una opción es mala a todas luces, no es dilema."],o:"Sermonear, prohibir sentir o castigar no enseña a regular emociones.",f:"Emoción → causa → efecto en el otro → otra forma de actuar. La alternativa que sigue ese orden gana."},
+p_conv:{a:"P",n:"Convivencia y ciudadanía",d:"Conflictos, normas, interculturalidad, asuntos públicos y estereotipos.",p:["Conflicto: cada uno cuenta qué pasó y cómo se sintió; ellos proponen la solución.","Interculturalidad: valorar el saber del otro y que todos compartan el suyo.","Asunto público: afecta a la comunidad y a los derechos de otros.","Estereotipo: ejemplos que lo contradicen para que el niño lo cuestione."],o:"Que el docente resuelva todo, imponga el acuerdo o haga callar no es lo adecuado.",f:"Gana la alternativa donde los niños hablan, escuchan y proponen; pierde la que el docente decide solo."},
+p_hist:{a:"P",n:"Historia",d:"Fuentes, tiempo histórico y explicaciones.",p:["Interpretar una fuente: quién la hizo, cuándo, para qué y si es confiable.","Cambios y permanencias: comparar antes y ahora.","Causas y consecuencias: varias causas, de distinto tipo.","Secuencia cronológica: ordenar en el tiempo."],o:"Describir una fuente no es interpretarla. Busca la acción que pregunta por qué o para qué.",f:"Busca el verbo que pide la pregunta: interpretar, comparar épocas o explicar causas."},
+p_amb:{a:"P",n:"Espacio, ambiente y riesgo",d:"Problemas ambientales, gestión del riesgo y mapas.",p:["Problema ambiental: causas, consecuencias y actores.","Reducir la vulnerabilidad es prepararse para que el peligro haga menos daño.","Mitigar el cambio climático es bajar los gases; adaptarse es prepararse para sus efectos.","Mapa físico: relieve. Político: límites. Temático: un solo tema."],o:"Revisa si piden causa o consecuencia: las alternativas suelen mezclarlas.",f:"Decide si piden causa, consecuencia o acción, y descarta las de las otras clases."},
+p_gen:{a:"P",n:"Enfoques y teoría",d:"CNEB, evaluación formativa, EIB y autores clásicos.",p:["Competencia: combinar capacidades para resolver una situación.","Evaluación formativa: recoger evidencias y retroalimentar mientras se aprende.","EIB: partir de la lengua materna y sumar el castellano como segunda lengua."],o:"Aprende los siete enfoques transversales del CNEB: derechos, inclusivo, intercultural, igualdad de género, ambiental, bien común y búsqueda de la excelencia.",f:"Recuerda la definición del CNEB; las alternativas falsas suelen hablar de memorizar o repetir."}};
+const RETRO={n:"Retroalimentación y rúbricas",p:["La mejor retroalimentación hace que el estudiante encuentre su error: subrayar, preguntar, comparar con un ejemplo.","En una rúbrica, lee los niveles de abajo hacia arriba: cada uno suma algo al anterior.","«Destacado» va un paso más allá de «Satisfactorio» sin salirse del propósito."],o:"Si la docente ya corrigió todo, o solo dice «muy bien», esa retroalimentación no ayuda a aprender.",f:"Descarta la que corrige todo y la que solo felicita; queda la que hace pensar."};
+const GOLD=[["El niño piensa y descubre.","Gana la alternativa donde el docente pregunta, propone comparar o probar. Pierde la que da la respuesta, corrige por él o lo explica todo."],["Se parte de lo que el niño hizo o dijo.","La correcta trabaja con su error o su idea; no la ignora ni la tacha."],["Responde al propósito exacto.","Si la pregunta habla de adecuación, busca la audiencia; si pide la variable independiente, lo que se cambia."],["Lo concreto va primero.","En matemática: material, dibujo y recién después el número o la fórmula."],["Retroalimentar es dar pistas.","Preguntas o señales que llevan a revisar. Ni solo «muy bien», ni la respuesta servida."],["Descarta lo que castiga o repite.","Sermonear, comparar con otros, copiar planas o pasar a otra cosa sin atender la situación casi nunca es la respuesta."]];
+const STUDY=[["Responde antes de mirar.","Sacar la respuesta de tu cabeza fija más que releer. Por eso la explicación aparece solo después de marcar."],["Vuelve con días de por medio.","Si aciertas seguro, la pregunta regresa en 1, 3, 7, 14 y 30 días. Si fallas, vuelve hoy mismo."],["Mezcla los tipos.","El repaso de hoy combina áreas. Cuesta un poco más, pero aprendes a reconocer qué te preguntan, que es lo que pasa en el examen."],["Di el porqué antes de leerlo.","Antes de leer la explicación, di en voz baja por qué elegiste esa. Luego compara."],["Sé honesto con la duda.","Si acertaste dudando, toca «Con duda». La pregunta vuelve mañana y no te engañas."],["Corrige la causa.","Anota por qué fallaste. Si casi siempre es «leí mal», la solución es leer la pregunta dos veces, no estudiar más teoría."]];
+const DAYTIPS=[["Son 75 preguntas en 3 h 45.","Unos 3 minutos por pregunta. Si una te pasa de 4 minutos, márcala y sigue; vuelve al final."],["Pasa las respuestas a la ficha mientras avanzas.","Lo que queda marcado solo en el cuadernillo no cuenta."],["No dejes ninguna en blanco.","Una respuesta incorrecta no resta puntos."],["Comprensión: primero las preguntas.","Léelas antes que el texto; así sabes qué buscar."],["Pedagogía: lee el propósito dos veces.","Antes de mirar las alternativas, di qué debería lograr el docente."],["Cuánto vale cada parte.","Comprensión y razonamiento: 2 puntos cada pregunta. Pedagogía: 3. En total, 200."]];
+const WHYS=[["leer","Leí mal la pregunta"],["saber","No sabía el tema"],["dos","Dudé entre dos"],["apuro","Me apuré"]];
+const P={moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",vol:"M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13",pause:"M8 5v14M16 5v14",mem:"M6 3h12v18l-6-4-6 4z",hoy:"M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M17.7 6.3l1.4-1.4M4.9 19.1l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8",prac:"M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",estr:"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3",av:"M4 20V11M10 20V5M16 20v-6M21 20H3",close:"M6 6l12 12M18 6 6 18",flag:"M5 21V4h11l-2 4 2 4H5",star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",clock:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",play:"M8 5l11 7-11 7z",exam:"M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2M8 9h8M8 13h8M8 17h5",redo:"M4 12a8 8 0 1 0 3-6M4 3v5h5",ok:"M20 6 9 17l-5-5",no:"M12 8v5M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0",sheet:"M4 4h16v16H4zM8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01",arrow:"M5 12h14M13 6l6 6-6 6",back:"M19 12H5M11 6l-6 6 6 6"};
+let Q=[],byId={},SR=L.get("nb_srs",{}),FAV=L.get("nb_fav",[]),WHY=L.get("nb_why",{}),DAYS=L.get("nb_days",{}),STK=L.get("nb_streak",{d:0,c:0}),S=null,timer=null,tab="hoy";
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,c,f){const b=el("button",c,x);b.type="button";b.onclick=f;return b}
+function icon(n){const ns="http://www.w3.org/2000/svg",v=document.createElementNS(ns,"svg"),p=document.createElementNS(ns,"path");for(const [k,x] of Object.entries({viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"1.9","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"}))v.setAttribute(k,x);p.setAttribute("d",P[n]);v.append(p);return v}
+function tile(ic,title,sub,f,c){const b=btn(null,"tile"+(c?" "+c:""),f),t=el("span",null,title);if(sub)t.append(el("small",null,sub));b.append(icon(ic),t);return b}
+function go(ic,title,sub,f,c){const b=btn(null,"go "+(c||"pri"),f),t=el("span",null,title);if(sub)t.append(el("small",null,sub));b.append(icon(ic),t,icon("arrow"));return b}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const pl=(n,a,b)=>n+" "+(n===1?a:b);
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const hms=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),p=v=>String(v).padStart(2,"0");return Math.floor(s/3600)+":"+p(Math.floor(s/60)%60)+":"+p(s%60)};
+const hm=m=>(m>=60?Math.floor(m/60)+" h ":"")+(m%60?m%60+" min":"");
+const bar=(v,c)=>{const b=el("div","bar"),i=el("i",c);i.style.width=Math.min(100,v)+"%";b.append(i);return b};
+const scrollTop=()=>window.scrollTo(0,0);
+const st=q=>SR[q.id];
+const state=q=>{const s=st(q);return !s?"n":s.l===0?"x":s.b>=3?"m":"p"};
+const streak=()=>STK.d>=day()-1?STK.c:0;
+const todayN=()=>(DAYS[day()]||[0,0])[0];
+function setTop(n){topEl.replaceChildren(n);main.className=""}
+const wide=()=>matchMedia("(min-width:1000px)").matches;
+function grid(cls,...kids){const g=el("div",cls);g.append(...kids);return g}
+function band(title,small,extra){const h=el("header","band"),d=el("div");if(small)d.append(el("small",null,small));d.append(el("h1",null,title));if(extra)d.append(extra);h.append(d);
+  const t=btn(null,"thm",()=>{L.set("nb_theme",isDark()?"light":"dark");applyTheme();t.replaceChildren(icon(isDark()?"hoy":"moon"));t.setAttribute("aria-label",isDark()?"Cambiar a modo claro":"Cambiar a modo oscuro")});
+  t.append(icon(isDark()?"hoy":"moon"));t.setAttribute("aria-label",isDark()?"Cambiar a modo claro":"Cambiar a modo oscuro");h.append(t);return h}
+const HOST_THEME=document.documentElement.dataset.theme||"";
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+function applyTheme(){const t=L.get("nb_theme","auto"),r=document.documentElement;if(t==="auto"){if(HOST_THEME)r.dataset.theme=HOST_THEME;else delete r.dataset.theme}else r.dataset.theme=t;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=isDark()?"#121318":"#1f5fbf"}
+function setNav(){const br=el("div","brand");br.append(el("strong",null,"Práctica para el nombramiento"),el("small",null,"Primaria · Minedu"));navEl.replaceChildren(br,...[["hoy","Hoy"],["prac","Practicar"],["mem","Memoriza"],["estr","Estrategias"],["av","Avance"]].map(([k,n])=>{const b=btn(null,null,()=>{tab=k;render()});b.dataset.k=k;b.append(icon(k),el("span",null,n));if(tab===k)b.setAttribute("aria-current","page");return b}))}
+function render(){ttsStop();document.body.dataset.sec=tab;clearInterval(timer);S=null;document.body.classList.remove("focus");setNav();({hoy,prac,mem,estr,av})[tab]();scrollTop()}
+/* ---------- datos de estudio ---------- */
+function grade(q,ok,sure,ms){
+  const s=SR[q.id]||{b:0,d:0,n:0,k:0,l:0,u:0,t:0,c:0};const k=day();
+  s.n++;s.l=ok?1:0;s.u=sure?1:0;if(ms>0){s.t+=Math.min(ms,600000);s.c++}
+  if(ok){s.k++;if(sure){s.b=Math.min(5,s.b+1);s.d=k+IV[s.b]}else{s.b=Math.max(1,Math.min(s.b,2));s.d=k+1}}else{s.b=0;s.d=k}
+  SR[q.id]=s;L.set("nb_srs",SR);
+  const v=DAYS[k]||[0,0];v[0]++;if(ok)v[1]++;DAYS[k]=v;for(const d in DAYS)if(+d<k-90)delete DAYS[d];L.set("nb_days",DAYS);
+  if(STK.d!==k){STK={d:k,c:STK.d===k-1?STK.c+1:1};L.set("nb_streak",STK)}
+}
+function tier(q){const s=st(q);if(!s)return 1;if(s.l===0||s.d<=day())return 0;return s.b<3?2:3}
+function cluster(list){const out=[],seen=new Set();list.forEach(q=>{if(!q.g){out.push(q);return}if(seen.has(q.g))return;seen.add(q.g);out.push(...list.filter(x=>x.g===q.g).sort((a,b)=>a.n-b.n))});return out}
+function order(list){const t=[[],[],[],[]];list.forEach(q=>t[tier(q)].push(q));return cluster(t.flatMap(shuf))}
+function todayList(){
+  const k=day(),goal=L.get("nb_goal",20);
+  let list=Q.filter(q=>{const s=st(q);return s&&s.d<=k}).sort((a,b)=>st(a).d-st(b).d).slice(0,goal);
+  let need=goal-list.length,h=[];
+  if(need>0){
+    if(need>=8){const fh=shuf(Q.filter(q=>q.t==="H"&&!st(q)));if(fh.length)h=Q.filter(q=>q.g===fh[0].g&&!st(q)).sort((a,b)=>a.n-b.n)}
+    need-=h.length;
+    const r=shuf(Q.filter(q=>q.t==="R"&&!st(q))).slice(0,Math.round(need*.35));need-=r.length;
+    const p=shuf(Q.filter(q=>q.t==="P"&&!st(q))).slice(0,need);need-=p.length;
+    const more=need>0?shuf(Q.filter(q=>{const s=st(q);return s&&s.d>k&&s.b<3})).slice(0,need):[];
+    const a=shuf(list),b=shuf([...r,...p,...more]),out=[];let i=0,j=0;
+    while(i<a.length||j<b.length){if(i<a.length)out.push(a[i++]);if(j<b.length)out.push(b[j++])}
+    out.splice(Math.floor(out.length/3),0,...h);list=out;
+  }
+  return cluster(list);
+}
+function groupsH(n){const gs=shuf([...new Set(Q.filter(q=>q.t==="H").map(q=>q.g))]),out=[];for(const g of gs){if(out.length>=n)break;out.push(...Q.filter(q=>q.g===g).sort((a,b)=>a.n-b.n))}return out}
+function simulacro(full){const h=groupsH(full?10:5);const r=shuf(Q.filter(q=>q.t==="R")).slice(0,full?25-h.length:5);const p=shuf(Q.filter(q=>q.t==="P")).slice(0,full?50:10);return [...h,...r,...p]}
+function typeStats(k){let n=0,c=0,m=0;const qs=Q.filter(q=>q.s===k);qs.forEach(q=>{const s=st(q);if(s){n+=s.n;c+=s.k;if(s.b>=3)m++}});return {total:qs.length,n,c,m,acc:pct(c,n)}}
+function areaStats(a){let n=0,c=0,m=0,seen=0,t=0,tc=0;const qs=Q.filter(q=>q.t===a);qs.forEach(q=>{const s=st(q);if(s){seen++;n+=s.n;c+=s.k;t+=s.t;tc+=s.c;if(s.b>=3)m++}});return {total:qs.length,n,c,m,seen,acc:pct(c,n),avg:tc?t/tc:0}}
+/* ---------- pantallas ---------- */
+function hoy(){
+  const sk=streak(),goal=L.get("nb_goal",20),done=todayN(),dom=Q.filter(q=>state(q)==="m").length;
+  const stats=el("div","stats");[[sk,sk===1?"día seguido":"días seguidos"],[done+"/"+goal,"hoy"],[dom,"dominadas de "+Q.length]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
+  setTop(band("Hoy","Práctica para el nombramiento",stats));
+  const s=el("div","stack"),r=resume();
+  if(r)s.append(go("play",r.mode==="exam"?"Seguir mi examen":"Seguir donde quedaste",r.name+" · pregunta "+(r.n+1)+" de "+r.ids.length,()=>{start(r.ids.map(i=>byId[i]),r.mode,r.name,{rest:r.rest,kind:r.kind});Object.assign(S,{n:r.n,res:r.res,ans:r.ans,flag:r.flag||[],rq:r.rq||[]});show()}));
+  const list=todayList(),due=list.filter(q=>st(q)).length;
+  const met=done>=goal;
+  s.append(go("hoy",met?"Meta cumplida. ¿Otra ronda?":"Empezar el repaso de hoy",(due?due+" para repasar · ":"")+(list.length-due)+" nuevas · unos "+Math.max(5,Math.round(list.length*2.5/5)*5)+" min",()=>start(list,"prac","Repaso de hoy",{kind:"hoy"}),r?"alt":"pri"));
+  main.replaceChildren(s);
+  if(!Object.keys(SR).length)main.append(el("p","mut","¿Primera vez? Lee «Cómo estudiar con esta app» en Estrategias. Son dos minutos."));
+  const sh=el("section","card sheet");sh.append(el("h3",null,"Tu hoja de respuestas"),el("p","mut","Cada burbuja es una pregunta. Se rellena cuando la aciertas seguro en días distintos."));
+  for(const a of "HRP"){const qs=Q.filter(q=>q.t===a),st2=areaStats(a),box=el("div","area"),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("small",null,st2.m+" de "+st2.total+" dominadas"));const dots=el("div","dots a-"+a);qs.forEach(q=>dots.append(el("i",state(q))));box.append(hd,dots);sh.append(box)}
+  const key=el("div","key");[["m","dominada"],["p","en camino"],["x","por repasar"],["n","sin ver"]].forEach(([c,l])=>{const s2=el("span"),d=el("span","dots");d.append(el("i",c));s2.append(d,l);key.append(s2)});sh.append(key);main.append(sh);
+  const weak=Object.keys(T).map(k=>({k,...typeStats(k)})).filter(x=>x.n>=4).sort((a,b)=>a.acc-b.acc).slice(0,2);
+  if(weak.length&&weak[0].acc<80){main.append(el("h2",null,"Lo que más te cuesta"));const w=el("div","stack");weak.forEach(x=>w.append(tile("redo",T[x.k].n,x.acc+" % de aciertos · ver la estrategia y practicar",()=>typePage(x.k))));main.append(w)}
+  if(TRU.M.length){const t=TRU.M[day()%TRU.M.length],c=el("section","card");c.append(el("small",null,"Truco del día · "+TRU.G[t.g]),el("h3",null,t.t),el("p","mn",t.m),el("p",null,t.f),spk("Escuchar",()=>trickText(t)));const b=btn("Ver el truco completo",null,()=>{tab="mem";setNav();clearInterval(timer);mem(t.id)});b.style.marginTop="8px";c.append(b);main.append(c)}
+  if(!(weak.length&&weak[0].acc<80)){const all=[...STUDY,...GOLD,...DAYTIPS],t=all[day()%all.length],c=el("section","card");c.append(el("small",null,"Consejo de hoy"),el("h3",null,t[0]),el("p",null,t[1]));main.append(c)}
+  main.append(el("h2",null,"Simulacros"));const sm=el("div","stack");sm.append(tile("sheet","Arma tu simulacro","Tú eliges cuántas preguntas y qué mezclar: años, áreas, tus errores, tus dudas",simPage,"pri"));
+  sm.append(tile("clock","Simulacro completo","75 preguntas mezcladas en 3 h 45, como el examen",()=>start(simulacro(true),"exam","Simulacro completo")),
+    tile("clock","Simulacro corto","Unas 20 preguntas, 3 minutos para cada una",()=>start(simulacro(false),"exam","Simulacro corto")));
+  sm.append(tile("redo","Reto de velocidad","10 preguntas que ya viste, 1:30 para cada una",()=>start(speed(),"exam","Reto de velocidad",{rest:900000})));
+  main.append(sm);const kids=[...main.children],cut=kids.indexOf(sh)+1,A=el("div"),B=el("div");A.append(...kids.slice(0,cut));B.append(...kids.slice(cut));B.firstChild&&B.firstChild.classList.add("first");main.replaceChildren(grid("dash",A,B));
+  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024) y 27 de práctica. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
+}
+function prac(){
+  setTop(band("Practicar","Elige qué estudiar"));main.replaceChildren(grid("stack",go("sheet","Arma tu simulacro","Mezcla a tu gusto: años, áreas, errores, dudas y cantidad",simPage)));
+  main.append(el("h2",null,"Por área"));const ar=el("div","stack g3");
+  for(const a of "HRP"){const s=areaStats(a),b=btn(null,"",()=>start(order(Q.filter(q=>q.t===a)).slice(0,20),"prac",AREA[a])),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("small",null,s.n?s.acc+" % aciertos":"sin empezar"));b.append(hd,bar(pct(s.m,s.total),"ar-"+a),el("small",null,s.m+" de "+s.total+" dominadas · practicar 20"));ar.append(b)}
+  main.append(ar);
+  const lists=[["Mis errores","redo",Q.filter(q=>state(q)==="x")],["Acerté con duda","flag",Q.filter(q=>{const s=st(q);return s&&s.l===1&&s.u===0})],["Guardadas","star",Q.filter(q=>FAV.includes(q.id))]];
+  main.append(el("h2",null,"Mis listas"));const ls=el("div","stack g3");lists.forEach(([n,ic,qs])=>{const b=tile(ic,n,pl(qs.length,"pregunta","preguntas"),()=>start(cluster(shuf(qs)),"prac",n));b.disabled=!qs.length;ls.append(b)});main.append(ls);
+  main.append(el("h2",null,"Por tipo de pregunta"),el("p","mut","Toca un tipo para ver cómo resolverlo y practicarlo."));
+  const tg=el("div","g3 types");main.append(tg);
+  for(const a of "HRP"){const col=el("div");tg.append(col);col.append(el("h3","a-"+a,AREA[a]));const s=el("div","stack");Object.keys(T).filter(k=>T[k].a===a).forEach(k=>{const x=typeStats(k),b=btn(null,"",()=>typePage(k)),hd=el("div","row");hd.append(el("span",null,T[k].n),el("small",null,x.n?x.acc+" %":x.total+" preg."));b.append(hd);if(x.n)b.append(bar(x.acc));s.append(b)});s.style.marginBottom="18px";col.append(s)}
+  const rq=Q.filter(q=>q.r);const rb=tile("exam",RETRO.n,rq.length+" preguntas de varias áreas",()=>typePage("retro"));main.append(rb);
+  main.append(el("h2",null,"Por examen"));const ex=el("div","two g4");[2024,2022,2019,2018].forEach(y=>ex.append(tile("exam","Examen "+y,Q.filter(q=>q.y===y).length+" preguntas",()=>examPage(y))));main.append(ex);
+}
+function strat(k,open){const t=k==="retro"?RETRO:T[k],w=el("div","strat");if(t.d)w.append(el("p",null,t.d));const ol=el("ol");t.p.forEach(x=>ol.append(el("li",null,x)));w.append(ol);const o=el("p","ojo");o.append(el("strong",null,"Ojo: "),document.createTextNode(t.o));w.append(o);if(t.f){const f=el("p","fast");f.append(el("strong",null,"Para ir rápido: "),document.createTextNode(t.f));w.append(f)}w.prepend(spk("Escuchar",()=>stratText(k)));return w}
+function typePage(k){
+  document.body.classList.remove("focus");const t=k==="retro"?RETRO:T[k],qs=k==="retro"?Q.filter(q=>q.r):Q.filter(q=>q.s===k),x=k==="retro"?null:typeStats(k);
+  setTop(band(t.n,k==="retro"?"Pedagogía, en todas las áreas":AREA[t.a]));
+  const c=el("section","card");c.append(el("h3",null,"Cómo resolverla"),strat(k));
+  const s=el("div","stack");s.append(go("play","Practicar este tipo",qs.length+" preguntas"+(x&&x.n?" · llevas "+x.acc+" % de aciertos":""),()=>start(order(qs),"prac",t.n)),btn("Volver",null,render));
+  main.replaceChildren(c,s);
+  if(t.a==="P"||k==="retro"){const g=el("section","card");g.append(el("h3",null,"Recuerda las reglas de pedagogía"));const ol=el("ol");GOLD.forEach(([a,b])=>{const li=el("li");li.append(el("strong",null,a+" "),document.createTextNode(b));ol.append(li)});g.append(ol);main.append(g)}
+  scrollTop();
+}
+function examPage(y){
+  const l=Q.filter(q=>q.y===y).sort((a,b)=>a.n-b.n),by=a=>l.filter(q=>q.t===a);
+  setTop(band("Examen "+y,l.length+" preguntas"));
+  const s=el("div","stack");
+  s.append(go("clock","Dar el examen","Marcas todo y ves tu nota al final · "+hm(l.length*3),()=>start(l,"exam","Examen "+y)),
+    tile("play","Practicar en orden","Ves la respuesta al marcar",()=>start(l,"prac","Práctica "+y)),
+    tile("exam","Solo comprensión",by("H").length+" preguntas",()=>start(by("H"),"prac","Comprensión "+y)),
+    tile("redo","Solo razonamiento",by("R").length+" preguntas",()=>start(by("R"),"prac","Razonamiento "+y)),
+    tile("estr","Solo pedagogía",by("P").length+" preguntas",()=>start(by("P"),"prac","Pedagogía "+y)),btn("Volver",null,render));
+  main.replaceChildren(s);scrollTop();
+}
+function estr(){
+  setTop(band("Estrategias","Cómo estudiar y cómo resolver cada tipo"));main.replaceChildren();
+  const m=el("section","card");m.append(el("h3",null,"Cómo estudiar con esta app"));const ol=el("ol");STUDY.forEach(([a,b])=>{const li=el("li");li.append(el("strong",null,a+" "),document.createTextNode(b));ol.append(li)});
+  m.append(ol,el("p","mut","Responder preguntas y repasar con días de por medio son las dos técnicas con más respaldo en la revisión de Dunlosky y otros (2013)."));
+  const g=el("section","card");g.append(el("h3",null,"Seis reglas para las preguntas de pedagogía"));const ol2=el("ol");GOLD.forEach(([a,b])=>{const li=el("li");li.append(el("strong",null,a+" "),document.createTextNode(b));ol2.append(li)});g.append(ol2);
+  const d=el("section","card");d.append(el("h3",null,"El día del examen"));const ul=el("ul");DAYTIPS.forEach(([a,b])=>{const li=el("li");li.append(el("strong",null,a+" "),document.createTextNode(b));ul.append(li)});d.append(ul);main.append(grid("g3 cards",m,g,d));
+  for(const a of "HRP"){main.append(el("h2",null,AREA[a]));const mg=el("div","mgrid");Object.keys(T).filter(k=>T[k].a===a).forEach(k=>mg.append(stratBox(k)));main.append(mg)}
+  main.append(el("h2",null,"En todas las áreas"),grid("mgrid",stratBox("retro")));
+}
+function stratBox(k){const t=k==="retro"?RETRO:T[k],qs=k==="retro"?Q.filter(q=>q.r):Q.filter(q=>q.s===k),dt=el("details");dt.append(el("summary",null,t.n),strat(k));const b=btn("Practicar este tipo ("+qs.length+")",null,()=>start(order(qs),"prac",t.n));b.style.marginTop="8px";dt.append(b);return dt}
+function av(){
+  const all=Object.values(SR),seen=all.length,dom=all.filter(s=>s.b>=3).length,k=day();let w=[0,0];for(let i=0;i<7;i++){const v=DAYS[k-i];if(v){w[0]+=v[0];w[1]+=v[1]}}
+  const stats=el("div","stats");[[seen,"vistas de "+Q.length],[dom,"dominadas"],[w[0]?pct(w[1],w[0])+" %":"–","aciertos en 7 días"]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
+  setTop(band("Mi avance","Lo que llevas hasta hoy",stats));main.replaceChildren();
+  main.append(el("h2",null,"Por área"));const ag=el("div","g3 cards");main.append(ag);
+  for(const a of "HRP"){const s=areaStats(a),c=el("div","card"),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("span","num",(s.n?s.acc:0)+" %"));c.append(hd,bar(s.n?s.acc:0,"ar-"+a),el("small",null,pl(s.seen,"vista","vistas")+" · "+s.m+" dominadas de "+s.total+(s.avg?" · "+mmss(s.avg)+" por pregunta (meta 3:00)":"")));ag.append(c)}
+  const ts=Object.keys(T).map(k=>({k,...typeStats(k)})).filter(x=>x.n>=2).sort((a,b)=>a.acc-b.acc);
+  main.append(el("h2",null,"Por tipo de pregunta"));
+  if(!ts.length)main.append(el("p","mut","Responde unas cuantas preguntas y aquí verás qué tipos te cuestan más."));
+  else{main.append(el("p","mut","Ordenado de lo que más te cuesta a lo que mejor te sale. Toca uno para practicarlo."));const s=el("div","stack g2");ts.forEach(x=>{const b=btn(null,"",()=>typePage(x.k)),hd=el("div","row");hd.append(el("span",null,T[x.k].n),el("strong",null,x.acc+" %"));b.append(hd,bar(x.acc),el("small",null,x.c+" de "+x.n+" intentos · "+AREA[T[x.k].a]));s.append(b)});main.append(s)}
+  const wt=WHYS.reduce((a,[k])=>a+(WHY[k]||0),0);
+  main.append(el("h2",null,"Por qué fallas"));
+  if(!wt)main.append(el("p","mut","Cuando falles, toca el motivo. Aquí verás cuál se repite."));
+  else{const c=el("div","card");WHYS.forEach(([k,n])=>{const v=WHY[k]||0,hd=el("div","row");hd.append(el("span",null,n),el("strong",null,String(v)));c.append(hd,bar(pct(v,wt)))});
+    const top=WHYS.slice().sort((a,b)=>(WHY[b[0]]||0)-(WHY[a[0]]||0))[0][0];
+    c.append(el("p",null,{leer:"Tu fallo más común es leer mal. Antes de marcar, vuelve a leer la última línea de la pregunta.",saber:"Te falta teoría. Lee la estrategia de los tipos que más fallas y repasa la explicación de cada error.",dos:"Dudas entre dos. Busca qué palabra exacta de la pregunta descarta a una de ellas.",apuro:"Te apuras. Usa la meta de 3 minutos: no hace falta correr."}[top]));main.append(c)}
+  const h=L.get("nb_hist",[]);main.append(el("h2",null,"Simulacros y prácticas"));
+  if(!h.length)main.append(el("p","mut","Aún no terminas ninguno."));else{const c=el("div","card");h.forEach(x=>{const hd=el("div","row");hd.append(el("span",null,x.f+" · "+x.t),el("strong",null,x.p+" %"));c.append(hd,bar(x.p))});main.append(c)}
+  main.append(el("h2",null,"Ajustes"));const aj=el("div","card");
+  aj.append(el("strong",null,"Preguntas por día"));const g=el("div","seg"),goal=L.get("nb_goal",20);[10,20,30,40].forEach(n=>{const b=btn(String(n),null,()=>{L.set("nb_goal",n);av()});b.setAttribute("aria-pressed",String(goal===n));g.append(b)});aj.append(g);
+  aj.append(el("p","mut","20 al día, unos 50 minutos, alcanza para ver todas las preguntas varias veces antes de agosto."));
+  aj.append(el("strong",null,"Lectura en voz alta"));
+  if(!TTS.on)aj.append(el("p","mut","Este navegador no puede leer en voz alta. Prueba con Chrome o Edge."));else{
+    const sel=el("select");sel.id="voz";sel.setAttribute("aria-label","Voz");const fill=()=>{const vs=voices();sel.replaceChildren(...(vs.length?vs:[{name:"",lang:""}]).map(v=>{const o=el("option",null,v.name?v.name+" ("+v.lang+")":"Voz del sistema");o.value=v.name;if(v.name===(pickVoice()||{}).name)o.selected=true;return o}))};fill();speechSynthesis.onvoiceschanged=fill;
+    sel.onchange=()=>{TV.voice=sel.value;L.set("nb_tts",TV)};const segs=(arr,key)=>{const g=el("div","seg");arr.forEach(([k,n])=>{const b=btn(n,null,()=>{TV[key]=k;L.set("nb_tts",TV);[...g.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});b.setAttribute("aria-pressed",String(TV[key]===k));g.append(b)});return g};
+    aj.append(el("p","mut","Elige la voz que más te guste. El tono juvenil la hace sonar más ágil y fresca."),sel,el("small",null,"Velocidad"),segs([["l","Lenta"],["n","Normal"],["r","Rápida"]],"rate"),el("small",null,"Tono"),segs([["n","Normal"],["j","Juvenil"]],"pitch"),el("small",null,"Leer sola cada pregunta y cada explicación"),segs([[false,"No"],[true,"Sí"]],"auto"));
+    const pr=btn("Probar la voz",null,()=>say("Hola. Vamos con la siguiente pregunta. Lee con calma, piensa en el propósito y elige la mejor alternativa.","Prueba de voz"));pr.style.marginTop="10px";aj.append(pr);
+    if(!voices().length)aj.append(el("p","mut","Si no aparece ninguna voz en español, instálala en la configuración de texto a voz de tu celular o computadora."))}
+  aj.append(el("strong",null,"Apariencia"));const ap=el("div","seg"),cur=L.get("nb_theme","auto");[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].forEach(([k,n])=>{const b=btn(n,null,()=>{L.set("nb_theme",k);applyTheme();av()});b.setAttribute("aria-pressed",String(cur===k));ap.append(b)});aj.append(ap,el("p","mut","Automático sigue el modo de tu celular o computadora."));
+  const sz=L.get("nb_size","m");aj.append(el("strong",null,"Tamaño de letra"));const z=el("div","seg");[["s","Pequeña"],["m","Normal"],["l","Grande"]].forEach(([k,n])=>{const b=btn(n,null,()=>{L.set("nb_size",k);document.documentElement.dataset.size=k;av()});b.setAttribute("aria-pressed",String(sz===k));z.append(b)});aj.append(z);
+  const rs=btn("Borrar todo mi avance",null,()=>{if(rs.dataset.sure!=="1"){rs.dataset.sure="1";rs.textContent="Se borrará todo. Toca otra vez para confirmar";return}["nb_srs","nb_days","nb_streak","nb_why","nb_fav","nb_hist","nb_cur","nb_bad2"].forEach(L.del);SR={};DAYS={};STK={d:0,c:0};WHY={};FAV=[];av()});rs.style.marginTop="16px";aj.append(rs);main.append(aj);scrollTop();
+}
+
+/* ---------- memoriza ---------- */
+let TRU={G:[],M:[]},MEM=L.get("nb_mem",{});
+const trick=id=>TRU.M.find(t=>t.id===id);
+const trickQs=id=>Q.filter(q=>q.m===id||(q.mm||[]).includes(id));
+function trickBody(t,noMn){
+  const w=el("div","trick");if(!noMn)w.append(el("p","mn",t.m));w.append(el("p","hook",t.f));
+  const ul=el("ul","tl");t.l.forEach(([k,v])=>{const li=el("li");li.append(el("strong",null,k+": "),document.createTextNode(v));ul.append(li)});w.append(ul);
+  const x=el("p");x.append(el("strong",null,"En el examen: "),document.createTextNode(t.x));
+  const o=el("p","ojo");o.append(el("strong",null,"Trampa: "),document.createTextNode(t.o));
+  const e=el("p","fast");e.append(el("strong",null,"Ejemplo: "),document.createTextNode(t.e));w.append(x,o,e);
+  if(t.tu&&t.mej)w.append(el("p","mut","Sobre tu truco: "+t.mej));w.prepend(spk("Escuchar el truco",()=>trickText(t)));return w;
+}
+function trickBox(t,open){
+  const d=el("details","tk");d.id="tk-"+t.id;d.open=!!open;const sm=el("summary"),sp=el("span");sp.append(el("strong",null,t.t),el("small","mnx",t.m));
+  const c=el("span","chip "+(t.tu?"tu":"nu"),t.tu?"Tu truco":"Nuevo");sp.append(c);sm.append(sp);d.append(sm,trickBody(t));
+  const qs=trickQs(t.id);if(qs.length){const b=btn("Practicar con preguntas del examen ("+qs.length+")",null,()=>start(cluster(shuf(qs)),"prac","Truco: "+t.t));b.style.marginTop="6px";d.append(b)}
+  return d;
+}
+function mem(openId){
+  const known=TRU.M.filter(t=>MEM[t.id]===1).length,stats=el("div","stats");
+  [[TRU.M.length,"trucos"],[known,"ya los sabes"],[TRU.M.filter(t=>t.tu).length,"tuyos, mejorados"]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
+  setTop(band("Memoriza","Trucos para recordar y reconocer la respuesta",stats));
+  const s=el("div","stack");s.append(go("star","Ponme a prueba","10 tarjetas: recuerda el truco antes de verlo",()=>flash()));
+  main.replaceChildren(s,el("p","mut","«Tu truco» viene de tu carpeta MEMORIZA y lo mejoré. «Nuevo» cubre temas del temario que faltaban. Toca uno para abrirlo."));
+  TRU.G.forEach((g,i)=>{main.append(el("h2",null,g));const mg=el("div","mgrid");TRU.M.filter(t=>t.g===i).forEach(t=>mg.append(trickBox(t,t.id===openId)));main.append(mg)});
+  if(openId){const e=document.getElementById("tk-"+openId);if(e)setTimeout(()=>e.scrollIntoView({block:"start"}),50)}else scrollTop();
+}
+function flash(){
+  const pri=t=>MEM[t.id]===0?0:MEM[t.id]==null?1:2,list=shuf(TRU.M).sort((a,b)=>pri(a)-pri(b)).slice(0,10);let n=0,ok=0;
+  clearInterval(timer);document.body.classList.add("focus");
+  const card=()=>{
+    if(n>=list.length){setNav();document.body.classList.remove("focus");setTop(band("Resultado","Tarjetas de Memoriza",(()=>{const h=el("div");h.append(el("span","big",ok+" de "+list.length),el("p",null,ok===list.length?"Los sabías todos.":"Las que te faltan vuelven primero en la próxima ronda."));return h})()));
+      const st=el("div","stack");st.append(go("star","Otra ronda","10 tarjetas más",flash),btn("Ver todos los trucos",null,()=>{tab="mem";render()}));main.replaceChildren(st);scrollTop();return}
+    const t=list[n],sb=el("div","sbar"),inner=el("div"),x=btn(null,"ib",()=>{tab="mem";render()});x.append(icon("close"));x.setAttribute("aria-label","Salir");
+    const info=el("div","sinfo");info.append(el("strong",null,(n+1)+" de "+list.length),el("span",null,TRU.G[t.g]));inner.append(x,info);const pr=el("div","prog"),f=el("i");f.style.width=(n/list.length*100)+"%";pr.append(f);sb.append(inner,pr);setTop(sb);
+    const c=el("section","card fc");c.append(el("h2",null,t.t),el("p","mn",t.m),el("p","mut","Di en voz alta qué significa cada parte. Luego revisa."));
+    const show=btn("Ver el truco","pri",()=>{show.remove();c.append(trickBody(t,true));const tw=el("div","two");const f1=btn("Me falta",null,()=>{MEM[t.id]=0;L.set("nb_mem",MEM);n++;card()}),f2=btn("Lo sabía","pri",()=>{MEM[t.id]=1;L.set("nb_mem",MEM);ok++;n++;card()});f1.dataset.k="f1";f2.dataset.k="f2";tw.append(f1,f2);tw.style.marginTop="14px";c.append(tw)});
+    show.dataset.k="show";show.style.marginTop="12px";c.append(show,el("p","kbd mut","Teclado: Espacio para ver · 1 = me falta · 2 = lo sabía"));main.replaceChildren(c);main.className="qa";scrollTop();
+  };card();
+}
+
+/* ---------- arma tu simulacro ---------- */
+const SIMDEF={src:["all"],years:[2024,2022,2019,2018,0],areas:["H","R","P"],types:[],n:20,mode:"exam",sec:180,prop:true,grp:false};
+function simPool(C){const k=day();return Q.filter(q=>C.years.includes(q.y)&&C.areas.includes(q.t)&&(!C.types.length||C.types.includes(q.s))&&(C.src.includes("all")||C.src.some(x=>{const s=st(q);return x==="bad"?state(q)==="x":x==="doubt"?!!s&&s.l===1&&s.u===0:x==="fav"?FAV.includes(q.id):x==="seen"?!!s:x==="new"?!s:x==="due"?!!s&&s.d<=k:false})))}
+function takeArea(list,k){if(!list.length||list[0].t!=="H")return list.slice(0,k);const gs=[...new Set(list.map(q=>q.g))],out=[];for(const g of gs){if(out.length>=k)break;out.push(...list.filter(q=>q.g===g).sort((a,b)=>a.n-b.n))}return out.slice(0,k)}
+function buildSim(C){
+  const p=shuf(simPool(C)),N=C.n?Math.min(C.n,p.length):p.length;let out=[];
+  const areas=C.areas.filter(a=>p.some(q=>q.t===a));
+  if(N<p.length&&C.prop&&areas.length>1){const W={H:10,R:15,P:50},tw=areas.reduce((x,a)=>x+W[a],0),qt={};areas.forEach(a=>qt[a]=Math.round(N*W[a]/tw));
+    const diff=N-areas.reduce((x,a)=>x+qt[a],0);qt[areas.includes("P")?"P":areas[0]]+=diff;
+    areas.forEach(a=>out.push(...takeArea(p.filter(q=>q.t===a),qt[a])));
+    if(out.length<N)out.push(...p.filter(q=>!out.includes(q)).slice(0,N-out.length));}
+  else out=p.slice(0,N);
+  out=areaOrder(shuf(out));
+  return out;
+}
+function simPage(){
+  const C=Object.assign({},SIMDEF,L.get("nb_sim",{}));clearInterval(timer);S=null;document.body.classList.remove("focus");setNav();
+  setTop(band("Arma tu simulacro","Tú eliges cuántas preguntas y qué mezclar"));main.replaceChildren();
+  const sec=(t,sub,...kids)=>{const c=el("section","card");c.append(el("h3",null,t));if(sub)c.append(el("p","mut",sub));c.append(...kids);return c};
+  const chips=(opts,get,set,multi)=>{const w=el("div","chips");opts.forEach(([v,lab])=>{const b=btn(lab,null,()=>{set(v);paint();upd()});b.dataset.v=String(v);w.append(b)});
+    const paint=()=>[...w.children].forEach(b=>{const v=opts.find(o=>String(o[0])===b.dataset.v)[0];b.setAttribute("aria-pressed",String(multi?get().includes(v):get()===v))});paint();w.paint=paint;return w};
+  const tog=(arr,v,keep1)=>{const i=arr.indexOf(v);if(i>=0){if(keep1&&arr.length===1)return arr;arr.splice(i,1)}else arr.push(v);return arr};
+  const src=chips([["all","Todas"],["new","Nuevas, sin ver"],["seen","Todo mi repaso (ya vistas)"],["due","Pendientes de hoy"],["bad","Mis errores"],["doubt","Acerté con duda"],["fav","Guardadas"]],()=>C.src,v=>{if(v==="all")C.src=["all"];else{C.src=C.src.filter(x=>x!=="all");tog(C.src,v);if(!C.src.length)C.src=["all"]}},true);
+  const yrs=chips([[2024,"2024"],[2022,"2022"],[2019,"2019"],[2018,"2018"],[0,"De práctica"]],()=>C.years,v=>tog(C.years,v,true),true);
+  const ars=chips([["H","Comprensión"],["R","Razonamiento"],["P","Pedagogía"]],()=>C.areas,v=>tog(C.areas,v,true),true);
+  const td=el("details");td.append(el("summary",null,"Elegir tipos de pregunta (opcional)"));const tpaint=[];
+  for(const a of "HRP"){td.append(el("p","mut",AREA[a]));const w=chips(Object.keys(T).filter(k=>T[k].a===a).map(k=>[k,T[k].n]),()=>C.types,v=>tog(C.types,v),true);tpaint.push(w);td.append(w)}
+  const clr=btn("Quitar los tipos elegidos",null,()=>{C.types=[];tpaint.forEach(w=>w.paint());upd()});clr.style.marginTop="10px";td.append(clr);if(C.types.length)td.open=true;
+  const nIn=el("input");nIn.id="sim-n";nIn.type="number";nIn.min="1";nIn.max="357";nIn.inputMode="numeric";nIn.placeholder="Otra cantidad";nIn.setAttribute("aria-label","Otra cantidad de preguntas");
+  const cnt=chips([[10,"10"],[20,"20"],[30,"30"],[50,"50"],[75,"75"],[0,"Todas"]],()=>C.n,v=>{C.n=v;nIn.value=""},false);
+  nIn.oninput=()=>{const v=parseInt(nIn.value,10);if(v>0){C.n=v;cnt.paint();upd()}};if(![10,20,30,50,75,0].includes(C.n))nIn.value=C.n;nIn.style.marginTop="10px";
+  const mode=chips([["exam","Examen: marco todo y veo mi nota al final"],["prac","Práctica: veo la respuesta y la explicación al marcar"]],()=>C.mode,v=>{C.mode=v;tw.hidden=v!=="exam"},false);
+  const tm=chips([[90,"1:30"],[120,"2:00"],[180,"3:00 (como el examen)"]],()=>C.sec,v=>C.sec=v,false),tw=el("div");tw.append(el("p","mut","Tiempo por pregunta"),tm);tw.hidden=C.mode!=="exam";
+  const opt=chips([["prop","Más pedagogía, como el examen real"]],()=>["prop"].filter(k=>C[k]),v=>C[v]=!C[v],true);
+  const info=el("p",null),go1=go("play","Empezar mi simulacro","",()=>{const list=buildSim(C);if(!list.length)return;L.set("nb_sim",C);C.mode==="exam"?start(list,"exam","Mi simulacro",{rest:list.length*C.sec*1000}):start(list,"prac","Mi simulacro")});
+  const bar=el("div","simbar");bar.append(info,go1);
+  function upd(){const pool=simPool(C).length,N=C.n?Math.min(C.n,pool):pool,by={H:0,R:0,P:0};simPool(C).forEach(q=>by[q.t]++);
+    info.textContent=pool?("Disponibles: "+pool+" · "+by.H+" comprensión · "+by.R+" razonamiento · "+by.P+" pedagogía"):"No hay preguntas con esta mezcla. Quita algún filtro.";
+    go1.disabled=!pool;go1.querySelector("small")?.remove();const sm=el("small",null,pool?pl(N,"pregunta","preguntas")+(C.mode==="exam"?" · "+hm(Math.max(1,Math.round(N*C.sec/60)))+" de reloj":" · con explicación"):"Ajusta los filtros");go1.querySelector("span").append(sm);L.set("nb_sim",C)}
+  const gridc=el("div","g2 simg");
+  gridc.append(sec("¿De dónde salen las preguntas?","Puedes elegir varias. «Todo mi repaso» son las que ya respondiste alguna vez.",src),sec("¿De qué años?",null,yrs),
+    sec("¿De qué áreas?",null,ars,td),sec("¿Cuántas preguntas?",null,cnt,nIn),sec("¿Cómo quieres darlo?",null,mode,tw),sec("Ajustes de la mezcla",null,opt));
+  main.append(gridc,bar);upd();scrollTop();
+}
+
+/* ---------- lectura en voz alta ---------- */
+const TTS={on:"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window,chunks:[],i:0,paused:false,gen:0,label:""};
+let TV=Object.assign({voice:"",rate:"n",pitch:"j",auto:false},L.get("nb_tts",{}));
+const RATES={l:.85,n:1.05,r:1.45},RN={l:"Lenta",n:"Normal",r:"Rápida"},PITCH={n:1,j:1.22};
+function voices(){if(!TTS.on)return[];const ord=["es-PE","es-419","es-MX","es-US","es-CO","es-AR","es-CL","es-ES"],ri=v=>{const i=ord.indexOf(v.lang.replace("_","-"));return i<0?20:i},q=v=>/natural|neural|google|online/i.test(v.name)?0:1;
+  return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>q(a)-q(b)||ri(a)-ri(b))}
+const pickVoice=()=>{const vs=voices();return vs.find(v=>v.name===TV.voice)||vs[0]||null};
+function cleanTxt(t){return String(t).replace(/S\/\s?/g,"soles ").replace(/n\.º/g,"número").replace(/[«»"“”]/g,"").replace(/×/g," por ").replace(/→/g,", ").replace(/·/g,", ").replace(/\s\+\s/g," más ").replace(/[\[\]|]/g," ").replace(/\s+/g," ").trim()}
+function chunks(t){const out=[];(cleanTxt(t).match(/[^.!?;:]+[.!?;:]*/g)||[]).forEach(x=>{x=x.trim();while(x.length>220){let k=x.lastIndexOf(", ",220);if(k<60)k=220;out.push(x.slice(0,k+1));x=x.slice(k+1).trim()}if(x)out.push(x)});return out}
+let ttsBar=null;
+function barUI(){
+  if(!ttsBar){ttsBar=el("div","ttsbar");ttsBar.id="tts";ttsBar.setAttribute("role","region");ttsBar.setAttribute("aria-label","Lectura en voz alta");document.body.append(ttsBar)}
+  const lab=el("span","tl1"),pz=btn(null,"ib",()=>{TTS.paused?ttsResume():ttsPause()}),sp=btn("Velocidad: "+RN[TV.rate],"spd",()=>{TV.rate={n:"r",r:"l",l:"n"}[TV.rate];L.set("nb_tts",TV);sp.textContent="Velocidad: "+RN[TV.rate];if(!TTS.paused){TTS.gen++;speechSynthesis.cancel();ttsNext()}}),x=btn(null,"ib",ttsStop);
+  lab.append(el("strong",null,TTS.label),el("small",null,TTS.paused?"En pausa":"Leyendo "+Math.min(TTS.i+1,TTS.chunks.length)+" de "+TTS.chunks.length));
+  pz.append(icon(TTS.paused?"play":"pause"));pz.setAttribute("aria-label",TTS.paused?"Seguir leyendo":"Pausar");x.append(icon("close"));x.setAttribute("aria-label","Dejar de leer");
+  ttsBar.replaceChildren(icon("vol"),lab,pz,sp,x);ttsBar.hidden=false;
+}
+function say(text,label){
+  if(!TTS.on){alert("Este navegador no puede leer en voz alta. Prueba con Chrome o Edge.");return}
+  TTS.gen++;speechSynthesis.cancel();TTS.chunks=chunks(text);TTS.i=0;TTS.paused=false;TTS.label=label||"Leyendo";if(!TTS.chunks.length)return;barUI();setTimeout(ttsNext,60);
+}
+function ttsNext(){
+  if(TTS.paused)return;if(TTS.i>=TTS.chunks.length){ttsStop();return}
+  const g=TTS.gen,u=new SpeechSynthesisUtterance(TTS.chunks[TTS.i]),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-PE";
+  u.rate=RATES[TV.rate]||1;u.pitch=PITCH[TV.pitch]||1;u.onend=u.onerror=()=>{if(g!==TTS.gen)return;TTS.i++;if(ttsBar&&!ttsBar.hidden)barUI();ttsNext()};speechSynthesis.speak(u);
+}
+function ttsPause(){TTS.paused=true;TTS.gen++;speechSynthesis.cancel();barUI()}
+function ttsResume(){TTS.paused=false;TTS.gen++;barUI();ttsNext()}
+function ttsStop(){if(!TTS.on)return;TTS.gen++;TTS.paused=false;speechSynthesis.cancel();if(ttsBar)ttsBar.hidden=true}
+function spk(label,getText){const b=btn(null,"spk",()=>say(getText(),label.replace(/^Escuchar ?/,"").replace(/^./,c=>c.toUpperCase())||"Lectura"));b.append(icon("vol"),el("span",null,label));return b}
+const trickText=t=>t.t+". Truco: "+t.m+". "+t.f+". "+t.l.map(([k,v])=>k+": "+v).join(". ")+". En el examen: "+t.x+". Trampa: "+t.o+". Ejemplo: "+t.e;
+const stratText=k=>{const t=k==="retro"?RETRO:T[k];return t.n+". "+(t.d||"")+". "+t.p.map((x,i)=>"Paso "+(i+1)+": "+x).join(" ")+" Ojo: "+t.o+(t.f?" Para ir rápido: "+t.f:"")};
+if(TTS.on&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>{});
+/* ---------- sesión ---------- */
+function resume(){const x=L.get("nb_cur",null);if(!x||!Array.isArray(x.ids))return null;if(x.ids.some(i=>!byId[i])||x.n>=x.ids.length)return null;x.mode=x.mode||(x.exam?"exam":"prac");x.res=(x.res||[]).map(v=>v===null?undefined:v);x.ans=(x.ans||[]).map(v=>v===null?undefined:v);return x}
+function keep(){if(!S)return;L.set("nb_cur",{ids:S.ids,n:S.mode==="exam"||S.res[S.n]===undefined?S.n:Math.min(S.n+1,S.ids.length-1),res:S.res,ans:S.ans,flag:S.flag,rq:S.rq,mode:S.mode,rest:S.mode==="exam"?Math.max(0,S.end-Date.now()):0,name:S.name,kind:S.kind})}
+function areaOrder(list){const o="PRH";return cluster(list.slice().sort((a,b)=>o.indexOf(a.t)-o.indexOf(b.t)))}
+function start(list,mode,name,o={}){
+  if(!list.length)return;list=areaOrder(list);
+  S={ids:list.map(q=>q.id),mode,name,n:0,res:[],ans:[],flag:[],rq:[],kind:o.kind||"",end:mode==="exam"?Date.now()+(o.rest!=null?o.rest:list.length*180000):0,t0:Date.now(),done:false};
+  clearInterval(timer);timer=setInterval(tick,500);document.body.classList.add("focus");show();
+}
+function tick(){if(!S)return;const c=document.getElementById("clock"),qc=document.getElementById("qclock");const ms=Date.now()-S.t0,left=180000-ms,txt=left>=0?mmss(left):"+"+mmss(-left),late=left<0;if(S.mode==="exam"){if(c)c.textContent=hms(S.end-Date.now());if(qc){qc.textContent=txt;qc.classList.toggle("late",late)}if(Date.now()>=S.end)finish()}else if(c&&!S.done){c.textContent=txt;c.classList.toggle("late",late)}}
+function quit(){keep();render()}
+function sessionBar(q){
+  const sb=el("div","sbar"),inner=el("div"),x=btn(null,"ib",quit);x.append(icon("close"));x.setAttribute("aria-label","Salir y guardar");
+  const info=el("div","sinfo");info.append(el("strong",null,(S.n+1)+" de "+S.ids.length),el("span",null,S.name+" · "+(q.y?"Examen "+q.y+", n.º "+q.n:"Pregunta de práctica")));
+  const c=el("span","clock");c.id="clock";c.textContent=S.mode==="exam"?hms(S.end-Date.now()):"3:00";const qc=el("span","qclock","3:00");qc.id="qclock";qc.title="Tiempo para esta pregunta";
+  inner.append(x,info);if(S.mode==="exam"){const w=el("div","clocks");w.append(qc,c);inner.append(w)}else inner.append(c);const pr=el("div","prog"),f=el("i");f.style.width=(S.n/S.ids.length*100)+"%";pr.append(f);sb.append(inner,pr);return sb;
+}
+function context(q){
+  if(!q.c&&!q.i.length&&!q.tb)return null;
+  const prev=S.n>0?byId[S.ids[S.n-1]]:null,same=prev&&prev.c===q.c&&q.c;
+  const d=el("details","ctx");d.open=!same||wide();d.append(el("summary",null,same?"Ver la misma situación":"Situación o texto"));
+  if(q.c){d.append(spk("Escuchar el texto",()=>q.c));d.append(el("div","pre",q.c))}if(q.tb){const w=el("div","tw"),t=el("table","res");q.tb.forEach((r,i)=>{const tr=el("tr");r.forEach(v=>tr.append(el(i?"td":"th",null,v)));t.append(tr)});w.append(t);d.append(w)}q.i.forEach(f=>{const m=el("img");m.src="img/"+f;m.alt="Figura de la pregunta";m.loading="lazy";d.append(m)});return d;
+}
+function show(){
+  const q=byId[S.ids[S.n]];S.t0=Date.now();S.done=false;setTop(sessionBar(q));
+  const chip=el("span","chip a-"+q.t,S.mode==="exam"?AREA[q.t]:T[q.s].n),c=context(q),Lf=el("div","qleft"),R=el("div","qright");
+  Lf.append(chip);if(c)Lf.append(c);main.replaceChildren(Lf,R);main.className=c?"qa twoc":"qa";ttsStop();R.append(spk("Escuchar la pregunta",()=>"Pregunta. "+q.q+" "+[...main.querySelectorAll(".opt")].map((b,i)=>"Alternativa "+"ABC"[i]+": "+b.lastChild.textContent+".").join(" ")),el("p","pre qtxt",q.q));
+  const s=el("div","stack");R.append(s);
+  if(S.mode==="exam")return showExam(q,s,R);
+  let sel=null;const conf=el("div","conf");conf.hidden=true;
+  shuf(q.o).forEach((o,n)=>{const b=btn(null,"opt",()=>{if(S.done)return;sel=o;[...s.children].forEach(x=>x.classList.toggle("sel",x===b));conf.hidden=false;conf.scrollIntoView({block:"nearest",behavior:"smooth"})});b.dataset.o=o;b.append(el("span","b","ABC"[n]),el("span",null,o));s.append(b)});
+  conf.append(el("p",null,"¿Qué tan seguro estás?"));const tw=el("div","two");const b1=btn("Seguro","pri",()=>check(q,sel,true,s,conf)),b2=btn("Con duda",null,()=>check(q,sel,false,s,conf));b1.dataset.k="sure";b2.dataset.k="doubt";tw.append(b1,b2);tw.style.marginTop="6px";conf.append(tw);if(TV.auto)setTimeout(()=>{const b=R.querySelector(".spk");if(b)b.click()},300);R.append(conf,el("p","kbd mut","Teclado: A, B o C para elegir · Enter = seguro · D = con duda · → siguiente · L = escuchar · Esc = salir"));scrollTop();
+}
+function check(q,sel,sure,s,conf){
+  if(S.done||sel==null)return;S.done=true;const ms=Date.now()-S.t0,ok=sel===q.a;S.res[S.n]=ok;S.ans[S.n]=sel;grade(q,ok,sure,ms);
+  const again=!ok&&!S.rq.includes(q.id);if(again){S.rq.push(q.id);S.ids.push(q.id)}keep();
+  [...s.children].forEach(b=>{b.disabled=true;b.style.opacity=1;if(b.dataset.o===q.a)b.classList.add("ok");else if(b.dataset.o===sel)b.classList.add("no")});
+  const v=el("div","verdict "+(ok?"ok":"no"));v.append(icon(ok?"ok":"no"),el("span",null,ok?(sure?"Correcto":"Correcto, pero dudaste: volverá mañana"):(sure?"Esa no es, y estabas seguro: revísala con calma":"Esa no es. La correcta está en verde")));
+  const w=el("div","why");w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));const wo=others(q,[...s.children].map(b=>b.dataset.o));if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);const expT=()=>v.textContent+". Por qué: "+(q.e||"")+(wo?" Por qué no las otras. "+[...wo.children].map(p=>p.textContent).join(" "):"");w.prepend(spk("Escuchar la explicación",expT));if(TV.auto)say(expT(),"Explicación");else ttsStop();
+  const dt=el("details");dt.open=!ok;dt.append(el("summary",null,"Cómo pensar: "+T[q.s].n),strat(q.s));w.append(dt);
+  if(q.r){const d2=el("details");d2.append(el("summary",null,RETRO.n),strat("retro"));w.append(d2)}
+  const tk=q.m&&trick(q.m);if(tk){const d3=el("details");d3.append(el("summary",null,"Truco para recordar: "+tk.m),el("p",null,tk.t),trickBody(tk));w.append(d3)}
+  if(!ok){w.append(el("h3",null,"¿Por qué fallaste?"));const ch=el("div","chips");let cur=null;WHYS.forEach(([k,n])=>{const b=btn(n,null,()=>{if(cur)WHY[cur]=Math.max(0,(WHY[cur]||0)-1);if(cur===k){cur=null}else{cur=k;WHY[k]=(WHY[k]||0)+1}L.set("nb_why",WHY);[...ch.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b&&cur===k)))});b.setAttribute("aria-pressed","false");ch.append(b)});w.append(ch);if(again)w.append(el("p","mut","Esta pregunta volverá al final de la ronda."))}
+  w.append(el("p","mut","Tardaste "+mmss(ms)+". La meta es 3:00 por pregunta."));
+  const tw=el("div","two"),fv=btn(null,"flag",()=>{const on=!FAV.includes(q.id);FAV=on?[...FAV,q.id]:FAV.filter(x=>x!==q.id);L.set("nb_fav",FAV);fv.setAttribute("aria-pressed",String(on));fv.lastChild.textContent=on?"Guardada":"Guardar"});
+  fv.append(icon("star"),el("span",null,FAV.includes(q.id)?"Guardada":"Guardar"));fv.setAttribute("aria-pressed",String(FAV.includes(q.id)));fv.style.cssText="display:flex;gap:8px;align-items:center;justify-content:center";
+  const nb=btn(S.n+1<S.ids.length?"Siguiente":"Ver resultado","pri",next);nb.dataset.k="next";tw.append(fv,nb);w.append(tw);
+  conf.replaceWith(v);v.after(w);v.scrollIntoView({block:"start",behavior:"smooth"});
+  const c=document.getElementById("clock");if(c){c.textContent=mmss(ms);c.classList.toggle("late",ms>180000)}
+}
+function others(q,order){if(!q.w)return null;const d=el("div","wrong");order.filter(o=>o!==q.a&&q.w[o]).forEach(o=>{const p=el("p");p.append(el("strong",null,"«"+(o.length>80?o.slice(0,78)+"…":o)+"» "),document.createTextNode(q.w[o]));d.append(p)});return d.children.length?d:null}
+function speed(){const seen=shuf(Q.filter(q=>q.t!=="H"&&st(q))).sort((a,b)=>tier(a)-tier(b)),pool=seen.length>=10?seen:[...seen,...shuf(Q.filter(q=>q.t!=="H"&&!st(q)))];return pool.slice(0,10)}
+function next(){S.n++;if(S.n>=S.ids.length)finish();else{keep();show()}}
+const marked=()=>S.ans.filter(v=>v!==undefined).length;
+function showExam(q,s,R){
+  q.o.forEach((o,n)=>{const b=btn(null,"opt"+(S.ans[S.n]===o?" sel":""),()=>{S.ans[S.n]=o;S.res[S.n]=o===q.a;[...s.children].forEach(x=>x.classList.toggle("sel",x===b));cnt.textContent=countTxt();keep()});b.append(el("span","b","ABC"[n]),el("span",null,o));s.append(b)});
+  const fl=btn(null,"flag",()=>{S.flag[S.n]=!S.flag[S.n];fl.setAttribute("aria-pressed",String(!!S.flag[S.n]));keep()});fl.append(icon("flag"),el("span",null,"Marcar para volver a revisar"));fl.style.cssText="display:flex;gap:10px;align-items:center;margin-top:12px";fl.setAttribute("aria-pressed",String(!!S.flag[S.n]));
+  const nav=el("div","two"),pv=btn("Anterior",null,()=>{S.n--;keep();show()}),nx=btn("Siguiente","pri",()=>{S.n++;keep();show()});pv.dataset.k="eprev";nx.dataset.k="enext";pv.disabled=S.n===0;nx.disabled=S.n===S.ids.length-1;nav.append(pv,nx);
+  const countTxt=()=>"Marcadas: "+marked()+" de "+S.ids.length+(S.flag.filter(Boolean).length?" · por revisar: "+S.flag.filter(Boolean).length:""),cnt=el("p","mut",countTxt());
+  const sh=tile("sheet","Ver hoja de respuestas","Salta a cualquier pregunta",sheet);
+  const end=el("div","stack"),send=btn("Entregar examen",null,()=>{const falta=S.ids.length-marked();if(falta&&send.dataset.sure!=="1"){send.dataset.sure="1";send.textContent="Te faltan "+falta+". Toca otra vez para entregar";return}finish()});
+  end.append(sh,send,btn("Salir (se guarda)",null,quit));R.append(fl,nav,cnt,end,el("p","kbd mut","Teclado: A, B o C para marcar · ← → para moverte · F para marcar como dudosa"));scrollTop();
+}
+function sheet(){
+  main.className="qa";main.replaceChildren(el("h2",null,"Hoja de respuestas"),el("p","mut","Negro: marcada. Rojo: por revisar. Toca un número para ir a esa pregunta."));
+  const g=el("div","grid");S.ids.forEach((id,i)=>{const b=btn(null,(S.ans[i]!==undefined?"a":"")+(S.flag[i]?" f":"")+(i===S.n?" c":""),()=>{S.n=i;keep();show()});b.append(el("span",null,String(i+1)),el("i"));b.setAttribute("aria-label","Pregunta "+(i+1)+(S.ans[i]!==undefined?", marcada":", sin marcar")+(S.flag[i]?", por revisar":""));g.append(b)});
+  const back=btn("Volver a la pregunta "+(S.n+1),"pri",show);back.style.marginTop="16px";main.append(g,back);scrollTop();
+}
+function finish(){
+  clearInterval(timer);L.del("nb_cur");const exam=S.mode==="exam",seen=new Set(),A={H:[0,0,0],R:[0,0,0],P:[0,0,0]},wrong=[];let got=0,max=0,ok=0,done=0;
+  S.ids.forEach((id,i)=>{if(seen.has(id))return;seen.add(id);const q=byId[id],a=A[q.t],answered=S.ans[i]!==undefined;
+    if(exam){a[2]++;max+=PTS[q.t];if(answered)grade(q,S.res[i],!S.flag[i],0)}else{if(!answered)return;a[2]++;max+=PTS[q.t]}
+    if(answered){a[1]++;done++}if(S.res[i]){a[0]++;ok++;got+=PTS[q.t]}else if(answered||exam)wrong.push([q,i])});
+  const p=pct(got,max);
+  if(done){const h=L.get("nb_hist",[]);h.unshift({f:new Date().toLocaleDateString("es-PE",{day:"numeric",month:"short"}),t:S.name+" ("+done+")",p});L.set("nb_hist",h.slice(0,10))}
+  const name=S.name,full=name==="Simulacro completo",ans=S.ans.slice();S=null;document.body.classList.remove("focus");setNav();
+  const head=el("div");const total=seen.size;head.append(el("span","big",p+" %"),el("p",null,ok+" de "+(exam?total:done)+" correctas · "+got+" de "+max+" puntos"+(exam&&done<total?" · "+pl(total-done,"quedó","quedaron")+" sin marcar":"")));
+  setTop(band("Resultado",name,head));
+  main.replaceChildren(el("p",null,p>=70?"Pasas la meta de práctica de 70 %. Sigue así.":"La meta de práctica es 70 %. Repasa las que fallaste y vuelve a intentar."));
+  const tb=el("table","res"),tr=el("tr");["Área","Correctas","Puntos"].forEach(x=>tr.append(el("th",null,x)));tb.append(tr);
+  for(const a of "HRP"){const v=A[a];if(!v[2])continue;const r=el("tr");r.append(el("td",null,AREA[a]),el("td",null,v[0]+"/"+v[2]),el("td",null,(v[0]*PTS[a])+"/"+(v[2]*PTS[a])));tb.append(r)}
+  main.append(tb);if(full)main.append(el("p","mut","Referencia: en el concurso de 2022, pedagogía exigía al menos 84 de 150 puntos."));
+  const s=el("div","stack");if(wrong.length)s.append(go("redo",exam?"Repasar las que fallé o dejé en blanco":"Repasar las que fallé",pl(wrong.length,"pregunta","preguntas")+", con explicación",()=>start(wrong.map(x=>x[0]),"prac","Repaso de fallos")));s.append(btn("Volver al inicio",wrong.length?"":"pri",render));main.append(s);
+  if(exam&&wrong.length){main.append(el("h2",null,"Revisa cada error"));wrong.forEach(([q,i])=>{const d=el("details");d.append(el("summary",null,(i+1)+". "+q.q.slice(0,90)+(q.q.length>90?"…":"")),el("p",null,"Marcaste: "+(ans[i]||"nada")),el("p",null,"Correcta: "+q.a));const w=el("p");w.append(el("strong",null,"Por qué: "),document.createTextNode(q.e||""));d.append(w);const wo=others(q,q.o);if(wo)d.append(wo);main.append(d)})}
+  scrollTop();
+}
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),q=sel=>main.querySelector(sel),vis=b=>b&&!b.disabled&&!b.closest("[hidden]");
+  if(q(".fc")){const m={" ":"show",enter:"show","1":"f1","2":"f2"}[k],b=m&&q('[data-k="'+m+'"]');if(vis(b)){b.click();e.preventDefault()}return}
+  if(!S||!document.body.classList.contains("focus"))return;
+  if(k==="escape"){quit();return}
+  if(k==="l"){const b=q(".qright .spk");if(b){b.click();e.preventDefault()}return}
+  const i={a:0,b:1,c:2,"1":0,"2":1,"3":2}[k],o=[...main.querySelectorAll(".opt")][i];
+  if(i!=null&&vis(o)){o.click();e.preventDefault();return}
+  const m=S.mode==="exam"?{arrowright:"enext",arrowleft:"eprev"}[k]:{enter:S.done?"next":"sure",arrowright:S.done?"next":null,d:S.done?null:"doubt"}[k];
+  if(S.mode==="exam"&&k==="f"){const f=q(".flag");if(f){f.click();e.preventDefault()}return}
+  const b=m&&q('[data-k="'+m+'"]');if(vis(b)){b.click();e.preventDefault()}
+});
+/* ---------- entrada ---------- */
+const CODE="MAESTRO2027";
+function enter(){
+  if(L.get("nb_ok",null)===CODE){render();return}
+  document.body.classList.add("focus");setTop(band("Práctica para el nombramiento","Concurso de nombramiento · primaria"));
+  const f=el("form","stack"),i=el("input"),m=el("p","mut"),b=el("button","pri","Entrar");i.id="code";i.placeholder="Escribe el código";i.autocomplete="off";i.setAttribute("aria-label","Código de acceso");b.type="submit";f.append(i,b,m);
+  f.onsubmit=e=>{e.preventDefault();if(i.value.trim().toUpperCase()===CODE){L.set("nb_ok",CODE);render()}else m.textContent="Ese código no es. Pídelo a quien te envió el enlace."};
+  main.replaceChildren(el("p",null,"Ingresa tu código de acceso."),f);
+}
+document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";
+const pT=fetch("trucos.json").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
+fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  Q=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:x.m||"",mm:x.mm||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
+  Q.forEach(q=>{q.g=q.t==="H"?q.y+"|"+q.c.slice(0,80):"";byId[q.id]=q});
+  const old=L.get("nb_bad2",null);if(Array.isArray(old)&&!Object.keys(SR).length){old.forEach(id=>{if(byId[id])SR[id]={b:0,d:day(),n:1,k:0,l:0,u:0,t:0,c:0}});L.set("nb_srs",SR)}
+  pT.then(enter);
+}).catch(()=>{main.replaceChildren(el("p",null,"No se pudieron cargar las preguntas. Revisa tu conexión y recarga la página."))});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "name": "Práctica para el nombramiento",
+ "short_name": "Nombramiento",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1f5fbf",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "/",
+ "scope": "./",
+ "orientation": "any",
+ "description": "Practica para el examen de nombramiento docente de primaria: preguntas de exámenes 2018 a 2024 con explicación, repaso diario, simulacros, trucos para memorizar y lectura en voz alta. Funciona sin internet.",
+ "categories": [
+  "education"
+ ],
+ "dir": "ltr",
+ "screenshots": [
+  {
+   "src": "shot-celular.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Pantalla Hoy en el celular"
+  },
+  {
+   "src": "shot-pc.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Pantalla Hoy en la computadora"
+  }
+ ]
+}
