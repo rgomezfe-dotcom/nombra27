@@ -375,7 +375,7 @@ function av(){
     if(!voices().length)aj.append(el("p","mut","Si no aparece ninguna voz en español, instálala en la configuración de texto a voz de tu celular o computadora."))}
   aj.append(el("strong",null,"Apariencia"));const ap=el("div","seg"),cur=L.get("nb_theme","auto");[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].forEach(([k,n])=>{const b=btn(n,null,()=>{L.set("nb_theme",k);applyTheme();av()});b.setAttribute("aria-pressed",String(cur===k));ap.append(b)});aj.append(ap,el("p","mut","Automático sigue el modo de tu celular o computadora."));
   const sz=L.get("nb_size","m");aj.append(el("strong",null,"Tamaño de letra"));const z=el("div","seg");[["s","Pequeña"],["m","Normal"],["l","Grande"]].forEach(([k,n])=>{const b=btn(n,null,()=>{L.set("nb_size",k);document.documentElement.dataset.size=k;av()});b.setAttribute("aria-pressed",String(sz===k));z.append(b)});aj.append(z);
-  const rs=btn("Borrar todo mi avance",null,()=>{if(rs.dataset.sure!=="1"){rs.dataset.sure="1";rs.textContent="Se borrará todo. Toca otra vez para confirmar";return}["nb_srs","nb_days","nb_streak","nb_why","nb_fav","nb_hist","nb_cur","nb_bad2"].forEach(L.del);SR={};DAYS={};STK={d:0,c:0};WHY={};FAV=[];av()});rs.style.marginTop="16px";aj.append(rs);main.append(el("h2",null,"Mi diario"),diary(),aj);scrollTop();
+  const rs=btn("Borrar todo mi avance",null,()=>{if(rs.dataset.sure!=="1"){rs.dataset.sure="1";rs.textContent="Se borrará todo. Toca otra vez para confirmar";return}["nb_srs","nb_days","nb_streak","nb_why","nb_fav","nb_hist","nb_cur","nb_bad2"].forEach(L.del);SR={};DAYS={};STK={d:0,c:0};WHY={};FAV=[];av()});rs.style.marginTop="16px";aj.append(rs);main.append(el("h2",null,"Mi diario"),diary(),el("h2",null,"Copia de mi avance"),backupBox(),aj);scrollTop();
 }
 
 /* ---------- memoriza ---------- */
@@ -532,6 +532,25 @@ function gRoute(t){
     const st=el("div","stack");st.append(go("play","Siguiente sigla","Te elijo la que más te falta",()=>gRoute()),btn("Repetir esta",null,()=>gRoute(t)),btn("Volver a Memoriza",null,()=>{tab="mem";render()}));
     main.replaceChildren(rb,st);scrollTop()};
   s1()}
+
+/* ---------- copia de seguridad del avance ---------- */
+function backupData(){const d={app:"nombra27",v:1,f:new Date().toISOString(),k:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("nb_")&&k!=="nb_cur")d.k[k]=localStorage.getItem(k)}return d}
+function backupBox(){const c=el("section","card");
+  const last=L.get("nb_bk",null);
+  c.append(el("p",null,"Tu avance se guarda solo en este equipo. Guarda una copia para pasarlo a otro celular, a la laptop o por si borras la app."),
+    el("p","mut",last?"Última copia: "+last:"Aún no has guardado ninguna copia."));
+  const msg=el("p","mut");
+  const save=btn(null,"pri go",async()=>{const d=backupData(),txt=JSON.stringify(d),name="mi-avance-nombra27-"+new Date().toISOString().slice(0,10)+".json",file=new Blob([txt],{type:"application/json"});
+    try{const f=new File([file],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mi avance Nombra27"})}else{const a=el("a");a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove()}
+      L.set("nb_bk",new Date().toLocaleDateString("es-PE",{day:"numeric",month:"short",year:"numeric"}));msg.textContent="Copia lista: «"+name+"». Guárdala en tu WhatsApp, Drive o correo."}
+    catch(e){msg.textContent="No se pudo guardar. Prueba otra vez."}});
+  save.append(icon("star"),el("span",null,"Guardar mi avance"));
+  const inp=el("input");inp.type="file";inp.accept=".json,application/json";inp.hidden=true;
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=="nombra27"||!d.k)throw 0;
+      Object.entries(d.k).forEach(([k,v])=>{if(k.startsWith("nb_"))localStorage.setItem(k,v)});msg.textContent="Avance recuperado. Abriendo…";setTimeout(()=>location.reload(),800)}
+    catch(e){msg.textContent="Ese archivo no es una copia de Nombra27."}};r.readAsText(f)};
+  const load=btn(null,"go",()=>inp.click());load.append(icon("redo"),el("span",null,"Recuperar mi avance"));
+  c.append(el("div","stack"),inp,msg);c.querySelector(".stack").append(save,load);return c}
 
 /* ---------- arma tu simulacro ---------- */
 const SIMDEF={src:["all"],years:[2024,2022,2019,2018,0],areas:["H","R","P"],types:[],n:20,mode:"exam",sec:180,prop:true,grp:false};
