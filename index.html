@@ -296,7 +296,7 @@ function hoy(){
     tile("clock","Simulacro corto","Unas 20 preguntas, 3 minutos para cada una",()=>start(simulacro(false),"exam","Simulacro corto")));
   sm.append(tile("redo","Reto de velocidad","10 preguntas que ya viste, 1:30 para cada una",()=>start(speed(),"exam","Reto de velocidad",{rest:900000})));
   main.append(sm);const kids=[...main.children],cut=kids.indexOf(sh)+1,A=el("div"),B=el("div");A.append(...kids.slice(0,cut));B.append(...kids.slice(cut));B.firstChild&&B.firstChild.classList.add("first");main.replaceChildren(grid("dash",A,B));
-  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024) y 27 de práctica. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
+  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024) , 27 de práctica y 153 de tus clases. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
 }
 function prac(){
   setTop(band("Practicar","Elige qué estudiar"));main.replaceChildren(grid("stack",go("sheet","Arma tu simulacro","Mezcla a tu gusto: años, áreas, errores, dudas y cantidad",simPage)));
@@ -310,6 +310,7 @@ function prac(){
   for(const a of "HRP"){const col=el("div");tg.append(col);col.append(el("h3","a-"+a,AREA[a]));const s=el("div","stack");Object.keys(T).filter(k=>T[k].a===a).forEach(k=>{const x=typeStats(k),b=btn(null,"",()=>typePage(k)),hd=el("div","row");hd.append(el("span",null,T[k].n),el("small",null,x.n?x.acc+" %":x.total+" preg."));b.append(hd);if(x.n)b.append(bar(x.acc));s.append(b)});s.style.marginBottom="18px";col.append(s)}
   const rq=Q.filter(q=>q.r);const rb=tile("exam",RETRO.n,rq.length+" preguntas de varias áreas",()=>typePage("retro"));main.append(rb);
   main.append(el("h2",null,"Por examen"));const ex=el("div","two g4");[2024,2022,2019,2018].forEach(y=>ex.append(tile("exam","Examen "+y,Q.filter(q=>q.y===y).length+" preguntas",()=>examPage(y))));main.append(ex);
+  const cl=Q.filter(q=>q.src);if(cl.length){main.append(el("h2",null,"De tus clases"),el("p","mut","Preguntas de tus clases y semanas de repaso, con su explicación."));const cs=el("div","stack g3");cs.append(tile("play","Todas las de tus clases",cl.length+" preguntas",()=>start(order(cl),"prac","Tus clases")));[...new Set(cl.map(q=>q.src))].forEach(n=>{const qs=cl.filter(q=>q.src===n);cs.append(tile("exam",n,qs.length+" preguntas",()=>start(qs,"prac","Tus clases")))});main.append(cs)}
 }
 function strat(k,open){const t=k==="retro"?RETRO:T[k],w=el("div","strat");if(t.d)w.append(el("p",null,t.d));const ol=el("ol");t.p.forEach(x=>ol.append(el("li",null,x)));w.append(ol);const o=el("p","ojo");o.append(el("strong",null,"Ojo: "),document.createTextNode(t.o));w.append(o);if(t.f){const f=el("p","fast");f.append(el("strong",null,"Para ir rápido: "),document.createTextNode(t.f));w.append(f)}w.prepend(spk("Escuchar",()=>stratText(k)));return w}
 function typePage(k){
@@ -444,7 +445,7 @@ function simPage(){
   const td=el("details");td.append(el("summary",null,"Elegir tipos de pregunta (opcional)"));const tpaint=[];
   for(const a of "HRP"){td.append(el("p","mut",AREA[a]));const w=chips(Object.keys(T).filter(k=>T[k].a===a).map(k=>[k,T[k].n]),()=>C.types,v=>tog(C.types,v),true);tpaint.push(w);td.append(w)}
   const clr=btn("Quitar los tipos elegidos",null,()=>{C.types=[];tpaint.forEach(w=>w.paint());upd()});clr.style.marginTop="10px";td.append(clr);if(C.types.length)td.open=true;
-  const nIn=el("input");nIn.id="sim-n";nIn.type="number";nIn.min="1";nIn.max="357";nIn.inputMode="numeric";nIn.placeholder="Otra cantidad";nIn.setAttribute("aria-label","Otra cantidad de preguntas");
+  const nIn=el("input");nIn.id="sim-n";nIn.type="number";nIn.min="1";nIn.max=String(Q.length);nIn.inputMode="numeric";nIn.placeholder="Otra cantidad";nIn.setAttribute("aria-label","Otra cantidad de preguntas");
   const cnt=chips([[10,"10"],[20,"20"],[30,"30"],[50,"50"],[75,"75"],[0,"Todas"]],()=>C.n,v=>{C.n=v;nIn.value=""},false);
   nIn.oninput=()=>{const v=parseInt(nIn.value,10);if(v>0){C.n=v;cnt.paint();upd()}};if(![10,20,30,50,75,0].includes(C.n))nIn.value=C.n;nIn.style.marginTop="10px";
   const mode=chips([["exam","Examen: marco todo y veo mi nota al final"],["prac","Práctica: veo la respuesta y la explicación al marcar"]],()=>C.mode,v=>{C.mode=v;tw.hidden=v!=="exam"},false);
@@ -507,7 +508,7 @@ function tick(){if(!S)return;const c=document.getElementById("clock"),qc=documen
 function quit(){keep();render()}
 function sessionBar(q){
   const sb=el("div","sbar"),inner=el("div"),x=btn(null,"ib",quit);x.append(icon("close"));x.setAttribute("aria-label","Salir y guardar");
-  const info=el("div","sinfo");info.append(el("strong",null,(S.n+1)+" de "+S.ids.length),el("span",null,S.name+" · "+(q.y?"Examen "+q.y+", n.º "+q.n:"Pregunta de práctica")));
+  const info=el("div","sinfo");info.append(el("strong",null,(S.n+1)+" de "+S.ids.length),el("span",null,S.name+" · "+(q.y?"Examen "+q.y+", n.º "+q.n:(q.src||"Pregunta de práctica"))));
   const c=el("span","clock");c.id="clock";c.textContent=S.mode==="exam"?hms(S.end-Date.now()):"3:00";const qc=el("span","qclock","3:00");qc.id="qclock";qc.title="Tiempo para esta pregunta";
   inner.append(x,info);if(S.mode==="exam"){const w=el("div","clocks");w.append(qc,c);inner.append(w)}else inner.append(c);const pr=el("div","prog"),f=el("i");f.style.width=(S.n/S.ids.length*100)+"%";pr.append(f);sb.append(inner,pr);return sb;
 }
@@ -605,7 +606,7 @@ function enter(){
 document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";
 const pT=fetch("trucos.json").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
 fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  Q=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:x.m||"",mm:x.mm||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
+  Q=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:x.m||"",mm:x.mm||[],src:x.src||"",w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
   Q.forEach(q=>{q.g=q.t==="H"?q.y+"|"+q.c.slice(0,80):"";byId[q.id]=q});
   const old=L.get("nb_bad2",null);if(Array.isArray(old)&&!Object.keys(SR).length){old.forEach(id=>{if(byId[id])SR[id]={b:0,d:day(),n:1,k:0,l:0,u:0,t:0,c:0}});L.set("nb_srs",SR)}
   pT.then(enter);
