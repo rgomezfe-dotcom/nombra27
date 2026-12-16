@@ -830,5 +830,5 @@ fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
 }).catch(()=>{main.replaceChildren(el("p",null,"No se pudieron cargar las preguntas. Revisa tu conexión y recarga la página."))});
 }
 </script>
-</body>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3b5bfd"><link rel="apple-touch-icon" href="icon-192.png">
