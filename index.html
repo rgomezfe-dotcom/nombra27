@@ -160,7 +160,7 @@ nav button svg{transition:transform .15s}
 nav button[aria-current=page] svg{width:44px;height:30px;padding:4px 10px;border-radius:12px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),0 5px 10px -5px var(--c2)}
 nav button[data-k=hoy]{--c1:var(--g1-hoy);--c2:var(--g2-hoy)}nav button[data-k=prac]{--c1:var(--g1-prac);--c2:var(--g2-prac)}nav button[data-k=mem]{--c1:var(--g1-mem);--c2:var(--g2-mem)}nav button[data-k=estr]{--c1:var(--g1-estr);--c2:var(--g2-estr)}nav button[data-k=av]{--c1:var(--g1-av);--c2:var(--g2-av)}
 @media (min-width:1000px){.band{border-radius:0 0 0 32px}nav button[aria-current=page] svg{width:40px;height:40px;padding:8px}}
-.tile svg,.go svg{width:44px;height:44px;padding:10px}nav button{font-size:.72rem}@media (min-width:1000px){nav button{font-size:.95rem}.tile svg,.go svg{width:46px;height:46px}h1{font-size:2.6rem}.band .num{font-size:2.2rem}}.clue{font-size:1.1rem;font-weight:600;background:var(--redt);border-radius:12px;padding:12px 14px;margin:8px 0 12px}textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.refl{border-left:5px solid var(--g2)}.got{margin-top:14px}.got li{margin:.4em 0}.shake{animation:shk .35s}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.chips button[aria-pressed=true]{opacity:.6}</style>
+.tile svg,.go svg{width:44px;height:44px;padding:10px}nav button{font-size:.72rem}@media (min-width:1000px){nav button{font-size:.95rem}.tile svg,.go svg{width:46px;height:46px}h1{font-size:2.6rem}.band .num{font-size:2.2rem}}.clue{font-size:1.1rem;font-weight:600;background:var(--redt);border-radius:12px;padding:12px 14px;margin:8px 0 12px}textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.refl{border-left:5px solid var(--g2)}.got{margin-top:14px}.got li{margin:.4em 0}.shake{animation:shk .35s}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.chips button[aria-pressed=true]{opacity:.6}.recall{padding-left:1.4em}.recall li{margin:8px 0}.recall input.iok{border-color:var(--ok);background:var(--okb)}.recall input.ino{border-color:var(--no);background:var(--nob)}.fix{display:block;color:var(--no);font-weight:700;margin-top:2px}</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -399,7 +399,7 @@ function mem(openId){
   [[TRU.M.length,"trucos"],[known,"ya los sabes"],[TRU.M.filter(t=>t.tu).length,"tuyos, mejorados"]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
   setTop(band("Memoriza","Trucos para recordar y reconocer la respuesta",stats));
   const s=el("div","stack");s.append(go("star","Ponme a prueba","10 tarjetas: recuerda el truco antes de verlo",()=>flash()));
-  main.replaceChildren(s,el("h2",null,"Juegos para memorizar"),el("p","mut","Aprende las siglas jugando. Las que fallas vuelven primero en «Ponme a prueba»."),gamesBox(),el("h2",null,"Todos los trucos"),el("p","mut","«Tu truco» viene de tu carpeta MEMORIZA y lo mejoré. «Nuevo» cubre temas del temario que faltaban. Toca uno para abrirlo."));
+  main.replaceChildren(s,el("h2",null,"Aprende una sigla a fondo"),routeBox(),el("h2",null,"Juegos rápidos"),el("p","mut","Para repasar las que ya viste. Las que fallas vuelven primero en «Ponme a prueba»."),gamesBox(),el("h2",null,"Todos los trucos"),el("p","mut","«Tu truco» viene de tu carpeta MEMORIZA y lo mejoré. «Nuevo» cubre temas del temario que faltaban. Toca uno para abrirlo."));
   TRU.G.forEach((g,i)=>{main.append(el("h2",null,g));const mg=el("div","mgrid");TRU.M.filter(t=>t.g===i).forEach(t=>mg.append(trickBox(t,t.id===openId)));main.append(mg)});
   if(openId){const e=document.getElementById("tk-"+openId);if(e)setTimeout(()=>e.scrollIntoView({block:"start"}),50)}else scrollTop();
 }
@@ -481,6 +481,51 @@ function gOrder(){
       else{miss++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400)}});s.append(b)});
     c.append(s,got);main.replaceChildren(c);scrollTop()};
   round()}
+
+/* ---------- ruta de dominio: aprender una sigla de verdad ---------- */
+const LV=L.get("nb_lvl",{});
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ ]/g,"").trim();
+function nextTrick(){const sc=t=>(LV[t.id]||0)*10+(MEM[t.id]===0?-5:0)+Math.random();return TRU.M.filter(t=>t.l.length>=2).sort((a,b)=>sc(a)-sc(b))[0]}
+function routeBox(){const done=TRU.M.filter(t=>(LV[t.id]||0)>=3).length,w=el("div","stack");
+  w.append(go("play","Ruta de dominio","Una sigla en 5 pasos: mira, arma, recuerda sin ayuda, aplica en preguntas de examen y reflexiona · "+done+" de "+TRU.M.length+" dominadas",()=>gRoute()));
+  const b=el("div","bar");const i=el("i");i.style.width=(done/TRU.M.length*100)+"%";b.append(i);w.append(b);return w}
+function gRoute(t){
+  t=t||nextTrick();clearInterval(timer);document.body.classList.add("focus");main.className="qa";
+  const steps=["Mira","Arma","Recuerda","Aplica","Reflexiona"];let score=0,max=0;
+  const bar=k=>gBar("Paso "+(k+1)+" de 5 · "+steps[k],t.t,k/5,()=>{tab="mem";render()});
+  const card=(...kids)=>{const c=el("section","card fc");c.append(...kids);main.replaceChildren(c);scrollTop();return c};
+  // 1. Mira
+  const s1=()=>{bar(0);const c=card(el("h2",null,t.t),el("p","mn",t.m),el("p","mut","Lee cada parte en voz alta y piensa en un ejemplo de tu aula para cada una. Tómate un minuto."),trickBody(t,true));
+    const b=btn("Ya lo leí, pasar a armarla","pri",s2);b.style.marginTop="14px";c.append(spk("Escuchar el truco",()=>t.t+". "+t.m+". "+t.l.map(x=>x[0]+": "+x[1]).join(". ")),b)};
+  // 2. Arma
+  const s2=()=>{bar(1);let step=0,miss=0;const got=el("ol","got"),ch=el("div","chips");
+    const c=card(el("h2",null,t.t),el("p","mn",t.m),el("p","mut","Toca las partes en el orden del truco."),ch,got);
+    shuf(t.l.map((x,i)=>[x,i])).forEach(([x,i])=>{const b=btn(x[0],null,()=>{if(i===step){b.disabled=true;b.setAttribute("aria-pressed","true");const li=el("li");li.append(el("strong",null,x[0]));got.append(li);step++;
+      if(step===t.l.length){max+=2;score+=miss?1:2;const v=el("div","verdict "+(miss?"no":"ok"));v.append(icon(miss?"no":"ok"),el("span",null,miss?"Lo armaste con "+pl(miss,"error","errores"):"¡Perfecto!"));const nx=btn("Ahora sin ayuda","pri",s3);c.append(v,nx);nx.focus()}}
+      else{miss++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400)}});ch.append(b)})};
+  // 3. Recuerda (recuperación sin opciones)
+  const s3=()=>{bar(2);const ins=t.l.map(x=>{const i=el("input");i.placeholder="Empieza con «"+x[0].slice(0,1)+"»";i.setAttribute("aria-label","Parte del truco");i.autocomplete="off";return i});
+    const c=card(el("h2",null,t.t),el("p","mn",t.m.replace(/[a-záéíóúñ]/gi,(ch,i,s)=>/[A-ZÁÉÍÓÚÑ]/.test(ch)?ch:"·")),el("p","mut","Escribe cada parte de memoria, en orden. Recordar sin mirar es lo que más fija el aprendizaje."));
+    const ol=el("ol","recall");t.l.forEach((x,k)=>{const li=el("li");li.append(ins[k]);ol.append(li)});c.append(ol);
+    const chk=btn("Revisar","pri",()=>{let ok=0;t.l.forEach((x,k)=>{const a=norm(ins[k].value),r=norm(x[0]),good=a&&(a===r||r.startsWith(a.slice(0,5))&&a.length>=4||a.includes(r));ins[k].disabled=true;ins[k].classList.add(good?"iok":"ino");if(good)ok++;else{const sm=el("small","fix","Era: "+x[0]);ins[k].after(sm)}});
+      max+=2;score+=ok===t.l.length?2:ok>=t.l.length/2?1:0;chk.remove();const v=el("div","verdict "+(ok===t.l.length?"ok":"no"));v.append(icon(ok===t.l.length?"ok":"no"),el("span",null,ok+" de "+t.l.length+" recordadas"));const nx=btn("Aplicar en preguntas","pri",s4);c.append(v,nx);nx.focus()});
+    chk.style.marginTop="12px";c.append(chk);ins[0].focus()};
+  // 4. Aplica (preguntas reales vinculadas)
+  const s4=()=>{const qs=shuf(Q.filter(q=>q.m===t.id||(q.mm||[]).includes(t.id))).slice(0,2);if(!qs.length)return s5();let k=0;
+    const one=()=>{if(k>=qs.length)return s5();bar(3);const q=qs[k];const c=card(el("h2",null,"Aplica «"+t.m+"»"),el("p","mut","Pregunta "+(k+1)+" de "+qs.length+" · "+(q.y?"Examen "+q.y+", n.º "+q.n:(q.src||"Práctica"))+". Piensa qué parte del truco te ayuda."));
+      if(q.c){const d=el("details","ctx");d.open=q.c.length<500;d.append(el("summary",null,"Situación o texto"),el("p","pre",q.c));c.append(d)}
+      c.append(el("p","pre qtxt",q.q));const s=el("div","stack");
+      shuf(q.o).forEach((o,i)=>{const b=btn(null,"opt",()=>{[...s.children].forEach(x=>x.disabled=true);const good=o===q.a;max+=2;if(good){score+=2;b.classList.add("ok")}else{b.classList.add("no");[...s.children].find(x=>x.dataset.v===q.a).classList.add("ok")}
+        grade(q,good,true,1);const v=el("div","verdict "+(good?"ok":"no"));v.append(icon(good?"ok":"no"),el("span",null,good?"Correcto":"La correcta está en verde"));const w=el("p");w.append(el("strong",null,"Por qué: "),document.createTextNode(q.e||""));
+        const nx=btn("Siguiente","pri",()=>{k++;one()});c.append(v,w,nx);nx.focus()});b.dataset.v=o;b.append(el("span","b","ABC"[i]),el("span",null,o));s.append(b)});c.append(s)};one()};
+  // 5. Reflexiona y resultado
+  const s5=()=>{const r=max?score/max:0,lv=r>=.85?3:r>=.6?2:1;LV[t.id]=Math.max(LV[t.id]||0,lv);L.set("nb_lvl",LV);MEM[t.id]=lv>=3?1:0;L.set("nb_mem",MEM);
+    document.body.classList.remove("focus");setNav();main.className="";const h=el("div");h.append(el("span","big","⭐".repeat(lv)),el("p",null,lv>=3?"Dominaste «"+t.m+"».":"Vas avanzando con «"+t.m+"». Vuelve a esta ruta otro día: repasar espaciado fija la memoria."));
+    setTop(band("Paso 5 de 5 · Reflexiona",t.t,h));
+    const rb=reflectBox("Ruta: "+t.t);rb.querySelector("p").textContent="¿Cómo usarías «"+t.m+"» en una sesión con tus niños? Escribe un ejemplo concreto de tu aula.";
+    const st=el("div","stack");st.append(go("play","Siguiente sigla","Te elijo la que más te falta",()=>gRoute()),btn("Repetir esta",null,()=>gRoute(t)),btn("Volver a Memoriza",null,()=>{tab="mem";render()}));
+    main.replaceChildren(rb,st);scrollTop()};
+  s1()}
 
 /* ---------- arma tu simulacro ---------- */
 const SIMDEF={src:["all"],years:[2024,2022,2019,2018,0],areas:["H","R","P"],types:[],n:20,mode:"exam",sec:180,prop:true,grp:false};
