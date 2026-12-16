@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#3b5bfd">
-<link rel="apple-touch-icon" href="icon-192.png"><title>Práctica para el nombramiento</title>
+<title>Práctica para el nombramiento</title>
 <meta name="claude:search" content="App de estudio en castellano para el examen de nombramiento docente de primaria. Cada día arma un repaso con preguntas de exámenes anteriores, explica cada respuesta y por qué fallan las otras, enseña estrategias y trucos para memorizar con tarjetas, muestra el avance por tema y lee en voz alta preguntas, lecturas y trucos. Cada sección tiene su color y hay modo claro y oscuro. Tiene simulacros con reloj que uno mismo arma eligiendo años, áreas y cantidad, y una hoja de respuestas con burbujas, como una ficha óptica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,7 +158,7 @@ nav button svg{transition:transform .15s}
 nav button[aria-current=page] svg{width:44px;height:30px;padding:4px 10px;border-radius:12px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),0 5px 10px -5px var(--c2)}
 nav button[data-k=hoy]{--c1:var(--g1-hoy);--c2:var(--g2-hoy)}nav button[data-k=prac]{--c1:var(--g1-prac);--c2:var(--g2-prac)}nav button[data-k=mem]{--c1:var(--g1-mem);--c2:var(--g2-mem)}nav button[data-k=estr]{--c1:var(--g1-estr);--c2:var(--g2-estr)}nav button[data-k=av]{--c1:var(--g1-av);--c2:var(--g2-av)}
 @media (min-width:1000px){.band{border-radius:0 0 0 32px}nav button[aria-current=page] svg{width:40px;height:40px;padding:8px}}
-.tile svg,.go svg{width:44px;height:44px;padding:10px}nav button{font-size:.72rem}@media (min-width:1000px){nav button{font-size:.95rem}.tile svg,.go svg{width:46px;height:46px}h1{font-size:2.6rem}.band .num{font-size:2.2rem}}.clue{font-size:1.1rem;font-weight:600;background:var(--redt);border-radius:12px;padding:12px 14px;margin:8px 0 12px}textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.refl{border-left:5px solid var(--g2)}.got{margin-top:14px}.got li{margin:.4em 0}.shake{animation:shk .35s}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.chips button[aria-pressed=true]{opacity:.6}.recall{padding-left:1.4em}.recall li{margin:8px 0}.recall input.iok{border-color:var(--ok);background:var(--okb)}.recall input.ino{border-color:var(--no);background:var(--nob)}.fix{display:block;color:var(--no);font-weight:700;margin-top:2px}.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lead);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:20;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media (max-width:999px){h1{font-size:1.75rem}.band{padding-top:14px;padding-bottom:18px}.band .num{font-size:1.6rem}.go{padding:13px 14px}.card{padding:14px}h2{font-size:1.3rem;margin-top:24px}.qtxt{font-size:1.02rem}}</style>
+.tile svg,.go svg{width:44px;height:44px;padding:10px}nav button{font-size:.72rem}@media (min-width:1000px){nav button{font-size:.95rem}.tile svg,.go svg{width:46px;height:46px}h1{font-size:2.6rem}.band .num{font-size:2.2rem}}.clue{font-size:1.1rem;font-weight:600;background:var(--redt);border-radius:12px;padding:12px 14px;margin:8px 0 12px}textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.refl{border-left:5px solid var(--g2)}.got{margin-top:14px}.got li{margin:.4em 0}.shake{animation:shk .35s}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.chips button[aria-pressed=true]{opacity:.6}.recall{padding-left:1.4em}.recall li{margin:8px 0}.recall input.iok{border-color:var(--ok);background:var(--okb)}.recall input.ino{border-color:var(--no);background:var(--nob)}.fix{display:block;color:var(--no);font-weight:700;margin-top:2px}.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lead);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:20;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media (max-width:999px){h1{font-size:1.75rem}.band{padding-top:14px;padding-bottom:18px}.band .num{font-size:1.6rem}.go{padding:13px 14px}.card{padding:14px}h2{font-size:1.3rem;margin-top:24px}.qtxt{font-size:1.02rem}}.prow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.prow:last-of-type{border-bottom:0}.prow>span{display:flex;flex-direction:column;gap:2px}.prow small{color:var(--mut)}.prow>small{text-align:right;flex:none}.prow.now{font-weight:700;color:var(--g2)}.prow small.hot{color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:999px;padding:2px 10px}.bar i.ok{background:var(--ok)}.chips input[type=date]{width:auto;min-height:44px;border-radius:999px;padding:6px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.pchips button[aria-pressed=true]{opacity:1}</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -282,6 +280,7 @@ function hoy(){
   const list=todayList(),due=list.filter(q=>st(q)).length;
   const met=done>=goal;
   s.append(go("hoy",met?"Meta cumplida. ¿Otra ronda?":"Empezar el repaso de hoy",(due?due+" para repasar · ":"")+(list.length-due)+" nuevas · unos "+Math.max(5,Math.round(list.length*2.5/5)*5)+" min",()=>start(list,"prac","Repaso de hoy",{kind:"hoy"}),r?"alt":"pri"));
+  const pc=planHome();if(pc)s.append(pc);
   main.replaceChildren(s);
   if(!Object.keys(SR).length)main.append(el("p","mut","¿Primera vez? Lee «Cómo estudiar con esta app» en Estrategias. Son dos minutos."));
   const sh=el("section","card sheet");sh.append(el("h3",null,"Tu hoja de respuestas"),el("p","mut","Cada burbuja es una pregunta. Se rellena cuando la aciertas seguro en días distintos."));
@@ -525,7 +524,7 @@ function gRoute(t){
         grade(q,good,true,1);const v=el("div","verdict "+(good?"ok":"no"));v.append(icon(good?"ok":"no"),el("span",null,good?"Correcto":"La correcta está en verde"));const w=el("p");w.append(el("strong",null,"Por qué: "),document.createTextNode(q.e||""));
         const nx=btn("Siguiente","pri",()=>{k++;one()});c.append(v,w,nx);nx.focus()});b.dataset.v=o;b.append(el("span","b","ABC"[i]),el("span",null,o));s.append(b)});c.append(s)};one()};
   // 5. Reflexiona y resultado
-  const s5=()=>{const r=max?score/max:0,lv=r>=.85?3:r>=.6?2:1;LV[t.id]=Math.max(LV[t.id]||0,lv);L.set("nb_lvl",LV);MEM[t.id]=lv>=3?1:0;L.set("nb_mem",MEM);
+  const s5=()=>{const r=max?score/max:0,lv=r>=.85?3:r>=.6?2:1;if(lv>=3&&(LV[t.id]||0)<3){const D=L.get("nb_lvd",{});D[t.id]=day();L.set("nb_lvd",D)}LV[t.id]=Math.max(LV[t.id]||0,lv);L.set("nb_lvl",LV);MEM[t.id]=lv>=3?1:0;L.set("nb_mem",MEM);
     document.body.classList.remove("focus");setNav();main.className="";const h=el("div");h.append(el("span","big","⭐".repeat(lv)),el("p",null,lv>=3?"Dominaste «"+t.m+"».":"Vas avanzando con «"+t.m+"». Vuelve a esta ruta otro día: repasar espaciado fija la memoria."));
     setTop(band("Paso 5 de 5 · Reflexiona",t.t,h));
     const rb=reflectBox("Ruta: "+t.t);rb.querySelector("p").textContent="¿Cómo usarías «"+t.m+"» en una sesión con tus niños? Escribe un ejemplo concreto de tu aula.";
@@ -535,6 +534,65 @@ function gRoute(t){
 
 /* ---------- copia de seguridad del avance ---------- */
 function backupData(){const d={app:"nombra27",v:1,f:new Date().toISOString(),k:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("nb_")&&k!=="nb_cur")d.k[k]=localStorage.getItem(k)}return d}
+/* ---------- plan hasta el examen ---------- */
+const dnum=s=>{const [y,m,d]=s.split("-").map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)};
+const dtxt=k=>new Date(k*864e5).toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+const FECHAS=[["2027-03-04","2027-03-24","Inscripción en el concurso","Del 4 al 24 de marzo. Ten listos tu DNI, título y el código de tu plaza."],["2027-07-20",null,"Publican los locales de evaluación","Revisa dónde rindes y cuál de las dos fechas te toca."],["2027-08-01",null,"Prueba Nacional · primera fecha","Domingo 1 de agosto"],["2027-08-08",null,"Prueba Nacional · segunda fecha","Domingo 8 de agosto"]];
+function examDay(){return dnum(L.get("nb_exam","2027-08-01"))}
+function planCalc(){
+  const k=day(),E=examDay(),left=E-k,unseen=Q.filter(q=>!st(q)).length,sig=TRU.M.filter(t=>(LV[t.id]||0)<3).length;
+  const f1=E-150,f3=E-56,f4=E-7;
+  let ph=left<=0?5:k>=f4?4:k>=f3?3:k>=f1?2:1;
+  const d1=Math.max(1,Math.round((Math.max(f1,k+14)-k)*6/7));
+  let daily=ph===1?Math.min(40,Math.max(20,Math.ceil(unseen/d1)+10)):ph===2?Math.max(20,Math.min(35,Math.ceil(unseen/Math.max(1,(f3-k)*6/7))+15)):ph===3?25:10;
+  daily=Math.round(daily/5)*5;
+  const wks=Math.max(1,Math.ceil((f3-k)/7)),sigW=ph>=3?Math.min(sig,2):Math.max(1,Math.ceil(sig/wks));
+  const simW=ph===1?0:ph===2?1:ph===3?1:0;
+  const ws=k-((k+3)%7);let wq=0;for(let i=ws;i<=k;i++)wq+=(DAYS[i]||[0,0])[0];
+  const lvd=L.get("nb_lvd",{}),wsig=Object.values(lvd).filter(d=>d>=ws).length,wsim=L.get("nb_simd",[]).filter(d=>d>=ws).length;
+  return {k,E,left,unseen,sig,ph,daily,sigW,simW,ws,wq,wsig,wsim,f1,f3,f4};
+}
+const FASES={1:["Conoce todo","Ver cada pregunta al menos una vez y aprender las siglas. Aquí no importa acertar: importa entender la explicación."],2:["Refuerza lo que fallas","Volver a las preguntas falladas y a los tipos que más te cuestan. Un simulacro corto cada semana para medir el tiempo."],3:["Simulacros de verdad","Un simulacro completo cada domingo por la mañana, a la misma hora del examen, sin pausas. Entre semana, repaso de errores."],4:["Última semana","Poco y suave: 10 preguntas al día, tus siglas débiles y dormir bien. Ten listo tu DNI y revisa tu local."],5:["Examen rendido","Si ya diste la prueba, cambia la fecha si te toca la segunda."]};
+function planHome(){const p=planCalc();if(p.left<0)return null;
+  const wt=p.daily*6,txt=p.left===0?"Hoy es el examen. Calma, lee despacio.":p.left===1?"Mañana es el examen":"Faltan "+p.left+" días para el examen";
+  const sub="Esta semana: "+Math.min(p.wq,wt)+"/"+wt+" preguntas · "+p.wsig+"/"+p.sigW+" siglas"+(p.simW?" · "+p.wsim+"/"+p.simW+" simulacro":"");
+  return go("clock",txt,sub,planPage,"alt")}
+function planPage(){mark("plan");clearInterval(timer);S=null;document.body.classList.remove("focus");
+  const p=planCalc(),stats=el("div","stats");
+  [[Math.max(0,p.left),p.left===1?"día":"días"],[Math.max(0,Math.ceil(p.left/7)),"semanas"],[p.unseen,"preguntas sin ver"]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
+  setTop(band("Mi plan","Hasta el "+dtxt(p.E),stats));
+  const s=el("div","stack"),F=FASES[p.ph];
+  const fc=el("section","card");fc.append(el("small",null,p.ph<5?"Fase "+p.ph+" de 4":"Listo"),el("h3",null,F[0]),el("p",null,F[1]));s.append(fc);
+  if(p.ph<5){
+    const wt=p.daily*6,wc=el("section","card");wc.append(el("h3",null,"Tu semana"),el("p","mut","De lunes a sábado. El domingo descansas o haces el simulacro."));
+    const item=(t,v,m)=>{const r=el("div","prow");r.append(el("span",null,t),el("strong",null,Math.min(v,m)+" / "+m));wc.append(r,bar(m?v/m*100:100,v>=m?"ok":""))};
+    item("Preguntas respondidas",p.wq,wt);
+    if(p.sigW)item("Siglas dominadas en la Ruta",p.wsig,p.sigW);
+    if(p.simW)item(p.ph===3?"Simulacro completo":"Simulacro corto",p.wsim,p.simW);
+    const g=L.get("nb_goal",20);
+    if(g!==p.daily){const b=btn("Usar "+p.daily+" preguntas al día como mi meta (ahora: "+g+")",null,()=>{L.set("nb_goal",p.daily);toast("Meta diaria: "+p.daily);planPage()});b.style.marginTop="12px";wc.append(b)}
+    else wc.append(el("p","mut","Tu meta diaria ya es de "+p.daily+" preguntas."));
+    s.append(wc);
+    const act=el("div","stack");
+    act.append(go("hoy","Hacer el repaso de hoy",p.daily+" preguntas",()=>{tab="hoy";render();start(todayList(),"prac","Repaso de hoy",{kind:"hoy"})}));
+    if(p.sigW&&p.sig)act.append(tile("mem","Aprender una sigla","Te faltan "+p.sig+" de "+TRU.M.length,()=>{tab="mem";setNav();gRoute()}));
+    if(p.simW)act.append(p.ph===3?tile("clock","Simulacro completo","75 preguntas en 3 h 45",()=>start(simulacro(true),"exam","Simulacro completo")):tile("clock","Simulacro corto","Unas 20 preguntas, 3 minutos cada una",()=>start(simulacro(false),"exam","Simulacro corto")));
+    s.append(act);
+  }
+  const tl=el("section","card");tl.append(el("h3",null,"Las cuatro fases"));
+  [[1,null,p.f1],[2,p.f1,p.f3],[3,p.f3,p.f4],[4,p.f4,p.E]].forEach(([n,a,b])=>{const r=el("div","prow"+(n===p.ph?" now":""));const fmt=k=>new Date(k*864e5).toLocaleDateString("es-PE",{day:"numeric",month:"short",timeZone:"UTC"});r.append(el("span",null,n+". "+FASES[n][0]),el("small",null,(a?fmt(a):"hoy")+" → "+fmt(b)));tl.append(r)});
+  s.append(tl);
+  const kd=el("section","card");kd.append(el("h3",null,"Fechas del concurso"));
+  FECHAS.forEach(([a,b,t,d])=>{const ka=dnum(a),kb=b?dnum(b):ka,r=el("div","prow"),w=el("span");w.append(el("strong",null,t),el("small",null,d));
+    const lab=p.k>kb?"pasó":p.k>=ka?"¡ahora!":"en "+(ka-p.k)+" días";r.append(w,el("small",p.k>=ka&&p.k<=kb?"hot":null,lab));kd.append(r)});
+  kd.append(el("p","mut","Según la RVM N.° 195-2026-MINEDU (publicada el 6 de diciembre de 2026), tal como la recogen medios educativos. El cronograma puede cambiar: revísalo en evaluaciondocente.perueduca.pe."));
+  s.append(kd);
+  const ec=el("section","card");ec.append(el("h3",null,"¿Qué día rindes?"),el("p","mut","Hay dos fechas y aún no se sabe a qué grupo le toca cada una. El plan usa la primera para que llegues preparado. Cámbiala cuando publiquen tu local."));
+  const row=el("div","chips pchips"),cur=L.get("nb_exam","2027-08-01");
+  [["2027-08-01","1 de agosto"],["2027-08-08","8 de agosto"]].forEach(([v,l])=>{const c=btn(l,null,()=>{L.set("nb_exam",v);planPage()});c.setAttribute("aria-pressed",String(cur===v));row.append(c)});
+  const inp=el("input");inp.type="date";inp.value=cur;inp.setAttribute("aria-label","Otra fecha");inp.onchange=()=>{if(inp.value){L.set("nb_exam",inp.value);planPage()}};row.append(inp);ec.append(row);s.append(ec);
+  const ab=el("section","card");ab.append(el("h3",null,"Cómo es la prueba"),el("p",null,"75 preguntas en 3 h 45 min: 25 de habilidades generales (2 puntos cada una) y 50 de conocimientos pedagógicos (3 puntos cada una). Total 200 puntos. Pasas a la etapa descentralizada con 140 o más."),el("p","mut","Cada pregunta pedagógica vale más que una de razonamiento: si el tiempo aprieta, asegúralas primero."));s.append(ab);
+  main.replaceChildren(s);scrollTop()}
 function backupBox(){const c=el("section","card");
   const last=L.get("nb_bk",null);
   c.append(el("p",null,"Tu avance se guarda solo en este equipo. Guarda una copia para pasarlo a otro celular, a la laptop o por si borras la app."),
@@ -705,7 +763,7 @@ function finish(){
     if(exam){a[2]++;max+=PTS[q.t];if(answered)grade(q,S.res[i],!S.flag[i],0)}else{if(!answered)return;a[2]++;max+=PTS[q.t]}
     if(answered){a[1]++;done++}if(S.res[i]){a[0]++;ok++;got+=PTS[q.t]}else if(answered||exam)wrong.push([q,i])});
   const p=pct(got,max);
-  if(done){const h=L.get("nb_hist",[]);h.unshift({f:new Date().toLocaleDateString("es-PE",{day:"numeric",month:"short"}),t:S.name+" ("+done+")",p});L.set("nb_hist",h.slice(0,10))}
+  if(done&&/imulacro/.test(S.name)){const D=L.get("nb_simd",[]);D.push(day());L.set("nb_simd",D.slice(-60))}if(done){const h=L.get("nb_hist",[]);h.unshift({f:new Date().toLocaleDateString("es-PE",{day:"numeric",month:"short"}),t:S.name+" ("+done+")",p});L.set("nb_hist",h.slice(0,10))}
   const name=S.name,full=name==="Simulacro completo",ans=S.ans.slice();S=null;document.body.classList.remove("focus");setNav();
   const head=el("div");const total=seen.size;head.append(el("span","big",p+" %"),el("p",null,ok+" de "+(exam?total:done)+" correctas · "+got+" de "+max+" puntos"+(exam&&done<total?" · "+pl(total-done,"quedó","quedaron")+" sin marcar":"")));
   setTop(band("Resultado",name,head));
@@ -743,6 +801,7 @@ function route(v){ROUTING=true;try{
   else if(a==="type"&&(T[b]||b==="retro"))typePage(b);
   else if(a==="exam"&&+b)examPage(+b);
   else if(a==="sim")simPage();
+  else if(a==="plan")planPage();
   else if(a==="ses"&&resumeSession()){}
   else if(a==="game"){tab="mem";render()}
   else render();
@@ -772,4 +831,4 @@ fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
 }
 </script>
 </body>
-</html>
+</html><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3b5bfd"><link rel="apple-touch-icon" href="icon-192.png">
