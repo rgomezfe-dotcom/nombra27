@@ -216,6 +216,7 @@ function icon(n){const ns="http://www.w3.org/2000/svg",v=document.createElementN
 function tile(ic,title,sub,f,c){const b=btn(null,"tile"+(c?" "+c:""),f),t=el("span",null,title);if(sub)t.append(el("small",null,sub));b.append(icon(ic),t);return b}
 function go(ic,title,sub,f,c){const b=btn(null,"go "+(c||"pri"),f),t=el("span",null,title);if(sub)t.append(el("small",null,sub));b.append(icon(ic),t,icon("arrow"));return b}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const yn=y=>y===2025?"Ascenso 2025":"Examen "+y;
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const pl=(n,a,b)=>n+" "+(n===1?a:b);
 const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
@@ -295,7 +296,7 @@ function hoy(){
     tile("clock","Simulacro corto","Unas 20 preguntas, 3 minutos para cada una",()=>start(simulacro(false),"exam","Simulacro corto")));
   sm.append(tile("redo","Reto de velocidad","10 preguntas que ya viste, 1:30 para cada una",()=>start(speed(),"exam","Reto de velocidad",{rest:900000})));
   main.append(sm);const kids=[...main.children],cut=kids.indexOf(sh)+1,A=el("div"),B=el("div");A.append(...kids.slice(0,cut));B.append(...kids.slice(cut));B.firstChild&&B.firstChild.classList.add("first");main.replaceChildren(grid("dash",A,B));
-  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024) , 27 de práctica, 153 de tus clases y 27 para tus trucos. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
+  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024), 60 de la prueba de Ascenso 2025 de primaria (con clave oficial), 27 de práctica, 153 de tus clases y 27 para tus trucos. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
 }
 function prac(){
   setTop(band("Practicar","Elige qué estudiar"));main.replaceChildren(grid("stack",go("sheet","Arma tu simulacro","Mezcla a tu gusto: años, áreas, errores, dudas y cantidad",simPage)));
@@ -308,7 +309,7 @@ function prac(){
   const tg=el("div","g3 types");main.append(tg);
   for(const a of "HRP"){const col=el("div");tg.append(col);col.append(el("h3","a-"+a,AREA[a]));const s=el("div","stack");Object.keys(T).filter(k=>T[k].a===a).forEach(k=>{const x=typeStats(k),b=btn(null,"",()=>typePage(k)),hd=el("div","row");hd.append(el("span",null,T[k].n),el("small",null,x.n?x.acc+" %":x.total+" preg."));b.append(hd);if(x.n)b.append(bar(x.acc));s.append(b)});s.style.marginBottom="18px";col.append(s)}
   const rq=Q.filter(q=>q.r);const rb=tile("exam",RETRO.n,rq.length+" preguntas de varias áreas",()=>typePage("retro"));main.append(rb);
-  main.append(el("h2",null,"Por examen"));const ex=el("div","two g4");[2024,2022,2019,2018].forEach(y=>ex.append(tile("exam","Examen "+y,Q.filter(q=>q.y===y).length+" preguntas",()=>examPage(y))));main.append(ex);
+  main.append(el("h2",null,"Por examen"));const ex=el("div","two g4");[2024,2022,2019,2018,2025].forEach(y=>ex.append(tile("exam",yn(y),Q.filter(q=>q.y===y).length+" preguntas"+(y===2025?" · solo pedagogía, oficiales del Minedu":""),()=>examPage(y))));main.append(ex);
   const cl=Q.filter(q=>q.src);if(cl.length){main.append(el("h2",null,"De tus clases"),el("p","mut","Preguntas de tus clases y semanas de repaso, con su explicación."));const cs=el("div","stack g3");cs.append(tile("play","Todas las de tus clases",cl.length+" preguntas",()=>start(order(cl),"prac","Tus clases")));[...new Set(cl.map(q=>q.src))].forEach(n=>{const qs=cl.filter(q=>q.src===n);cs.append(tile("exam",n,qs.length+" preguntas",()=>start(qs,"prac","Tus clases")))});main.append(cs)}
 }
 function strat(k,open){const t=k==="retro"?RETRO:T[k],w=el("div","strat");if(t.d)w.append(el("p",null,t.d));const ol=el("ol");t.p.forEach(x=>ol.append(el("li",null,x)));w.append(ol);const o=el("p","ojo");o.append(el("strong",null,"Ojo: "),document.createTextNode(t.o));w.append(o);if(t.f){const f=el("p","fast");f.append(el("strong",null,"Para ir rápido: "),document.createTextNode(t.f));w.append(f)}w.prepend(spk("Escuchar",()=>stratText(k)));return w}
@@ -325,13 +326,13 @@ function typePage(k){
 function examPage(y){
   mark("exam:"+y);
   const l=Q.filter(q=>q.y===y).sort((a,b)=>a.n-b.n),by=a=>l.filter(q=>q.t===a);
-  setTop(band("Examen "+y,l.length+" preguntas"));
+  setTop(band(yn(y),l.length+" preguntas"+(y===2025?" · prueba oficial de Ascenso, primaria":"")));
   const s=el("div","stack");
-  s.append(go("clock","Dar el examen","Marcas todo y ves tu nota al final · "+hm(l.length*3),()=>start(l,"exam","Examen "+y)),
-    tile("play","Practicar en orden","Ves la respuesta al marcar",()=>start(l,"prac","Práctica "+y)),
-    tile("exam","Solo comprensión",by("H").length+" preguntas",()=>start(by("H"),"prac","Comprensión "+y)),
+  s.append(go("clock","Dar el examen","Marcas todo y ves tu nota al final · "+hm(l.length*3),()=>start(l,"exam",yn(y))),
+    tile("play","Practicar en orden","Ves la respuesta al marcar",()=>start(l,"prac","Práctica · "+yn(y))),
+    ...(by("H").length?[tile("exam","Solo comprensión",by("H").length+" preguntas",()=>start(by("H"),"prac","Comprensión "+y)),
     tile("redo","Solo razonamiento",by("R").length+" preguntas",()=>start(by("R"),"prac","Razonamiento "+y)),
-    tile("estr","Solo pedagogía",by("P").length+" preguntas",()=>start(by("P"),"prac","Pedagogía "+y)),btn("Volver",null,render));
+    tile("estr","Solo pedagogía",by("P").length+" preguntas",()=>start(by("P"),"prac","Pedagogía "+y))]:[]),btn("Volver",null,render));
   main.replaceChildren(s);scrollTop();
 }
 function estr(){
@@ -518,7 +519,7 @@ function gRoute(t){
     chk.style.marginTop="12px";c.append(chk);ins[0].focus()};
   // 4. Aplica (preguntas reales vinculadas)
   const s4=()=>{const qs=shuf(Q.filter(q=>q.m===t.id||(q.mm||[]).includes(t.id))).slice(0,2);if(!qs.length)return s5();let k=0;
-    const one=()=>{if(k>=qs.length)return s5();bar(3);const q=qs[k];const c=card(el("h2",null,"Aplica «"+t.m+"»"),el("p","mut","Pregunta "+(k+1)+" de "+qs.length+" · "+(q.y?"Examen "+q.y+", n.º "+q.n:(q.src||"Práctica"))+". Piensa qué parte del truco te ayuda."));
+    const one=()=>{if(k>=qs.length)return s5();bar(3);const q=qs[k];const c=card(el("h2",null,"Aplica «"+t.m+"»"),el("p","mut","Pregunta "+(k+1)+" de "+qs.length+" · "+(q.y?yn(q.y)+", n.º "+q.n:(q.src||"Práctica"))+". Piensa qué parte del truco te ayuda."));
       if(q.c){const d=el("details","ctx");d.open=q.c.length<500;d.append(el("summary",null,"Situación o texto"),el("p","pre",q.c));c.append(d)}
       c.append(el("p","pre qtxt",q.q));const s=el("div","stack");
       shuf(q.o).forEach((o,i)=>{const b=btn(null,"opt",()=>{[...s.children].forEach(x=>x.disabled=true);const good=o===q.a;max+=2;if(good){score+=2;b.classList.add("ok")}else{b.classList.add("no");[...s.children].find(x=>x.dataset.v===q.a).classList.add("ok")}
@@ -639,7 +640,7 @@ function backupBox(){const c=el("section","card");
   c.append(el("div","stack"),inp,msg);c.querySelector(".stack").append(save,load);return c}
 
 /* ---------- arma tu simulacro ---------- */
-const SIMDEF={src:["all"],years:[2024,2022,2019,2018,0],areas:["H","R","P"],types:[],n:20,mode:"exam",sec:180,prop:true,grp:false};
+const SIMDEF={src:["all"],years:[2025,2024,2022,2019,2018,0],areas:["H","R","P"],types:[],n:20,mode:"exam",sec:180,prop:true,grp:false};
 function simPool(C){const k=day();return Q.filter(q=>C.years.includes(q.y)&&C.areas.includes(q.t)&&(!C.types.length||C.types.includes(q.s))&&(C.src.includes("all")||C.src.some(x=>{const s=st(q);return x==="bad"?state(q)==="x":x==="doubt"?!!s&&s.l===1&&s.u===0:x==="fav"?FAV.includes(q.id):x==="seen"?!!s:x==="new"?!s:x==="due"?!!s&&s.d<=k:false})))}
 function takeArea(list,k){if(!list.length||list[0].t!=="H")return list.slice(0,k);const gs=[...new Set(list.map(q=>q.g))],out=[];for(const g of gs){if(out.length>=k)break;out.push(...list.filter(q=>q.g===g).sort((a,b)=>a.n-b.n))}return out.slice(0,k)}
 function buildSim(C){
@@ -662,7 +663,7 @@ function simPage(){
     const paint=()=>[...w.children].forEach(b=>{const v=opts.find(o=>String(o[0])===b.dataset.v)[0];b.setAttribute("aria-pressed",String(multi?get().includes(v):get()===v))});paint();w.paint=paint;return w};
   const tog=(arr,v,keep1)=>{const i=arr.indexOf(v);if(i>=0){if(keep1&&arr.length===1)return arr;arr.splice(i,1)}else arr.push(v);return arr};
   const src=chips([["all","Todas"],["new","Nuevas, sin ver"],["seen","Todo mi repaso (ya vistas)"],["due","Pendientes de hoy"],["bad","Mis errores"],["doubt","Acerté con duda"],["fav","Guardadas"]],()=>C.src,v=>{if(v==="all")C.src=["all"];else{C.src=C.src.filter(x=>x!=="all");tog(C.src,v);if(!C.src.length)C.src=["all"]}},true);
-  const yrs=chips([[2024,"2024"],[2022,"2022"],[2019,"2019"],[2018,"2018"],[0,"De práctica"]],()=>C.years,v=>tog(C.years,v,true),true);
+  const yrs=chips([[2024,"2024"],[2022,"2022"],[2019,"2019"],[2018,"2018"],[2025,"Ascenso 2025"],[0,"De práctica"]],()=>C.years,v=>tog(C.years,v,true),true);
   const ars=chips([["H","Comprensión"],["R","Razonamiento"],["P","Pedagogía"]],()=>C.areas,v=>tog(C.areas,v,true),true);
   const td=el("details");td.append(el("summary",null,"Elegir tipos de pregunta (opcional)"));const tpaint=[];
   for(const a of "HRP"){td.append(el("p","mut",AREA[a]));const w=chips(Object.keys(T).filter(k=>T[k].a===a).map(k=>[k,T[k].n]),()=>C.types,v=>tog(C.types,v),true);tpaint.push(w);td.append(w)}
@@ -730,7 +731,7 @@ function tick(){if(!S)return;const c=document.getElementById("clock"),qc=documen
 function quit(){keep();render()}
 function sessionBar(q){
   const sb=el("div","sbar"),inner=el("div"),x=btn(null,"ib",quit);x.append(icon("close"));x.setAttribute("aria-label","Salir y guardar");
-  const info=el("div","sinfo");info.append(el("strong",null,(S.n+1)+" de "+S.ids.length),el("span",null,S.name+" · "+(q.y?"Examen "+q.y+", n.º "+q.n:(q.src||"Pregunta de práctica"))));
+  const info=el("div","sinfo");info.append(el("strong",null,(S.n+1)+" de "+S.ids.length),el("span",null,S.name+" · "+(q.y?yn(q.y)+", n.º "+q.n:(q.src||"Pregunta de práctica"))));
   const c=el("span","clock");c.id="clock";c.textContent=S.mode==="exam"?hms(S.end-Date.now()):"3:00";const qc=el("span","qclock","3:00");qc.id="qclock";qc.title="Tiempo para esta pregunta";
   inner.append(x,info);if(S.mode==="exam"){const w=el("div","clocks");w.append(qc,c);inner.append(w)}else inner.append(c);const pr=el("div","prog"),f=el("i");f.style.width=(S.n/S.ids.length*100)+"%";pr.append(f);sb.append(inner,pr);return sb;
 }
