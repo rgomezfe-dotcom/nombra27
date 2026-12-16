@@ -296,7 +296,7 @@ function hoy(){
     tile("clock","Simulacro corto","Unas 20 preguntas, 3 minutos para cada una",()=>start(simulacro(false),"exam","Simulacro corto")));
   sm.append(tile("redo","Reto de velocidad","10 preguntas que ya viste, 1:30 para cada una",()=>start(speed(),"exam","Reto de velocidad",{rest:900000})));
   main.append(sm);const kids=[...main.children],cut=kids.indexOf(sh)+1,A=el("div"),B=el("div");A.append(...kids.slice(0,cut));B.append(...kids.slice(cut));B.firstChild&&B.firstChild.classList.add("first");main.replaceChildren(grid("dash",A,B));
-  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024) , 27 de práctica y 153 de tus clases. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
+  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024) , 27 de práctica, 153 de tus clases y 27 para tus trucos. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
 }
 function prac(){
   setTop(band("Practicar","Elige qué estudiar"));main.replaceChildren(grid("stack",go("sheet","Arma tu simulacro","Mezcla a tu gusto: años, áreas, errores, dudas y cantidad",simPage)));
