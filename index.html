@@ -259,7 +259,7 @@ function todayList(){
     if(need>=8){const fh=shuf(Q.filter(q=>q.t==="H"&&!st(q)));if(fh.length)h=Q.filter(q=>q.g===fh[0].g&&!st(q)).sort((a,b)=>a.n-b.n)}
     need-=h.length;
     const r=shuf(Q.filter(q=>q.t==="R"&&!st(q))).slice(0,Math.round(need*.35));need-=r.length;
-    const p=shuf(Q.filter(q=>q.t==="P"&&!st(q))).slice(0,need);need-=p.length;
+    const wk=new Set(weakTypes(3).map(x=>x.k)),pri=q=>(q.rp&&q.rp.length>1?2+q.rp.length:0)+(wk.has(q.s)?3:0)+((q.y>2100||q.y>=2025)?1:0)+Math.random()*1.5,sk2=new Set(),p=Q.filter(q=>q.t==="P"&&!st(q)).map(q=>[pri(q),q]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(q=>{const kk=q.o.slice().sort().join("|");if(sk2.has(kk))return false;sk2.add(kk);return true}).slice(0,need);need-=p.length;
     const more=need>0?shuf(Q.filter(q=>{const s=st(q);return s&&s.d>k&&s.b<3})).slice(0,need):[];
     const a=shuf(list),b=shuf([...r,...p,...more]),out=[];let i=0,j=0;
     while(i<a.length||j<b.length){if(i<a.length)out.push(a[i++]);if(j<b.length)out.push(b[j++])}
@@ -281,6 +281,7 @@ function hoy(){
   const list=todayList(),due=list.filter(q=>st(q)).length;
   const met=done>=goal;
   s.append(go("hoy",met?"Meta cumplida. ¿Otra ronda?":"Empezar el repaso de hoy",(due?due+" para repasar · ":"")+(list.length-due)+" nuevas · unos "+Math.max(5,Math.round(list.length*2.5/5)*5)+" min",()=>start(list,"prac","Repaso de hoy",{kind:"hoy"}),r?"alt":"pri"));
+  s.append(el("p","mut","Las nuevas no salen al azar: primero van las que el Minedu repite y las de tus temas flojos."));
   const pc=planHome();if(pc)s.append(pc);s.append(repTile());
   main.replaceChildren(s);
   if(!Object.keys(SR).length)main.append(el("p","mut","¿Primera vez? Lee «Cómo estudiar con esta app» en Estrategias. Son dos minutos."));
