@@ -233,7 +233,7 @@ function modeSw(){const w=el("div","seg modesw");[["n","Nombramiento"],["a","Asc
 const state=q=>{const s=st(q);return !s?"n":s.l===0?"x":s.b>=3?"m":"p"};
 const streak=()=>STK.d>=day()-1?STK.c:0;
 const todayN=()=>(DAYS[day()]||[0,0])[0];
-function setTop(n){topEl.replaceChildren(modeSw(),n);main.className=""}
+function setTop(n){topEl.replaceChildren(...(S?[]:[modeSw()]),n);main.className=""}
 const wide=()=>matchMedia("(min-width:1000px)").matches;
 function grid(cls,...kids){const g=el("div",cls);g.append(...kids);return g}
 function band(title,small,extra){const h=el("header","band"),d=el("div");if(small)d.append(el("small",null,small));d.append(el("h1",null,title));if(extra)d.append(extra);h.append(d);
