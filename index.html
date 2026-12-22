@@ -305,6 +305,14 @@ body.nomov .nube{transform:translateX(250px)}body.nomov .vuela{display:none}
 .crit .chips button[aria-pressed=true],.chips.esc button[aria-pressed=true]{opacity:1}.tbl.izq td,.tbl.izq th{text-align:left!important}.tbl.izq td:first-child{width:42%}.refs p.mut{text-indent:0;padding:0}.nueva{border-left:4px solid var(--k2);padding:8px 12px;background:var(--panel);border-radius:0 10px 10px 0;margin:10px 0}
 .crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.crit .chips{margin:0;justify-content:flex-end}.crit .chips button{padding:6px 12px}.crit small{display:block}
 </style>
+<style>
+/* ===== soluciones por pasos ===== */
+.pasos{list-style:none;counter-reset:p;padding:0;margin:8px 0 0}.pasos li{counter-increment:p;position:relative;padding:4px 0 12px 42px;min-height:40px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.pasos li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:-2px;width:2px;background:var(--line)}
+.atajo{background:var(--gt);border-radius:12px;padding:12px 14px;margin:6px 0 0}.atajo strong{color:var(--gi)}
+.why .pasos li{animation:sube .32s ease-out backwards}.why .pasos li:nth-child(1){animation-delay:0.12s}.why .pasos li:nth-child(2){animation-delay:0.24s}.why .pasos li:nth-child(3){animation-delay:0.36s}.why .pasos li:nth-child(4){animation-delay:0.48s}.why .pasos li:nth-child(5){animation-delay:0.60s}.why .pasos li:nth-child(6){animation-delay:0.72s}.why .pasos li:nth-child(7){animation-delay:0.84s}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -471,6 +479,7 @@ function hoy(){
   const r=resume(),list=todayList(),due=list.filter(q=>st(q)).length;main.replaceChildren(mt);
   if(r)main.append(go("play",r.mode==="exam"?"Seguir mi examen":"Seguir donde quedaste",r.name+" · pregunta "+(r.n+1)+" de "+r.ids.length,resumeSession));
   if(!r||r.kind!=="hoy")main.append(go("play",done>=goal?"Otra ronda":"Empezar el repaso de hoy",list.length+" preguntas"+(due?", "+due+" para repasar":"")+" · unos "+Math.max(5,Math.round(list.length*2.5/5)*5)+" min",()=>start(list,"prac","Repaso de hoy",{kind:"hoy"}),r?"alt":"pri"));
+  if(MODE==="n"&&!Q.some(q=>q.t==="P"&&!st(q)))main.append(go("flag","Más pedagogía","Ya viste todas las tuyas: sigue con las de Ascenso",startRes,"alt"));
   const bad=Q.filter(q=>state(q)==="x"),qk=el("div","quick"),tk=TRU.M.length?TRU.M[day()%TRU.M.length]:null;
   qk.append(quick("rep","k2","Se repiten",repList().length+" preguntas",startRep),
     quick("fix","k6","Mis errores",bad.length?bad.length+" por ver":"Aún no hay",()=>bad.length?start(order(bad),"prac","Mis errores"):toast("Aquí saldrán las que falles")),
@@ -503,7 +512,7 @@ function sheetBox(){const c=el("div");c.append(el("p","mut","Cada burbuja es una
   const key=el("div","key");[["m","dominada"],["p","en camino"],["x","por repasar"],["n","sin ver"]].forEach(([k,l])=>{const x=el("span"),d=el("span","dots");d.append(el("i",k));x.append(d,l);key.append(x)});c.append(key);return c}
 /* ---------- carpetas ---------- */
 let FO=null;
-const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Aprende una sigla a fondo":["steps","k2"],"Juegos rápidos":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"],"Fuentes y referencias":["book","k7"],"¿Puedo postular?":["ok","k1"],"Prueba y puntaje mínimo":["exam","k2"],"Calcula tu trayectoria":["steps","k5"],"Quién gana la vacante":["star","k6"],"Fechas del concurso 2026":["cal","k3"],"Documentos oficiales":["mem","k7"],"Niveles de logro":["nivel3","k3"]};
+const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Lecturas nuevas":["book","k3"],"Más pedagogía":["flag","k5"],"Aprende una sigla a fondo":["steps","k2"],"Juegos rápidos":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"],"Fuentes y referencias":["book","k7"],"¿Puedo postular?":["ok","k1"],"Prueba y puntaje mínimo":["exam","k2"],"Calcula tu trayectoria":["steps","k5"],"Quién gana la vacante":["star","k6"],"Fechas del concurso 2026":["cal","k3"],"Documentos oficiales":["mem","k7"],"Niveles de logro":["nivel3","k3"]};
 const FAR={"Comprensión":["book","k3"],"Pedagogía":["school","k5"],[AREA.H]:["book","k3"],[AREA.R]:["calc","k4"],[AREA.P]:["school","k5"]},FCY=["k3","k2","k5","k1","k6","k4","k7"],FGI=["estr","school","ok","exam","flag","vol","calc","hoy","clock"];
 function fold(key){
   const G=[];let g=null;[...main.children].forEach(e=>{
@@ -520,6 +529,8 @@ function fold(key){
     sm.addEventListener("click",()=>{const o=!d.open;w.querySelectorAll(":scope>details[open]").forEach(z=>{if(z!==d)z.open=false});FO=o?x.t:null;if(o)setTimeout(()=>d.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),30)});
     w.append(d)});
   main.append(w)}
+const RES=()=>QALL.filter(q=>inMode(q,"a")&&!inMode(q,"n")&&q.t==="P");
+function startRes(){const k=day(),a=RES(),d=shuf(a.filter(q=>st(q)&&st(q).d<=k)).slice(0,10),n=shuf(a.filter(q=>!st(q))).slice(0,20-d.length),l=[...d,...n];if(l.length<20)l.push(...shuf(a.filter(q=>!l.includes(q))).slice(0,20-l.length));start(cluster(l),"prac","Más pedagogía")}
 function prac(){
   setTop(band("Practicar","Elige qué estudiar"));main.replaceChildren(grid("stack",repTile(),go("mix","Arma tu simulacro","Mezcla a tu gusto: años, áreas, errores, dudas y cantidad",simPage)));
   main.append(el("h2",null,"Por área"));const ar=el("div","stack g3");
@@ -530,6 +541,8 @@ function prac(){
   for(const a of AREAS()){main.append(el("h2",null,"Tipos: "+({H:"Comprensión",R:"Razonamiento",P:"Pedagogía"})[a]));const s=el("div","stack g3");Object.keys(T).filter(k=>T[k].a===a).forEach(k=>{const x=typeStats(k),b=btn(null,"",()=>typePage(k)),hd=el("div","row");hd.append(el("span",null,T[k].n),el("small",null,x.n?x.acc+" %":x.total+" preg."));b.append(hd);if(x.n)b.append(bar(x.acc));s.append(b)});main.append(s)}
   const rq=Q.filter(q=>q.r);const rb=tile("exam",RETRO.n,rq.length+" preguntas de varias áreas",()=>typePage("retro"));main.append(rb);
   main.append(el("h2",null,"Por examen"));const ex=el("div","two g4");MY().forEach(y=>ex.append(tile("exam",yn(y),Q.filter(q=>q.y===y).length+" preguntas",()=>examPage(y))));main.append(ex);
+  const lt=[...new Set(Q.filter(q=>q.lt).map(q=>q.lt))];if(lt.length){main.append(el("h2",null,"Lecturas nuevas"),el("p","mut","Textos escritos para esta app, con cinco preguntas cada uno, como en el examen. No son oficiales."));const ls2=el("div","stack g3");lt.forEach(n=>{const qs=Q.filter(q=>q.lt===n),h=qs.filter(q=>st(q)).length;ls2.append(tile("book",n,h?h+" de 5 respondidas":"5 preguntas",()=>start(qs,"prac",n)))});main.append(ls2)}
+  if(MODE==="n"){const a=RES(),v=a.filter(q=>st(q)).length,mp=Q.filter(q=>q.t==="P"),mv=mp.filter(q=>st(q)).length;main.append(el("h2",null,"Más pedagogía"),el("p","mut","Son las preguntas oficiales de Ascenso. Evalúan los mismos temas y te sirven de reserva para cuando termines las tuyas. Van aparte: no entran en el repaso diario ni en tu puntaje de Nombramiento."),el("p",null,mv<mp.length?"Vas "+mv+" de "+mp.length+" de Nombramiento. Termina esas primero.":"Ya respondiste todas las de Nombramiento. Sigue con estas."));const ps=el("div","stack");ps.append(tile("play","Practicar 20",v+" de "+a.length+" respondidas",startRes));main.append(ps)}
   const cl=Q.filter(q=>q.src);if(cl.length){main.append(el("h2",null,"De tus clases"),el("p","mut","Preguntas de tus clases y semanas de repaso, con su explicación."));const cs=el("div","stack g3");cs.append(tile("play","Todas las de tus clases",cl.length+" preguntas",()=>start(order(cl),"prac","Tus clases")));[...new Set(cl.map(q=>q.src))].forEach(n=>{const qs=cl.filter(q=>q.src===n);cs.append(tile("exam",n,qs.length+" preguntas",()=>start(qs,"prac","Tus clases")))});main.append(cs)}
 }
 function strat(k,open){const t=k==="retro"?RETRO:T[k],w=el("div","strat");if(t.d)w.append(el("p",null,t.d));const ol=el("ol");t.p.forEach(x=>ol.append(el("li",null,x)));w.append(ol);const o=el("p","ojo");o.append(el("strong",null,"Ojo: "),document.createTextNode(t.o));w.append(o);if(t.f){const f=el("p","fast");f.append(el("strong",null,"Para ir rápido: "),document.createTextNode(t.f));w.append(f)}w.prepend(spk("Escuchar",()=>stratText(k)));return w}
@@ -1052,7 +1065,7 @@ function tick(){if(!S)return;const c=document.getElementById("clock"),qc=documen
 function quit(){keep();render()}
 function sessionBar(q){
   const sb=el("div","sbar"),inner=el("div"),x=btn(null,"ib",quit);x.append(icon("close"));x.setAttribute("aria-label","Salir y guardar");
-  const info=el("div","sinfo");info.append(el("strong",null,(S.n+1)+" de "+S.ids.length),el("span",null,S.name+" · "+(q.y?yn(q.y)+", n.º "+q.n:(q.src||"Pregunta de práctica"))));
+  const info=el("div","sinfo");info.append(el("strong",null,(S.n+1)+" de "+S.ids.length),el("span",null,S.name+" · "+(q.y?yn(q.y)+", n.º "+q.n:(q.src||(q.lt?(S.name===q.lt?"Lectura de práctica":q.lt):"Pregunta de práctica")))));
   const c=el("span","clock");c.id="clock";c.textContent=S.mode==="exam"?hms(S.end-Date.now()):"3:00";const qc=el("span","qclock","3:00");qc.id="qclock";qc.title="Tiempo para esta pregunta";
   inner.append(x,info);if(S.mode==="exam"){const w=el("div","clocks");w.append(qc,c);inner.append(w)}else inner.append(c);const pr=el("div","prog"),f=el("i");f.style.width=(S.n/S.ids.length*100)+"%";pr.append(f);sb.append(inner,pr);return sb;
 }
@@ -1077,7 +1090,7 @@ function check(q,sel,sure,s,conf){
   const again=!ok&&!S.rq.includes(q.id);if(again){S.rq.push(q.id);S.ids.push(q.id)}keep();
   [...s.children].forEach(b=>{b.disabled=true;b.style.opacity=1;if(b.dataset.o===q.a)b.classList.add("ok");else if(b.dataset.o===sel)b.classList.add("no")});
   const v=el("div","verdict "+(ok?"ok":"no"));v.append(icon(ok?"ok":"no"),el("span",null,ok?(sure?"Correcto":"Correcto, pero dudaste: volverá mañana"):(sure?"Esa no es, y estabas seguro: revísala con calma":"Esa no es. La correcta está en verde")));
-  const w=el("div","why");w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));const wo=others(q,[...s.children].map(b=>b.dataset.o));if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);const expT=()=>v.textContent+". Por qué: "+(q.e||"")+(wo?" Por qué no las otras. "+[...wo.children].map(p=>p.textContent).join(" "):"");w.prepend(spk("Escuchar la explicación",expT));if(TV.auto)say(expT(),"Explicación");else ttsStop();
+  const w=el("div","why");if(q.pa){const ol=el("ol","pasos");q.pa.forEach(x=>ol.append(el("li",null,x)));w.append(el("h3",null,"Paso a paso"),ol);if(q.at){const a=el("p","atajo");a.append(el("strong",null,"Camino corto: "),q.at);w.append(a)}}else w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));const wo=others(q,[...s.children].map(b=>b.dataset.o));if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);const expT=()=>v.textContent+(q.pa?". Paso a paso: "+q.pa.join(" ")+(q.at?" Camino corto: "+q.at:""):". Por qué: "+(q.e||""))+(wo?" Por qué no las otras. "+[...wo.children].map(p=>p.textContent).join(" "):"");w.prepend(spk("Escuchar la explicación",expT));if(TV.auto)say(expT(),"Explicación");else ttsStop();
   const dt=el("details");dt.open=!ok;dt.append(el("summary",null,"Cómo pensar: "+T[q.s].n),strat(q.s));w.append(dt);
   if(q.r){const d2=el("details");d2.append(el("summary",null,RETRO.n),strat("retro"));w.append(d2)}
   const tk=q.m&&trick(q.m);if(tk){const d3=el("details");d3.append(el("summary",null,"Truco para recordar: "+tk.m),el("p",null,tk.t),trickBody(tk));w.append(d3)}
@@ -1178,7 +1191,7 @@ function enter(){
 document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";document.body.dataset.mode=MODE;
 const pT=fetch("trucos.json").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
 fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  QALL=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:x.m||"",mm:x.mm||[],src:x.src||"",rp:x.rp||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
+  QALL=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:x.m||"",mm:x.mm||[],src:x.src||"",pa:x.pa||null,at:x.at||"",lt:x.lt||"",rp:x.rp||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
   Q=QALL.filter(q=>inMode(q,MODE));QALL.forEach(q=>{q.g=q.t==="H"?q.y+"|"+q.c.slice(0,80):"";byId[q.id]=q});
   const old=L.get("nb_bad2",null);if(Array.isArray(old)&&!Object.keys(SR).length){old.forEach(id=>{if(byId[id])SR[id]={b:0,d:day(),n:1,k:0,l:0,u:0,t:0,c:0}});L.set("nb_srs",SR)}
   pT.then(enter);
