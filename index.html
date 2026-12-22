@@ -159,6 +159,63 @@ nav button[aria-current=page] svg{width:44px;height:30px;padding:4px 10px;border
 nav button[data-k=hoy]{--c1:var(--g1-hoy);--c2:var(--g2-hoy)}nav button[data-k=prac]{--c1:var(--g1-prac);--c2:var(--g2-prac)}nav button[data-k=mem]{--c1:var(--g1-mem);--c2:var(--g2-mem)}nav button[data-k=estr]{--c1:var(--g1-estr);--c2:var(--g2-estr)}nav button[data-k=av]{--c1:var(--g1-av);--c2:var(--g2-av)}
 @media (min-width:1000px){.band{border-radius:0 0 0 32px}nav button[aria-current=page] svg{width:40px;height:40px;padding:8px}}
 .tile svg,.go svg{width:44px;height:44px;padding:10px}nav button{font-size:.72rem}@media (min-width:1000px){nav button{font-size:.95rem}.tile svg,.go svg{width:46px;height:46px}h1{font-size:2.6rem}.band .num{font-size:2.2rem}}.clue{font-size:1.1rem;font-weight:600;background:var(--redt);border-radius:12px;padding:12px 14px;margin:8px 0 12px}textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.refl{border-left:5px solid var(--g2)}.got{margin-top:14px}.got li{margin:.4em 0}.shake{animation:shk .35s}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.chips button[aria-pressed=true]{opacity:.6}.recall{padding-left:1.4em}.recall li{margin:8px 0}.recall input.iok{border-color:var(--ok);background:var(--okb)}.recall input.ino{border-color:var(--no);background:var(--nob)}.fix{display:block;color:var(--no);font-weight:700;margin-top:2px}.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lead);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:20;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media (max-width:999px){h1{font-size:1.75rem}.band{padding-top:14px;padding-bottom:18px}.band .num{font-size:1.6rem}.go{padding:13px 14px}.card{padding:14px}h2{font-size:1.3rem;margin-top:24px}.qtxt{font-size:1.02rem}}.prow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.prow:last-of-type{border-bottom:0}.prow>span{display:flex;flex-direction:column;gap:2px}.prow small{color:var(--mut)}.prow>small{text-align:right;flex:none}.prow.now{font-weight:700;color:var(--g2)}.prow small.hot{color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:999px;padding:2px 10px}.bar i.ok{background:var(--ok)}.chips input[type=date]{width:auto;min-height:44px;border-radius:999px;padding:6px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.pchips button[aria-pressed=true]{opacity:1}.weak{display:block;text-align:left;width:100%}.weak .row{display:flex;justify-content:space-between;gap:10px}.link{background:none;border:0;box-shadow:none;color:var(--g2);text-decoration:underline;padding:2px 4px 10px;min-height:0;width:auto;font-size:.88rem;align-self:flex-start}.est .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.est .big{font:700 2rem/1 "Barlow Condensed","Arial Narrow",sans-serif}.okt{color:var(--ok)}.not{color:var(--no)}.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk label:last-of-type{border-bottom:0}.chk input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px;accent-color:var(--g2)}.chk span{display:flex;flex-direction:column;gap:3px}.chk small{color:var(--mut)}.chip.rp{display:inline-block;margin:6px 0 0 6px;color:#b45309;border-color:#f59e0b;background:#fff7ed;font-weight:600}body.dark .chip.rp,[data-theme=dark] .chip.rp{background:transparent}.est .big,.card p.big{font:700 1.6rem/1.2 "Barlow Condensed","Arial Narrow",sans-serif;margin-top:10px}.card .chips.pchips{margin:4px 0 8px}.tk textarea{margin-top:8px}</style>
+<style>
+/* ===== identidad: bosque y río (Nombramiento), cerro y achiote (Ascenso) ===== */
+:root{--g:#0b6b55;--gd:#084f40;--gt:#dcefe7;--gi:#0b6b55;--on:#fff;
+--sky1:#cdebe4;--sky2:#fff1cf;--sun:#ffb938;--h1:#a3d6c3;--h2:#56aa8b;--h3:#1b6f59;--riv:#3f9fbd;--riv2:#8fd0e0;--hero:#0a3d33;--star:0;
+--bg:#fff;--panel:#f4f7f5;--line:#dde5e1;--mut:#55625d;--ink:#17211e;--lead:#17211e;
+--i1:#0b6b55;--t1:#dcefe7;--i2:#a8431a;--t2:#fbe5d8;--i3:#14648c;--t3:#dbebf5;--i4:#8a5a00;--t4:#fbecc6;--i5:#55409c;--t5:#e8e3f7;
+--h:#14648c;--r:#a35c00;--p:#55409c}
+body[data-mode=a]{--g:#a8431a;--gd:#7f3010;--gt:#fbe5d8;--gi:#a8431a;
+--sky1:#ffd9b0;--sky2:#fff3da;--sun:#f7c948;--h1:#f0bd97;--h2:#d58252;--h3:#96401b;--hero:#54200a;--s1:#f9dcc0;--s2:#f3c8a2}
+:root[data-theme=dark]{--on:#fff;--bg:#0f1614;--panel:#18211e;--line:#2a3632;--mut:#a5b3ad;--ink:#eaf1ee;--lead:#eaf1ee;
+--i1:#74d3b4;--t1:#153329;--i2:#ffa47a;--t2:#3b2116;--i3:#84c6ec;--t3:#142d3b;--i4:#f3c45c;--t4:#362a10;--i5:#c0b0f5;--t5:#282141;--h:#84c6ec;--r:#f3c45c;--p:#c0b0f5}
+:root[data-theme=dark] body{--g:#0b6b55;--gd:#07463a;--gt:#153329;--gi:#74d3b4;--sky1:#0b1f2c;--sky2:#1c4a4b;--sun:#f2ecd2;--h1:#1f5550;--h2:#164239;--h3:#0c2b24;--riv:#1c566b;--riv2:#3f8398;--hero:#eaf6f1;--star:1}
+:root[data-theme=dark] body[data-mode=a]{--g:#a8431a;--gd:#6f2a0e;--gt:#3b2116;--gi:#ffa47a;--sky1:#221633;--sky2:#6a3433;--h1:#7a4136;--h2:#5b2c22;--h3:#381810;--hero:#fff0e4;--s1:#a5624a;--s2:#94533d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1614;--panel:#18211e;--line:#2a3632;--mut:#a5b3ad;--ink:#eaf1ee;--lead:#eaf1ee;
+--i1:#74d3b4;--t1:#153329;--i2:#ffa47a;--t2:#3b2116;--i3:#84c6ec;--t3:#142d3b;--i4:#f3c45c;--t4:#362a10;--i5:#c0b0f5;--t5:#282141;--h:#84c6ec;--r:#f3c45c;--p:#c0b0f5}
+:root:not([data-theme=light]) body{--g:#0b6b55;--gd:#07463a;--gt:#153329;--gi:#74d3b4;--sky1:#0b1f2c;--sky2:#1c4a4b;--sun:#f2ecd2;--h1:#1f5550;--h2:#164239;--h3:#0c2b24;--riv:#1c566b;--riv2:#3f8398;--hero:#eaf6f1;--star:1}
+:root:not([data-theme=light]) body[data-mode=a]{--g:#a8431a;--gd:#6f2a0e;--gt:#3b2116;--gi:#ffa47a;--sky1:#221633;--sky2:#6a3433;--h1:#7a4136;--h2:#5b2c22;--h3:#381810;--hero:#fff0e4;--s1:#a5624a;--s2:#94533d}}
+body[data-sec]{--g1:var(--g);--g2:var(--g);--red:var(--gi);--redt:var(--gt);--band:var(--g)}
+/* selector */
+.seg.modesw{margin:0;padding:8px 12px;gap:4px;background:var(--bg)}
+.modesw button,.modesw button:not(.pri){border:0;background:var(--panel);box-shadow:none;border-radius:12px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mut)}
+.modesw button svg{width:20px;height:20px}.seg.modesw button[aria-pressed=true]{background:var(--g);color:#fff}
+/* cabecera de las demás pantallas */
+.band{background:var(--g);box-shadow:none;border-radius:0;padding-bottom:44px}
+.band::after{display:none}.band::before{width:auto;height:34px;left:0;right:0;top:auto;bottom:-1px;border-radius:0;background:var(--bg);clip-path:polygon(0 70%,9% 42%,18% 60%,30% 18%,41% 56%,52% 34%,64% 66%,77% 22%,88% 54%,100% 30%,100% 100%,0 100%)}
+.band .stats div,.thm{box-shadow:none}
+/* inicio */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 78%);color:var(--hero);overflow:hidden}
+.hero .tx{position:relative;z-index:1;padding:18px 72px 0 18px}.hero h1{margin:0;font-size:2.5rem;line-height:1;color:var(--hero)}.hero p{margin:4px 0 0;font-size:.98rem;max-width:26ch}
+.hero .thm{color:var(--hero);background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.scene{display:block;width:100%;height:auto;margin-top:-26px}.scene .mv{transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
+.meta{display:grid;gap:8px;padding:0 0 4px}.meta .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.meta .row strong{font-size:1.05rem}
+.meter{height:12px;border-radius:99px;background:var(--gt);overflow:hidden}.meter i{display:block;height:100%;border-radius:99px;background:var(--gi)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mut);font-size:.88rem}.facts span{display:inline-flex;align-items:center;gap:6px}.facts svg{width:18px;height:18px;color:var(--gi)}
+.pri,.pri.go,.pri.tile{background:var(--g);box-shadow:0 4px 0 var(--gd);transform:none}.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
+/* iconos */
+.tile svg,.go svg{border-radius:14px;background:var(--gt);color:var(--gi);box-shadow:none}
+.pri.tile svg,.pri.go svg,.pri .tile svg{background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+.go svg:last-child{background:none!important;width:26px;height:26px;padding:0;color:inherit}
+.tile:not(.pri):nth-child(5n+1) svg{background:var(--t1);color:var(--i1)}.tile:not(.pri):nth-child(5n+2) svg{background:var(--t2);color:var(--i2)}.tile:not(.pri):nth-child(5n+3) svg{background:var(--t3);color:var(--i3)}.tile:not(.pri):nth-child(5n+4) svg{background:var(--t4);color:var(--i4)}.tile:not(.pri):nth-child(5n) svg{background:var(--t5);color:var(--i5)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.quick button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border:0!important;border-radius:18px;background:var(--qt);color:var(--ink);box-shadow:none!important;min-height:122px;text-align:left}
+.quick svg{width:34px;height:34px;color:var(--qi);margin-bottom:auto;stroke-width:1.7}.quick strong{margin-top:10px;line-height:1.2}.quick small{color:var(--ink);opacity:.82;font-size:.84rem;line-height:1.3}
+.c1{--qt:var(--t1);--qi:var(--i1)}.c2{--qt:var(--t2);--qi:var(--i2)}.c3{--qt:var(--t3);--qi:var(--i3)}.c4{--qt:var(--t4);--qi:var(--i4)}.c5{--qt:var(--t5);--qi:var(--i5)}
+.arow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0}.arow>svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--qt);color:var(--qi)}
+.arow .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.arow .meter{height:8px;margin-top:6px;background:var(--line)}.arow .meter i{background:var(--qi)}
+.arow.abtn{padding:14px;text-align:left}.sheetd{margin-top:8px}.sheetd>summary{cursor:pointer;padding:12px 0;color:var(--gi);font-weight:700}
+.tip{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px}.tip>*{grid-column:1/-1}.tip>.lead{grid-column:1}.tip>h3.lead{margin-top:2px}.tip{grid-template-rows:auto 1fr}.tip>.pic{grid-column:2;grid-row:1/span 2;width:76px;height:76px;align-self:start}
+.card{box-shadow:none}
+/* alternativas y menú */
+.opt .b{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}.opt.sel .b{border-color:var(--lead)}.opt.ok .b,.opt.no .b{color:#fff;border-color:transparent;box-shadow:none}.opt.ok .b{background:#157a42}.opt.no .b{background:#b8193a}
+.prog i{background:var(--gi)}.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+nav{box-shadow:none}nav button[data-k] svg{color:var(--mut)}nav button[data-k][aria-current=page]{color:var(--gi)}nav button[data-k][aria-current=page] svg{background:var(--g);color:#fff;box-shadow:none}
+@media (min-width:700px){.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:end}.hero .tx{padding:30px 20px 40px 48px;align-self:center}.hero h1{font-size:3.4rem}.scene{margin-top:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}.quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){nav button[data-k][aria-current=page]{box-shadow:none}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.modesw{justify-content:flex-start;padding:12px 48px!important}.modesw button{flex:0 0 210px!important}}
+@media (prefers-reduced-motion:reduce){.scene .mv{transition:none}}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -208,7 +265,7 @@ const GOLD=[["El niño piensa y descubre.","Gana la alternativa donde el docente
 const STUDY=[["Responde antes de mirar.","Sacar la respuesta de tu cabeza fija más que releer. Por eso la explicación aparece solo después de marcar."],["Vuelve con días de por medio.","Si aciertas seguro, la pregunta regresa en 1, 3, 7, 14 y 30 días. Si fallas, vuelve hoy mismo."],["Mezcla los tipos.","El repaso de hoy combina áreas. Cuesta un poco más, pero aprendes a reconocer qué te preguntan, que es lo que pasa en el examen."],["Di el porqué antes de leerlo.","Antes de leer la explicación, di en voz baja por qué elegiste esa. Luego compara."],["Sé honesto con la duda.","Si acertaste dudando, toca «Con duda». La pregunta vuelve mañana y no te engañas."],["Corrige la causa.","Anota por qué fallaste. Si casi siempre es «leí mal», la solución es leer la pregunta dos veces, no estudiar más teoría."]];
 const DAYTIPS=[["Son 75 preguntas en 3 h 45.","Unos 3 minutos por pregunta. Si una te pasa de 4 minutos, márcala y sigue; vuelve al final."],["Pasa las respuestas a la ficha mientras avanzas.","Lo que queda marcado solo en el cuadernillo no cuenta."],["No dejes ninguna en blanco.","Una respuesta incorrecta no resta puntos."],["Comprensión: primero las preguntas.","Léelas antes que el texto; así sabes qué buscar."],["Pedagogía: lee el propósito dos veces.","Antes de mirar las alternativas, di qué debería lograr el docente."],["Cuánto vale cada parte.","Comprensión y razonamiento: 2 puntos cada pregunta. Pedagogía: 3. En total, 200."]];
 const WHYS=[["leer","Leí mal la pregunta"],["saber","No sabía el tema"],["dos","Dudé entre dos"],["apuro","Me apuré"]];
-const P={moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",vol:"M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13",pause:"M8 5v14M16 5v14",mem:"M6 3h12v18l-6-4-6 4z",hoy:"M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M17.7 6.3l1.4-1.4M4.9 19.1l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8",prac:"M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",estr:"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3",av:"M4 20V11M10 20V5M16 20v-6M21 20H3",close:"M6 6l12 12M18 6 6 18",flag:"M5 21V4h11l-2 4 2 4H5",star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",clock:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",play:"M8 5l11 7-11 7z",exam:"M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2M8 9h8M8 13h8M8 17h5",redo:"M4 12a8 8 0 1 0 3-6M4 3v5h5",ok:"M20 6 9 17l-5-5",no:"M12 8v5M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0",sheet:"M4 4h16v16H4zM8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01",arrow:"M5 12h14M13 6l6 6-6 6",back:"M19 12H5M11 6l-6 6 6 6"};
+const P={rep:"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3",cal:"M4 6h16v15H4zM4 10.5h16M8 3v5M16 3v5M9 16l2 2 4-4",timer:"M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 10v4l2.5 1.5M9.5 2h5M12 2v4",bolt:"M13 2 5 13.5h6L10 22l9-12h-6.5z",book:"M12 6.5C10 5 7 4.500 3 4.500V19c4 0 7 .5 9 2 2-1.500 5-2 9-2V4.500c-4 0-7 .5-9 2M12 6.500V21",calc:"M5 3h14v18H5zM8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01",school:"M3 21h18M5 21V11l7-5 7 5v10M10 21v-5h4v5M12 6V2h4v2.500h-4M8.500 13h.01M15.500 13h.01",mix:"M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M9 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5",fire:"M12 22a6.500 6.500 0 0 0 6.500-6.500c0-4.500-3.500-6-4.500-11.500-3 2-4.500 4.500-4.500 7-1-.5-1.500-1.500-1.500-2.500-1.500 1.500-2.500 4-2.500 7A6.500 6.500 0 0 0 12 22",steps:"M3 21h4.500v-4.500H12V12h4.500V7.500H21V3",fix:"M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500M9.500 9.500l5 5M14.500 9.500l-5 5",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",vol:"M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13",pause:"M8 5v14M16 5v14",mem:"M6 3h12v18l-6-4-6 4z",hoy:"M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M17.7 6.3l1.4-1.4M4.9 19.1l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8",prac:"M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",estr:"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3",av:"M4 20V11M10 20V5M16 20v-6M21 20H3",close:"M6 6l12 12M18 6 6 18",flag:"M5 21V4h11l-2 4 2 4H5",star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",clock:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",play:"M8 5l11 7-11 7z",exam:"M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2M8 9h8M8 13h8M8 17h5",redo:"M4 12a8 8 0 1 0 3-6M4 3v5h5",ok:"M20 6 9 17l-5-5",no:"M12 8v5M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0",sheet:"M4 4h16v16H4zM8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01",arrow:"M5 12h14M13 6l6 6-6 6",back:"M19 12H5M11 6l-6 6 6 6"};
 let QALL=[],Q=[],byId={},MODE=L.get("nb_mode","n"),SR=L.get("nb_srs",{}),FAV=L.get("nb_fav",[]),WHY=L.get("nb_why",{}),DAYS=L.get("nb_days",{}),STK=L.get("nb_streak",{d:0,c:0}),S=null,timer=null,tab="hoy";
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(x,c,f){const b=el("button",c,x);b.type="button";b.onclick=f;return b}
@@ -229,11 +286,11 @@ const isAsc=y=>y>2100||y>=2025,ASCY=[2026,2025,2124,2123,2122,2121,2119,2118],NO
 const rpm=q=>(q.rp||[]).filter(l=>MODE==="a"?/^Ascenso/.test(l):!/^Ascenso/.test(l));
 const inMode=(q,m)=>m==="a"?(isAsc(q.y)||(q.rp||[]).some(l=>/^Ascenso/.test(l))):(!isAsc(q.y)||(q.rp||[]).some(l=>!/^Ascenso/.test(l)));
 function setMode(m){MODE=m;L.set("nb_mode",m);Q=QALL.filter(q=>inMode(q,m));tab="hoy";render();toast(m==="a"?"Ahora estás en Ascenso":"Ahora estás en Nombramiento")}
-function modeSw(){const w=el("div","seg modesw");[["n","Nombramiento"],["a","Ascenso"]].forEach(([m,n])=>{const b=btn(n,null,()=>{if(MODE!==m)setMode(m)});b.setAttribute("aria-pressed",String(MODE===m));w.append(b)});return w}
+function modeSw(){const w=el("div","seg modesw");[["n","Nombramiento"],["a","Ascenso"]].forEach(([m,n])=>{const b=btn(null,null,()=>{if(MODE!==m)setMode(m)});b.append(icon(m==="a"?"steps":"school"),el("span",null,n));b.setAttribute("aria-pressed",String(MODE===m));w.append(b)});return w}
 const state=q=>{const s=st(q);return !s?"n":s.l===0?"x":s.b>=3?"m":"p"};
 const streak=()=>STK.d>=day()-1?STK.c:0;
 const todayN=()=>(DAYS[day()]||[0,0])[0];
-function setTop(n){topEl.replaceChildren(...(S?[]:[modeSw()]),n);main.className=""}
+function setTop(n){document.body.dataset.mode=MODE;topEl.replaceChildren(...(S?[]:[modeSw()]),n);main.className=""}
 const wide=()=>matchMedia("(min-width:1000px)").matches;
 function grid(cls,...kids){const g=el("div",cls);g.append(...kids);return g}
 function band(title,small,extra){const h=el("header","band"),d=el("div");if(small)d.append(el("small",null,small));d.append(el("h1",null,title));if(extra)d.append(extra);h.append(d);
@@ -276,40 +333,75 @@ function groupsH(n){const gs=shuf([...new Set(Q.filter(q=>q.t==="H").map(q=>q.g)
 function simulacro(full){if(MODE==="a")return shuf(Q.filter(q=>q.t==="P")).slice(0,full?60:20);const h=groupsH(full?10:5);const r=shuf(Q.filter(q=>q.t==="R")).slice(0,full?25-h.length:5);const p=shuf(Q.filter(q=>q.t==="P")).slice(0,full?50:10);return [...h,...r,...p]}
 function typeStats(k){let n=0,c=0,m=0;const qs=Q.filter(q=>q.s===k);qs.forEach(q=>{const s=st(q);if(s){n+=s.n;c+=s.k;if(s.b>=3)m++}});return {total:qs.length,n,c,m,acc:pct(c,n)}}
 function areaStats(a){let n=0,c=0,m=0,seen=0,t=0,tc=0;const qs=Q.filter(q=>q.t===a);qs.forEach(q=>{const s=st(q);if(s){seen++;n+=s.n;c+=s.k;t+=s.t;tc+=s.c;if(s.b>=3)m++}});return {total:qs.length,n,c,m,seen,acc:pct(c,n),avg:tc?t/tc:0}}
+
+/* ---------- portada ilustrada ---------- */
+function svgEl(html,vb,cls,label){const d=el("div");d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" class="'+cls+'" '+(label?'role="img" aria-label="'+label+'"':'aria-hidden="true"')+'>'+html+'</svg>';return d.firstChild}
+const PERS=(sh)=>'<path d="M-6 0v-13a6 6 0 0 1 12 0V0z" fill="'+sh+'"/><circle cx="0" cy="-24" r="6.500" fill="#b9764a"/><path d="M-6.800-24.500a6.800 6.800 0 0 1 13.600 0c-3-2.500-8-3.500-13.600 0" fill="#231712"/>';
+const FLAGP='<path d="M0 0v-34" stroke="#6b4a2e" stroke-width="2.200"/><path d="M1-34h7v14H1zM15-34h7v14h-7z" fill="#c8202f"/><path d="M8-34h7v14H8z" fill="#fff"/>';
+const PALM=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M0 0c2-16 1-28-2-42" stroke="#6b4a2e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-2-42c-8-10-20-10-27-1 9-3 17-2 27 1M-2-42c-10-1-19 6-20 17 6-8 12-13 20-17M-2-42c8-11 19-11 27-3-10-2-18-1-27 3M-2-42c10 0 18 6 20 16-6-7-12-12-20-16M-2-42c-3-9-1-17 5-22 1 8-1 15-5 22" fill="var(--h3)"/></g>';
+const STARS='<g fill="#fff" style="opacity:var(--star)">'+[[40,44],[96,26],[150,50],[214,22],[262,58],[330,86],[18,82],[180,78]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.500"/>').join("")+'</g>';
+function scene(t){t=Math.max(0,Math.min(1,t));let h,x,y,v;
+  if(MODE==="a"){const n=8,k=Math.round(t*n);x=k?92+(k-.5)*27:62;y=k?176-k*13:176;
+    let st="";for(let i=0;i<n;i++){const yy=163-i*13;st+='<path d="M'+(92+i*27)+' '+yy+'h27V200h-27z" fill="'+(i<k?"var(--sun)":i%2?"var(--s1)":"var(--s2)")+'"/><path d="M'+(92+i*27)+' '+yy+'h27" stroke="var(--h3)" stroke-width="2"/>'}
+    h=STARS+'<circle cx="196" cy="66" r="24" fill="var(--sun)"/><path d="M0 140 60 84l34 30 52-54 60 62 44-36 60 50 40-32 40 30v66H0z" fill="var(--h1)"/><path d="M0 168 48 126l46 32 66-44 56 34 52-44 52 38 70-46v104H0z" fill="var(--h2)"/>'+st+'<path d="M308 72h82v128h-82z" fill="var(--h2)"/><path d="M308 72h82" stroke="var(--h3)" stroke-width="2"/><g transform="translate(346 72) scale(1.250)">'+FLAGP+'</g><path d="M0 176h92v24H0z" fill="var(--h3)"/>';
+    v='<g class="mv" data-to="translate('+x+'px,'+y+'px)" style="transform:translate(62px,176px)">'+PERS("#1d5f7a")+'<path d="M-10-13h5v10h-5z" fill="#f2b632"/></g>';
+    return svgEl(h+v,"0 0 390 200","scene","Cerro con ocho escalones y una bandera en la cima. Vas subiendo con cada pregunta de hoy")}
+  x=44+t*206;
+  h=STARS+'<circle cx="286" cy="60" r="24" fill="var(--sun)"/><path d="M0 128c50-46 92-40 140-14 46-34 96-44 142-10 38-22 74-22 108-6v102H0z" fill="var(--h1)"/><path d="M0 146c40-26 76-22 116-4 44-24 92-28 136-6 46-22 92-20 138-2v66H0z" fill="var(--h2)"/>'+PALM(26,152,.95)+PALM(140,150,.75)+PALM(378,150,1)
+    +'<g transform="translate(276 96)"><path d="M0 24h78v32H0z" fill="#fff6e2"/><path d="M-8 26 12 4h54l20 22z" fill="#b5471d"/><path d="M33 34h13v22H33z" fill="#7a4522"/><path d="M9 34h14v11H9zM56 34h14v11H56z" fill="#8fd0e0"/></g><g transform="translate(236 154)">'+FLAGP+'</g>'
+    +'<path d="M0 158c60-8 120-8 190-3 70 4 130 2 200-6v51H0z" fill="var(--h3)"/><path d="M0 172c70-8 150-3 214-3 60 0 120-4 176-9v40H0z" fill="var(--riv)"/><path d="M30 182h44M112 190h58M206 180h40M292 188h62M12 194h30" stroke="var(--riv2)" stroke-width="2.500" stroke-linecap="round"/>';
+  v='<g class="mv" data-to="translate('+x+'px,184px)" style="transform:translate(44px,184px)">'+PERS("#c8451c")+'<path d="M14-20 24 8" stroke="#8a5a30" stroke-width="2.500" stroke-linecap="round"/><path d="M-32-5c18 5 46 5 64 0-5 11-13 14-32 14S-27 6-32-5" fill="#57301a"/><path d="M-26 2c16 4 36 4 52 0" stroke="#e9b04a" stroke-width="1.800" fill="none"/></g>';
+  return svgEl(h+v,"0 0 390 200","scene","Una canoa avanza por el río hacia la escuela con cada pregunta de hoy")}
+const PIC={truco:'<path d="M14 66c0-20 10-24 10-36a18 18 0 0 1 36 0c0 12 10 16 10 36z" fill="var(--t4)"/><path d="M42 12a19 19 0 0 0-12 34c3 3 4 6 4 10h16c0-4 1-7 4-10a19 19 0 0 0-12-34" fill="var(--sun)"/><path d="M35 62h14M37 68h10" stroke="var(--i4)" stroke-width="3.500" stroke-linecap="round"/><path d="M36 36l6 6 6-6M42 42v13" stroke="#7a4a00" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 24l-6-3M74 24l6-3M42 4V0" stroke="var(--i4)" stroke-width="3" stroke-linecap="round"/>',
+  consejo:'<path d="M8 20c12-4 24-3 34 4 10-7 22-8 34-4v46c-12-4-24-3-34 4-10-7-22-8-34-4z" fill="var(--t3)"/><path d="M42 24v46" stroke="var(--i3)" stroke-width="2.500"/><path d="M16 32c6-1 12-1 18 2M16 42c6-1 12-1 18 2M50 34c6-3 12-3 18-2" stroke="var(--i3)" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M53 56 72 30l7 5-19 26-9 3z" fill="var(--sun)"/><path d="M72 30l4-5 7 5-4 5z" fill="#c8451c"/>'};
+function tipCard(kind,eyebrow,title,...rest){const c=el("section","card tip"),a=el("small","lead",eyebrow),b=el("h3","lead",title);c.append(a,b,svgEl(PIC[kind],"0 0 84 84","pic"),...rest);return c}
+function startRep(){const l=repList();start([...l.filter(q=>state(q)!=="m"),...l.filter(q=>state(q)==="m")],"prac","Las que el Minedu repite")}
+function quick(ic,cl,t,sub,f){const b=btn(null,cl,f);b.append(icon(ic),el("strong",null,t),el("small",null,sub));return b}
+function meter(p){const m=el("div","meter"),i=el("i");i.style.width=p+"%";m.append(i);return m}
+const AIC={H:["book","c3"],R:["calc","c4"],P:["school","c5"]};
 /* ---------- pantallas ---------- */
 function hoy(){
   const sk=streak(),goal=L.get("nb_goal",20),done=todayN(),dom=Q.filter(q=>state(q)==="m").length;
-  const stats=el("div","stats");[[sk,sk===1?"día seguido":"días seguidos"],[done+"/"+goal,"hoy"],[dom,"dominadas de "+Q.length]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
-  setTop(band("Hoy",MODE==="a"?"Práctica para el ascenso":"Práctica para el nombramiento",stats));
+  const pl=MODE==="n"?planCalc():null,hr=el("header","hero"),tx=el("div","tx"),bd=band("","");
+  tx.append(el("h1",null,MODE==="a"?"Sube de escala":pl.left>1?"Faltan "+pl.left+" días":pl.left===1?"Es mañana":pl.left===0?"Hoy es el examen":"Hoy"),el("p",null,MODE==="a"?"Practica con las pruebas de Ascenso":pl.left>0?"para tu examen de nombramiento":pl.left===0?"Calma, lee despacio":"Práctica para el nombramiento"));
+  const sc=scene(goal?done/goal:0);hr.append(tx,sc,bd.querySelector(".thm"));setTop(hr);
+  const mv=sc.querySelector(".mv");setTimeout(()=>{mv.style.transform=mv.dataset.to},120);
+  const mt=el("section","meta"),mr=el("div","row"),fc=el("div","facts");
+  mr.append(el("strong",null,done>=goal?"Meta de hoy cumplida":"Hoy llevas "+done+" de "+goal),el("small","mut",MODE==="a"?"Llega a la cima":"Lleva la canoa a la escuela"));
+  [["fire",sk+(sk===1?" día seguido":" días seguidos")],["ok",dom+" dominadas de "+Q.length]].forEach(([k,t])=>{const x=el("span");x.append(icon(k),t);fc.append(x)});
+  mt.append(mr,meter(Math.min(100,pct(done,goal))),fc);
   const s=el("div","stack"),r=resume();
   if(r)s.append(go("play",r.mode==="exam"?"Seguir mi examen":"Seguir donde quedaste",r.name+" · pregunta "+(r.n+1)+" de "+r.ids.length,()=>{start(r.ids.map(i=>byId[i]),r.mode,r.name,{rest:r.rest,kind:r.kind});Object.assign(S,{n:r.n,res:r.res,ans:r.ans,flag:r.flag||[],rq:r.rq||[]});show()}));
   const list=todayList(),due=list.filter(q=>st(q)).length;
   const met=done>=goal;
   s.append(go("hoy",met?"Meta cumplida. ¿Otra ronda?":"Empezar el repaso de hoy",(due?due+" para repasar · ":"")+(list.length-due)+" nuevas · unos "+Math.max(5,Math.round(list.length*2.5/5)*5)+" min",()=>start(list,"prac","Repaso de hoy",{kind:"hoy"}),r?"alt":"pri"));
-  s.append(el("p","mut","Las nuevas no salen al azar: primero van las que el Minedu repite y las de tus temas flojos."));
-  const pc=MODE==="n"?planHome():null;if(pc)s.append(pc);s.append(repTile());
-  main.replaceChildren(s);
+  const bad=Q.filter(q=>state(q)==="x"),qk=el("div","quick");
+  qk.append(quick("rep","c2","Las que se repiten",repList().length+" salieron en 2 o más pruebas",startRep),
+    pl&&pl.left>=0?quick("cal","c1","Mi plan","Esta semana: "+pl.wq+" de "+pl.daily*6,planPage):quick("exam","c1","Pruebas oficiales",MODE==="a"?"De 2018 a 2026, por año":"Por año",()=>{tab="prac";render()}),
+    quick("fix","c4","Mis errores",bad.length?bad.length+" por repasar":"Todavía no tienes",()=>bad.length?start(order(bad),"prac","Mis errores"):toast("Aquí saldrán las que falles")),
+    quick("timer","c3","Simulacro corto","20 preguntas con tiempo",()=>start(simulacro(false),"exam","Simulacro corto")));
+  s.append(qk);main.replaceChildren(mt,s);
   if(!Object.keys(SR).length)main.append(el("p","mut","¿Primera vez? Lee «Cómo estudiar con esta app» en Estrategias. Son dos minutos."));
-  const sh=el("section","card sheet");sh.append(el("h3",null,"Tu hoja de respuestas"),el("p","mut","Cada burbuja es una pregunta. Se rellena cuando la aciertas seguro en días distintos."));
-  for(const a of AREAS()){const qs=Q.filter(q=>q.t===a),st2=areaStats(a),box=el("div","area"),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("small",null,st2.m+" de "+st2.total+" dominadas"));const dots=el("div","dots a-"+a);qs.forEach(q=>dots.append(el("i",state(q))));box.append(hd,dots);sh.append(box)}
-  const key=el("div","key");[["m","dominada"],["p","en camino"],["x","por repasar"],["n","sin ver"]].forEach(([c,l])=>{const s2=el("span"),d=el("span","dots");d.append(el("i",c));s2.append(d,l);key.append(s2)});sh.append(key);main.append(sh);
+  const sh=el("section","card sheet"),dt=el("details","sheetd");sh.append(el("h3",null,"Tu avance por área"));dt.append(el("summary",null,"Ver mi hoja de respuestas"),el("p","mut","Cada burbuja es una pregunta. Se rellena cuando la aciertas seguro en días distintos."));
+  for(const a of AREAS()){const qs=Q.filter(q=>q.t===a),st2=areaStats(a),ar=el("div","arow "+AIC[a][1]),bx=el("div"),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("small",null,st2.m+" de "+st2.total));bx.append(hd,meter(pct(st2.m,st2.total)));ar.append(icon(AIC[a][0]),bx);sh.append(ar);
+    const box=el("div","area"),dots=el("div","dots a-"+a);qs.forEach(q=>dots.append(el("i",state(q))));box.append(el("strong",null,AREA[a]),dots);dt.append(box)}
+  const key=el("div","key");[["m","dominada"],["p","en camino"],["x","por repasar"],["n","sin ver"]].forEach(([c,l])=>{const s2=el("span"),d=el("span","dots");d.append(el("i",c));s2.append(d,l);key.append(s2)});dt.append(key);sh.append(dt);main.append(sh);
   const weak=Object.keys(T).map(k=>({k,...typeStats(k)})).filter(x=>x.n>=4).sort((a,b)=>a.acc-b.acc).slice(0,2);
   if(weak.length&&weak[0].acc<80){main.append(el("h2",null,"Lo que más te cuesta"));const w=el("div","stack");weak.forEach(x=>w.append(tile("redo",T[x.k].n,x.acc+" % de aciertos · ver la estrategia y practicar",()=>typePage(x.k))));main.append(w)}
-  if(TRU.M.length){const t=TRU.M[day()%TRU.M.length],c=el("section","card");c.append(el("small",null,"Truco del día · "+TRU.G[t.g]),el("h3",null,t.t),el("p","mn",t.m),el("p",null,t.f),spk("Escuchar",()=>trickText(t)));const b=btn("Ver el truco completo",null,()=>{tab="mem";setNav();clearInterval(timer);mem(t.id)});b.style.marginTop="8px";c.append(b);main.append(c)}
-  if(!(weak.length&&weak[0].acc<80)){const all=[...STUDY,...GOLD,...DAYTIPS],t=all[day()%all.length],c=el("section","card");c.append(el("small",null,"Consejo de hoy"),el("h3",null,t[0]),el("p",null,t[1]));main.append(c)}
-  main.append(el("h2",null,"Simulacros"));const sm=el("div","stack");sm.append(tile("sheet","Arma tu simulacro","Tú eliges cuántas preguntas y qué mezclar: años, áreas, tus errores, tus dudas",simPage,"pri"));
-  sm.append(tile("clock","Simulacro completo",MODE==="a"?"60 preguntas de pedagogía en 3 h, como la prueba de Ascenso":"75 preguntas mezcladas en 3 h 45, como el examen",()=>start(simulacro(true),"exam","Simulacro completo")),
-    tile("clock","Simulacro corto",MODE==="a"?"20 preguntas de pedagogía, 3 minutos para cada una":"Unas 20 preguntas, 3 minutos para cada una",()=>start(simulacro(false),"exam","Simulacro corto")));
-  sm.append(tile("redo","Reto de velocidad","10 preguntas que ya viste, 1:30 para cada una",()=>start(speed(),"exam","Reto de velocidad",{rest:900000})));
+  if(TRU.M.length){const t=TRU.M[day()%TRU.M.length],c=tipCard("truco","Truco del día · "+TRU.G[t.g],t.t,el("p","mn",t.m),el("p",null,t.f),spk("Escuchar",()=>trickText(t)));c.querySelector(".spk")&&(c.querySelector(".spk").style.justifySelf="start");const b=btn("Ver el truco completo",null,()=>{tab="mem";setNav();clearInterval(timer);mem(t.id)});b.style.marginTop="8px";c.append(b);main.append(c)}
+  if(!(weak.length&&weak[0].acc<80)){const all=[...STUDY,...GOLD,...DAYTIPS],t=all[day()%all.length],c=tipCard("consejo","Consejo de hoy",t[0],el("p",null,t[1]));main.append(c)}
+  main.append(el("h2",null,"Simulacros"));const sm=el("div","stack");sm.append(tile("mix","Arma tu simulacro","Tú eliges cuántas preguntas y qué mezclar: años, áreas, tus errores, tus dudas",simPage,"pri"));
+  sm.append(tile("clock","Simulacro completo",MODE==="a"?"60 preguntas de pedagogía en 3 h, como la prueba de Ascenso":"75 preguntas mezcladas en 3 h 45, como el examen",()=>start(simulacro(true),"exam","Simulacro completo")));
+  sm.append(tile("bolt","Reto de velocidad","10 preguntas que ya viste, 1:30 para cada una",()=>start(speed(),"exam","Reto de velocidad",{rest:900000})));
   main.append(sm);const kids=[...main.children],cut=kids.indexOf(sh)+1,A=el("div"),B=el("div");A.append(...kids.slice(0,cut));B.append(...kids.slice(cut));B.firstChild&&B.firstChild.classList.add("first");main.replaceChildren(grid("dash",A,B));
-  main.append(el("p","mut","Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024), 408 de las pruebas de Ascenso de primaria (2018 a 2026) (2018 a 2026) (2018 a 2026) (2018 a 2026) (2018 a 2026) (con clave oficial), 27 de práctica, 153 de tus clases y 27 para tus trucos. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
+  main.append(el("p","mut",MODE==="a"?Q.length+" preguntas de las pruebas oficiales de Ascenso de primaria del Minedu (2018 a 2026), con su clave. Las explicaciones no son oficiales.":"Preguntas de los exámenes de nombramiento del Minedu (2018, 2019, 2022 y 2024), de tus clases y de práctica. Las explicaciones y estrategias no son oficiales. En 2024 y 2022, las preguntas 26 a 75 coinciden con la clave oficial; las demás se revisaron resolviéndolas."));
 }
 function prac(){
-  setTop(band("Practicar","Elige qué estudiar"));main.replaceChildren(grid("stack",repTile(),go("sheet","Arma tu simulacro","Mezcla a tu gusto: años, áreas, errores, dudas y cantidad",simPage)));
+  setTop(band("Practicar","Elige qué estudiar"));main.replaceChildren(grid("stack",repTile(),go("mix","Arma tu simulacro","Mezcla a tu gusto: años, áreas, errores, dudas y cantidad",simPage)));
   main.append(el("h2",null,"Por área"));const ar=el("div","stack g3");
-  for(const a of AREAS()){const s=areaStats(a),b=btn(null,"",()=>start(order(Q.filter(q=>q.t===a)).slice(0,20),"prac",AREA[a])),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("small",null,s.n?s.acc+" % aciertos":"sin empezar"));b.append(hd,bar(pct(s.m,s.total),"ar-"+a),el("small",null,s.m+" de "+s.total+" dominadas · practicar 20"));ar.append(b)}
+  for(const a of AREAS()){const s=areaStats(a),b=btn(null,"",()=>start(order(Q.filter(q=>q.t===a)).slice(0,20),"prac",AREA[a])),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("small",null,s.n?s.acc+" % aciertos":"sin empezar"));b.append(hd,bar(pct(s.m,s.total),"ar-"+a),el("small",null,s.m+" de "+s.total+" dominadas · practicar 20"));const kids=[...b.childNodes],bx=el("div");bx.append(...kids);b.className="arow abtn "+AIC[a][1];b.append(icon(AIC[a][0]),bx);ar.append(b)}
   main.append(ar);
-  const lists=[["Mis errores","redo",Q.filter(q=>state(q)==="x")],["Acerté con duda","flag",Q.filter(q=>{const s=st(q);return s&&s.l===1&&s.u===0})],["Guardadas","star",Q.filter(q=>FAV.includes(q.id))]];
+  const lists=[["Mis errores","fix",Q.filter(q=>state(q)==="x")],["Acerté con duda","flag",Q.filter(q=>{const s=st(q);return s&&s.l===1&&s.u===0})],["Guardadas","star",Q.filter(q=>FAV.includes(q.id))]];
   main.append(el("h2",null,"Mis listas"));const ls=el("div","stack g3");lists.forEach(([n,ic,qs])=>{const b=tile(ic,n,pl(qs.length,"pregunta","preguntas"),()=>start(cluster(shuf(qs)),"prac",n));b.disabled=!qs.length;ls.append(b)});main.append(ls);
   main.append(el("h2",null,"Por tipo de pregunta"),el("p","mut","Toca un tipo para ver cómo resolverlo y practicarlo."));
   const tg=el("div","g3 types");main.append(tg);
@@ -336,9 +428,9 @@ function examPage(y){
   const s=el("div","stack");
   s.append(go("clock","Dar el examen","Marcas todo y ves tu nota al final · "+hm(l.length*3),()=>start(l,"exam",yn(y))),
     tile("play","Practicar en orden","Ves la respuesta al marcar",()=>start(l,"prac","En orden")),
-    ...(by("H").length?[tile("exam","Solo comprensión",by("H").length+" preguntas",()=>start(by("H"),"prac","Comprensión "+y)),
-    tile("redo","Solo razonamiento",by("R").length+" preguntas",()=>start(by("R"),"prac","Razonamiento "+y)),
-    tile("estr","Solo pedagogía",by("P").length+" preguntas",()=>start(by("P"),"prac","Pedagogía "+y))]:[]),btn("Volver",null,render));
+    ...(by("H").length?[tile("book","Solo comprensión",by("H").length+" preguntas",()=>start(by("H"),"prac","Comprensión "+y)),
+    tile("calc","Solo razonamiento",by("R").length+" preguntas",()=>start(by("R"),"prac","Razonamiento "+y)),
+    tile("school","Solo pedagogía",by("P").length+" preguntas",()=>start(by("P"),"prac","Pedagogía "+y))]:[]),btn("Volver",null,render));
   main.replaceChildren(s);scrollTop();
 }
 function estr(){
@@ -592,7 +684,7 @@ function edPage(){mark("ed");clearInterval(timer);S=null;document.body.classList
 /* ---------- las que el Minedu repite ---------- */
 function repList(){const seen=new Set(),out=[];Q.filter(q=>rpm(q).length>1).sort((a,b)=>rpm(b).length-rpm(a).length||(a.y>2100?a.y-100:a.y)-(b.y>2100?b.y-100:b.y)).forEach(q=>{const k=q.o.slice().sort().join("|");if(seen.has(k))return;seen.add(k);out.push(q)});return out}
 function repTile(){const l=repList(),dom=l.filter(q=>state(q)==="m").length,n3=l.filter(q=>rpm(q).length>=3).length;
-  return go("star","Las que el Minedu repite",l.length+" preguntas que salieron en 2 o 3 pruebas ("+n3+" en tres) · "+dom+" dominadas · empieza por estas",()=>{const a=l.filter(q=>state(q)!=="m"),b=l.filter(q=>state(q)==="m");start([...a,...b],"prac","Las que el Minedu repite")},"alt")}
+  return go("rep","Las que el Minedu repite",l.length+" preguntas que salieron en 2 o 3 pruebas ("+n3+" en tres) · "+dom+" dominadas · empieza por estas",()=>{const a=l.filter(q=>state(q)!=="m"),b=l.filter(q=>state(q)==="m");start([...a,...b],"prac","Las que el Minedu repite")},"alt")}
 /* ---------- puntos débiles ---------- */
 function weakTypes(n){return Object.keys(T).map(k=>({k,...typeStats(k)})).filter(x=>x.n>=3&&x.acc<80).sort((a,b)=>a.acc-b.acc||b.n-a.n).slice(0,n)}
 function weakSet(k,n){const qs=Q.filter(q=>q.s===k),sc=q=>{const s=st(q);return !s?2:s.l===0?0:s.b<3?1:3};return cluster(shuf(qs).sort((a,b)=>sc(a)-sc(b)).slice(0,n))}
@@ -898,7 +990,7 @@ function enter(){
   f.onsubmit=e=>{e.preventDefault();if(i.value.trim().toUpperCase()===CODE){L.set("nb_ok",CODE);boot()}else m.textContent="Ese código no es. Pídelo a quien te envió el enlace."};
   main.replaceChildren(el("p",null,"Ingresa tu código de acceso."),f);
 }
-document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";
+document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";document.body.dataset.mode=MODE;
 const pT=fetch("trucos.json").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
 fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   QALL=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:x.m||"",mm:x.mm||[],src:x.src||"",rp:x.rp||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
@@ -909,4 +1001,4 @@ fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
-</html><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3b5bfd"><link rel="apple-touch-icon" href="icon-192.png">
+</html><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b6b55"><link rel="apple-touch-icon" href="icon-192.png">
