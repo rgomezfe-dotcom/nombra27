@@ -296,6 +296,12 @@ details.fold{box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -5px 0 rgba(
 .sube{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;animation:entra .35s ease-out;border:2px solid var(--gi)}.sube .i3{width:72px;height:72px;transform:scale(1.25)}.sube p{margin:2px 0 0}
 @media (prefers-reduced-motion:reduce){.opt.ok .b,.verdict,.sube{animation:none}}
 </style>
+<style>
+.fte{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:.9rem;color:var(--mut)}.fte strong{color:var(--ink)}.fte a,.refs a{color:var(--gi);text-decoration:underline;overflow-wrap:anywhere}.refs p{padding-left:1.4em;text-indent:-1.4em;margin:.7em 0;overflow-wrap:break-word}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:right}.tbl tr.on td{background:var(--gt);font-weight:700}
+.crit .chips button[aria-pressed=true],.chips.esc button[aria-pressed=true]{opacity:1}.tbl.izq td,.tbl.izq th{text-align:left!important}.tbl.izq td:first-child{width:42%}.refs p.mut{text-indent:0;padding:0}.nueva{border-left:4px solid var(--k2);padding:8px 12px;background:var(--panel);border-radius:0 10px 10px 0;margin:10px 0}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.crit .chips{margin:0;justify-content:flex-end}.crit .chips button{padding:6px 12px}.crit small{display:block}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -452,7 +458,7 @@ function hoy(){
     quick("timer","k3","Simulacros","Con tiempo",simHub),
     pl&&pl.left>=0?quick("cal","k1","Mi plan",pl.wq+" de "+pl.daily*6,planPage):quick("exam","k1","Pruebas","Oficiales",()=>{tab="prac";FO="Por examen";render()}));
   if(tk)qk.append(quick("estr","k4","Truco del día",tk.t,()=>{tab="mem";setNav();document.body.dataset.sec="mem";mem(tk.id)}));
-  qk.append(MODE==="n"?quick("school","k5","Etapa 2","Clase, entrevista",edPage):quick("bolt","k5","Velocidad","10 rápidas",goSpeed));
+  qk.append(MODE==="n"?quick("school","k5","Etapa 2","Clase, entrevista",edPage):quick("steps","k5","Guía","Puntaje y fechas",asPage));
   const ar=el("div","areas"),NM={H:"Comprensión",R:"Razonamiento",P:"Pedagogía"};
   for(const a of AREAS()){const x=areaStats(a),b=btn(null,{H:"k3",R:"k4",P:"k5"}[a],()=>start(order(Q.filter(q=>q.t===a)).slice(0,20),"prac",AREA[a]));b.append(el("strong",null,NM[a]),meter(pct(x.m,x.total)),el("small",null,x.m+" de "+x.total));b.setAttribute("aria-label","Practicar "+AREA[a]+", "+x.m+" dominadas de "+x.total);ar.append(b)}
   main.append(qk,ar);
@@ -478,7 +484,7 @@ function sheetBox(){const c=el("div");c.append(el("p","mut","Cada burbuja es una
   const key=el("div","key");[["m","dominada"],["p","en camino"],["x","por repasar"],["n","sin ver"]].forEach(([k,l])=>{const x=el("span"),d=el("span","dots");d.append(el("i",k));x.append(d,l);key.append(x)});c.append(key);return c}
 /* ---------- carpetas ---------- */
 let FO=null;
-const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Aprende una sigla a fondo":["steps","k2"],"Juegos rápidos":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"],"Niveles de logro":["nivel3","k3"]};
+const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Aprende una sigla a fondo":["steps","k2"],"Juegos rápidos":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"],"Fuentes y referencias":["book","k7"],"¿Puedo postular?":["ok","k1"],"Prueba y puntaje mínimo":["exam","k2"],"Calcula tu trayectoria":["steps","k5"],"Quién gana la vacante":["star","k6"],"Fechas del concurso 2026":["cal","k3"],"Documentos oficiales":["mem","k7"],"Niveles de logro":["nivel3","k3"]};
 const FAR={"Comprensión":["book","k3"],"Pedagogía":["school","k5"],[AREA.H]:["book","k3"],[AREA.R]:["calc","k4"],[AREA.P]:["school","k5"]},FCY=["k3","k2","k5","k1","k6","k4","k7"],FGI=["estr","school","ok","exam","flag","vol","calc","hoy","clock"];
 function fold(key){
   const G=[];let g=null;[...main.children].forEach(e=>{
@@ -531,13 +537,13 @@ function examPage(y){
   main.replaceChildren(s);scrollTop();
 }
 function estr(){
-  setTop(band("Estrategias","Cómo estudiar y cómo resolver cada tipo"));main.replaceChildren();if(MODE==="n")main.append(go("hoy","Etapa 2: clase demostrativa, entrevista y trayectoria","Qué evalúan, cómo se califica y cómo prepararte",edPage,"alt"));
+  setTop(band("Estrategias","Cómo estudiar y cómo resolver cada tipo"));main.replaceChildren();if(MODE==="n")main.append(go("hoy","Etapa 2: clase demostrativa, entrevista y trayectoria","Qué evalúan, cómo se califica y cómo prepararte",edPage,"alt"));else main.append(go("steps","Guía del Ascenso","Requisitos, puntaje mínimo, trayectoria y fechas",asPage,"alt"));
   const m=el("section","card");m.append(el("h3",null,"Cómo estudiar con esta app"));const ol=el("ol");STUDY.forEach(([a,b])=>{const li=el("li");li.append(el("strong",null,a+" "),document.createTextNode(b));ol.append(li)});
   m.append(ol,el("p","mut","Responder preguntas y repasar con días de por medio son las dos técnicas con más respaldo en la revisión de Dunlosky y otros (2013)."));
   const g=el("section","card");g.append(el("h3",null,"Seis reglas para las preguntas de pedagogía"));const ol2=el("ol");GOLD.forEach(([a,b])=>{const li=el("li");li.append(el("strong",null,a+" "),document.createTextNode(b));ol2.append(li)});g.append(ol2);
   const d=el("section","card");d.append(el("h3",null,"El día del examen"));const ul=el("ul");(MODE==="a"?DAYTIPS.filter(([a])=>!/^(Son 75|Comprensión|Cuánto vale)/.test(a)):DAYTIPS).forEach(([a,b])=>{const li=el("li");li.append(el("strong",null,a+" "),document.createTextNode(b));ul.append(li)});d.append(ul);main.append(grid("g3 cards",m,g,d));
   for(const a of AREAS()){main.append(el("h2",null,AREA[a]));const mg=el("div","mgrid");Object.keys(T).filter(k=>T[k].a===a).forEach(k=>mg.append(stratBox(k)));main.append(mg)}
-  main.append(el("h2",null,"En todas las áreas"),grid("mgrid",stratBox("retro")));
+  main.append(el("h2",null,"En todas las áreas"),grid("mgrid",stratBox("retro")),el("h2",null,"Fuentes y referencias"),refsBox());
 }
 function stratBox(k){const t=k==="retro"?RETRO:T[k],qs=k==="retro"?Q.filter(q=>q.r):Q.filter(q=>q.s===k),dt=el("details");dt.append(el("summary",null,t.n),strat(k));const b=btn("Practicar este tipo ("+qs.length+")",null,()=>start(order(qs),"prac",t.n));b.style.marginTop="8px";dt.append(b);return dt}
 function av(){
@@ -583,7 +589,7 @@ function trickBody(t,noMn){
   const x=el("p");x.append(el("strong",null,"En el examen: "),document.createTextNode(t.x));
   const o=el("p","ojo");o.append(el("strong",null,"Trampa: "),document.createTextNode(t.o));
   const e=el("p","fast");e.append(el("strong",null,"Ejemplo: "),document.createTextNode(t.e));w.append(x,o,e);
-  if(t.tu&&t.mej)w.append(el("p","mut","Sobre tu truco: "+t.mej));w.prepend(spk("Escuchar el truco",()=>trickText(t)));return w;
+  if(t.id==="regul"||t.id==="normas"){const nv=el("div","nueva");nv.append(el("strong",null,"Norma nueva: "),"desde el 8 de noviembre de 2026 rige el DS N.° 021-2026-MINEDU sobre disciplina escolar. Clasifica las faltas en leves, graves y muy graves. El docente aplica medidas correctivas en las leves; en las demás decide el director. El castigo físico y humillante sigue prohibido.");w.append(nv)}if(t.tu&&t.mej)w.append(el("p","mut","Sobre tu truco: "+t.mej));{const ft=fteBox(SRC[t.id]);if(ft)w.append(ft)}w.prepend(spk("Escuchar el truco",()=>trickText(t)));return w;
 }
 function trickBox(t,open){
   const d=el("details","tk");d.id="tk-"+t.id;d.open=!!open;const sm=el("summary"),sp=el("span");sp.append(el("strong",null,t.t),el("small","mnx",t.m));
@@ -731,7 +737,8 @@ function gRoute(t){
 /* ---------- copia de seguridad del avance ---------- */
 function backupData(){const d={app:"nombra27",v:1,f:new Date().toISOString(),k:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("nb_")&&k!=="nb_cur")d.k[k]=localStorage.getItem(k)}return d}
 function exStats(f){let n=0,c=0;Q.filter(q=>q.y&&f(q)).forEach(q=>{const s=st(q);if(s){n+=s.n;c+=s.k}});return {n,c}}
-function ascBox(){const x=exStats(q=>q.t==="P"),c=el("section","card est");c.append(el("h3",null,"Tus aciertos en pruebas de Ascenso"));if(x.n<12){c.append(el("p","mut","Cuando respondas al menos 12 preguntas de las pruebas oficiales de Ascenso, verás aquí tu porcentaje de aciertos."));return c}const p=pct(x.c,x.n),hd=el("div","row");hd.append(el("span","big",p+" %"));c.append(hd,bar(p),el("small",null,x.c+" aciertos de "+x.n+" respuestas en pruebas oficiales de Ascenso."));return c}
+function ascBox(){const x=exStats(q=>q.t==="P"),c=el("section","card est");c.append(el("h3",null,"Tu puntaje estimado"));if(x.n<12){c.append(el("p","mut","Responde al menos 12 preguntas de las pruebas de Ascenso y aquí verás cuántos puntos sacarías de 90."));return c}
+  const p=x.c/x.n,pts=Math.round(p*60)*1.5,me=L.get("nb_esc",0),e=ESC.find(z=>z[0]===me),hd=el("div","row");hd.append(el("span","big",cm(pts)+" de 90"));if(e)hd.append(el("strong",pts>=e[1]?"okt":"not",pts>=e[1]?"Pasas el mínimo":"Te faltan "+cm(e[1]-pts)));c.append(hd,meter(pts/90*100),el("small",null,x.c+" aciertos de "+x.n+" respuestas"+(e?". Para la "+ORD(me)+" escala piden "+e[1]+".":".")),el("p","mut",e?"":"¿A qué escala postulas?"));if(!e)c.append(escPick(()=>av()));return c}
 function estBox(){const h=exStats(q=>q.t==="H"),r={n:0,c:0},pp=exStats(q=>q.t==="P"),hn=h.n+(r.n=exStats(q=>q.t==="R").n,r.c=exStats(q=>q.t==="R").c,r.n),c=el("section","card est");
   if(hn<8||pp.n<12){c.append(el("h3",null,"Tu puntaje estimado"),el("p","mut","Cuando respondas al menos 20 preguntas de exámenes pasados (8 de habilidades y 12 pedagógicas) verás aquí cuántos puntos sacarías de 200."));return c}
   const hg=Math.round((h.c+r.c)/hn*50),pd=Math.round(pp.c/pp.n*150),t=hg+pd,ok=t>=140,hd=el("div","row");
@@ -777,6 +784,65 @@ function edPage(){mark("ed");clearInterval(timer);S=null;document.body.classList
   tr.append(el("p",null,"Solo cuentan los documentos con fecha hasta el inicio de la inscripción (4 de marzo de 2027). Lo que saques después ya no suma."),el("p","mut","Desde ahora: junta copias de tus resoluciones, contratos, constancias de trabajo, certificados y diplomas en una carpeta. Si tienes un trámite pendiente, como un grado, adelántalo antes de marzo."));
   s.append(tr);
   main.replaceChildren(s);scrollTop()}
+
+/* ---------- fuentes ---------- */
+const CN="https://www.minedu.gob.pe/curriculo/pdf/curriculo-nacional-de-la-educacion-basica.pdf",REF={
+cneb:["Minedu, 2016","Ministerio de Educación del Perú. (2016). Currículo Nacional de la Educación Básica.",CN],
+rub:["Minedu, 2017","Ministerio de Educación del Perú. (2017). Rúbricas de observación de aula para la Evaluación del Desempeño Docente: manual de aplicación.","https://repositorio.minedu.gob.pe/handle/20.500.12799/5332"],
+rvm:["RVM N.° 094-2020-MINEDU","Ministerio de Educación del Perú. (2020). Norma que regula la evaluación de las competencias de los estudiantes de la Educación Básica (Resolución Viceministerial N.° 094-2020-MINEDU).","https://busquedas.elperuano.pe/dispositivo/NL/1865803-1"],
+tem:["Minedu, 2026","Ministerio de Educación del Perú. (2026). Ascenso 2026: temario, Educación Básica Regular, nivel Primaria.","https://evaluaciondocente.perueduca.pe/media/11777567715Primaria_EBR_2026.pdf"],
+ley:["Ley N.° 28044, art. 8","Congreso de la República del Perú. (2003). Ley N.° 28044, Ley General de Educación.","https://www.minedu.gob.pe/p/ley_general_de_educacion_28044.pdf"],
+eib:["RM N.° 519-2018-MINEDU","Ministerio de Educación del Perú. (2018). Modelo de Servicio Educativo Intercultural Bilingüe (Resolución Ministerial N.° 519-2018-MINEDU).","https://repositorio.minedu.gob.pe/handle/20.500.12799/5971"],
+conv:["DS N.° 004-2018-MINEDU","Ministerio de Educación del Perú. (2018). Lineamientos para la gestión de la convivencia escolar, la prevención y la atención de la violencia contra niñas, niños y adolescentes (Decreto Supremo N.° 004-2018-MINEDU).","https://repositorio.minedu.gob.pe/handle/20.500.12799/6088"],
+disc:["DS N.° 021-2026-MINEDU","Ministerio de Educación del Perú. (2026). Lineamientos para la gestión de la disciplina escolar en la Educación Básica (Decreto Supremo N.° 021-2026-MINEDU).","https://busquedas.elperuano.pe/dispositivo/EX/2572850-1"],
+rie:["DS N.° 048-2011-PCM, art. 2","Presidencia del Consejo de Ministros. (2011). Reglamento de la Ley N.° 29664, que crea el Sistema Nacional de Gestión del Riesgo de Desastres (Decreto Supremo N.° 048-2011-PCM). El artículo 2 tiene una modificatoria posterior, que es la que se enlaza aquí.","https://busquedas.elperuano.pe/dispositivo/NL/2296148-1"],
+aus:["Ausubel et al., 1983","Ausubel, D. P., Novak, J. D. y Hanesian, H. (1983). Psicología educativa: un punto de vista cognoscitivo (2.ª ed.). Trillas."],
+pia:["Piaget e Inhelder, 1997","Piaget, J. e Inhelder, B. (1997). Psicología del niño (14.ª ed.). Morata."],
+fer:["Ferreiro y Teberosky, 1979","Ferreiro, E. y Teberosky, A. (1979). Los sistemas de escritura en el desarrollo del niño. Siglo XXI."],
+woo:["Wood et al., 1976","Wood, D., Bruner, J. S. y Ross, G. (1976). The role of tutoring in problem solving. Journal of Child Psychology and Psychiatry, 17(2), 89-100.","https://doi.org/10.1111/j.1469-7610.1976.tb00381.x"],
+cas:["CAST, 2024","CAST. (2024). Universal Design for Learning Guidelines version 3.0.","https://udlguidelines.cast.org/"],
+pol:["Pólya, 1965","Pólya, G. (1965). Cómo plantear y resolver problemas. Trillas."],
+ste:["Stein et al., 2000","Stein, M. K., Smith, M. S., Henningsen, M. A. y Silver, E. A. (2000). Implementing standards-based mathematics instruction: A casebook for professional development. Teachers College Press."]};
+/* clave: [referencia, página]; «c» marca competencia o tema vinculado, no el origen de la idea */
+const SRC={constr:[["cneb","p. 171"],["pia"]],signif:[["aus"],["cneb","p. 172"]],piaget:[["pia"]],previos:[["cneb","p. 172"]],conflicto:[["cneb","p. 173"]],amarta:[["tem","p. 1"]],motiv:[["cneb","p. 171"]],meta:[["cneb","p. 154"]],transf:[["cneb","p. 172"]],rubricas:[["rub"]],planif:[["cneb","p. 177"]],propo:[["cneb","p. 180"]],demanda:[["ste"]],andam:[["woo"],["cneb","p. 173"]],critico:[["rub"]],colab:[["cneb","p. 173"]],dua:[["cas"]],inclus:[["cneb","p. 21"]],tic:[["cneb","p. 151"]],retro:[["cneb","p. 180"],["rub"]],error:[["cneb","p. 172"]],formsum:[["rvm"],["cneb","p. 177"]],instr:[["rvm"]],autoco:[["cneb","p. 180"]],niveles:[["cneb","p. 181"],["rvm"]],compet:[["cneb","pp. 29-38"]],enfoques:[["cneb","pp. 20-26"]],principios:[["ley"]],intercult:[["cneb","p. 22"]],eib:[["eib"]],regul:[["conv"],["disc"]],normas:[["conv"],["cneb","p. 104"]],emoc:[["tem","p. 6"]],publico:[["cneb","p. 104"]],eir:[["cneb","p. 72"]],niv_esc:[["fer"]],revision:[["cneb","p. 77"]],cohes:[["cneb","p. 77"]],oral:[["cneb","p. 69"]],polya:[["pol"]],cpa:[["cneb","p. 133","c"]],paev:[["tem","p. 4"]],patrones:[["cneb","p. 136","c"]],area:[["cneb","p. 144","c"]],datos:[["tem","p. 6"]],variables:[["tem","p. 2"],["cneb","p. 120"]],indaga:[["cneb","p. 120"]],plantas:[["cneb","p. 125","c"]],tierra:[["cneb","p. 125","c"]],tiempo:[["cneb","p. 109"]],fuentes:[["cneb","p. 109"]],riesgo:[["rie"],["cneb","p. 115"]]};
+const SRT={p_sis:[["fer"]],p_lee:[["cneb","p. 72","c"]],p_esc:[["cneb","p. 77","c"]],p_oral:[["cneb","p. 69","c"]],p_cant:[["cneb","p. 133","c"]],p_reg:[["cneb","p. 136","c"]],p_forma:[["cneb","p. 144","c"]],p_datos:[["tem","p. 6","c"]],p_cyt:[["cneb","p. 120","c"]],p_id:[["tem","pp. 6-7","c"]],p_conv:[["cneb","p. 104","c"]],p_hist:[["cneb","p. 109","c"]],p_amb:[["cneb","p. 115","c"]]};
+function refA(k,pg){const r=REF[k],t=r[0]+(pg?", "+pg:"");if(!r[2])return document.createTextNode(t);const a=el("a",null,t);a.href=r[2]+(k==="cneb"&&pg?"#page="+(parseInt(pg.replace(/\D*(\d+).*/,"$1"))+2):"");a.target="_blank";a.rel="noopener";return a}
+function fteBox(L){if(!L||!L.length)return null;const p=el("p","fte"),c=L.every(x=>x[2]==="c");p.append(el("strong",null,c?"Tema vinculado: ":"Fuente: "));L.forEach((x,i)=>{if(i)p.append("; ");p.append(refA(x[0],x[1]))});if(c)p.append(". La explicación es de esta app.");return p}
+function qFte(q){return q.t==="P"?fteBox(SRC[q.m]||SRT[q.s]):null}
+function refsBox(){const w=el("div","refs");w.append(el("p","mut","Las explicaciones las redactó esta app. Estas son las fuentes en que se apoyan. Donde dice «Tema vinculado», el documento sitúa el tema, pero no es el origen de la explicación."));
+  Object.keys(REF).sort((a,b)=>REF[a][1].localeCompare(REF[b][1],"es")).forEach(k=>{const r=REF[k],p=el("p",null,r[1]+" ");if(r[2]){const a=el("a",null,r[2]);a.href=r[2];a.target="_blank";a.rel="noopener";p.append(a)}w.append(p)});return w}
+/* ---------- guía del Ascenso (datos oficiales del concurso 2026) ---------- */
+const ESC=[[2,54,2,2],[3,57,2,2],[4,60,3,2],[5,63,3,2],[6,66,3,2],[7,69,3,2],[8,69,4,3]],ORD=n=>n+".ª";
+const MTR=[["Formación académica y profesional",16,[["Posgrado (el grado más alto)","Maestría 6, doctorado 8. Cuenta el grado, no solo los estudios.",[0,6,8]],["Otro título","Título en educación o segunda especialidad obtenidos después del nombramiento, o un título universitario de otra carrera.",[0,3]],["Diplomado","De los últimos 5 años: 24 créditos o 384 horas como mínimo.",[0,2]],["Programa de especialización o actualización","De los últimos 5 años: especialización desde 384 horas; los demás, desde 112.",[0,2]],["Curso","De los últimos 2 años: actualización desde 32 horas; capacitación desde 16.",[0,1]]]],
+["Méritos",10,[["Palmas Magisteriales","Con resolución ministerial.",[0,3]],["Buenas Prácticas Docentes","Uno de los tres primeros puestos del concurso nacional.",[0,2]],["Proyecto de innovación ganador","Del FONDEP, u otro concurso nacional del Minedu.",[0,2]],["Libro propio inscrito en Indecopi","Sobre temas educativos.",[0,1.5]],["Asesor o entrenador de estudiantes ganadores","O ganador de un concurso regional, con resolución.",[0,1.5]]]],
+["Experiencia profesional",24,[["Años como profesor","Un punto por año, hasta 6.",[0,1,2,3,4,5,6]],["Años como director de UGEL o jefe de Gestión Pedagógica","Un punto por año, hasta 4.",[0,1,2,3,4]],["Años como especialista de DRE o UGEL","Un punto por año, hasta 3.",[0,1,2,3]],["Años como directivo de institución","Un punto por año, hasta 3.",[0,1,2,3]],["Años como director con aula a cargo","Dos puntos por año, hasta 4.",[0,2,4]],["Años como profesor encargado de la dirección","Dos puntos por año, hasta 4.",[0,2,4]]]]];
+const cm=x=>String(x).replace(".",",");
+const CRA=[["8 nov. 2026","Prueba Nacional"],["4 dic. 2026","Resultados finales de la prueba"],["16 dic. al 21 ene.","El comité revisa requisitos y trayectoria"],["26 ene. 2027","Resultados preliminares"],["27 ene. al 4 feb.","Reclamos ante el comité"],["12 feb. 2027","Resultados finales de la etapa"],["15 feb. 2027","Publicación de vacantes"],["17 y 18 feb.","Ganadores"],["23 al 26 feb.","Resoluciones de ascenso"],["1 mar. 2027","Empieza a regir la nueva escala"]];
+function tabla(H,F,on){const t=el("table","tbl"),h=el("tr");H.forEach(x=>h.append(el("th",null,x)));t.append(h);F.forEach((r,i)=>{const tr=el("tr",on===i?"on":"");r.forEach(x=>tr.append(el("td",null,x)));t.append(tr)});return t}
+function escPick(cb){const c=el("div","chips esc"),cur=L.get("nb_esc",0);ESC.forEach(([n])=>{const b=btn(ORD(n),null,()=>{L.set("nb_esc",n);cb()});b.setAttribute("aria-pressed",String(cur===n));c.append(b)});return c}
+function trySum(){const V=L.get("nb_mtr",{});return MTR.reduce((a,[,mx,cs],i)=>a+Math.min(mx,cs.reduce((x,c,j)=>x+(V[i+"_"+j]||0),0)),0)}
+function asPage(){mark("as");clearInterval(timer);S=null;document.body.classList.remove("focus");
+  const stats=el("div","stats");[["90","Prueba Nacional"],["50","trayectoria"],["140","puntaje total"]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",v),el("small",null,l));stats.append(d)});
+  setTop(band("Guía del Ascenso","Concurso de ascenso de escala",stats));main.replaceChildren();
+  const H=t=>main.append(el("h2",null,t)),P=(t,c)=>main.append(el("p",c||null,t)),me=L.get("nb_esc",0),mi=ESC.findIndex(e=>e[0]===me);
+  main.append(el("p","mut","Datos oficiales del concurso 2026. Cuando salga la norma del siguiente hay que revisarlos, porque pueden cambiar."));
+  H("¿Puedo postular?");P("Es para docentes nombrados, de la primera a la séptima escala. Se postula a la escala inmediata superior y piden dos cosas: un tiempo mínimo en tu escala actual e idoneidad ética y profesional (sin condenas ni sanciones vigentes).");
+  main.append(tabla(["Postulas a","Zona urbana","Rural o frontera"],ESC.map(e=>[ORD(e[0])+" escala",e[2]+" años",e[3]+" años"]),mi));
+  P("El año menos por zona rural o de frontera rige desde la cuarta escala. Tienes que trabajar ahí desde el inicio de la inscripción hasta que salga tu resolución, y haber servido en esas zonas los tres años anteriores sin interrupción.","mut");
+  P("Si aún no estás nombrado, este concurso todavía no te toca. Practicar aquí igual te sirve: los temas de pedagogía son los mismos.","mut");
+  H("Prueba y puntaje mínimo");P("Son 60 preguntas de pedagogía en 3 horas. Cada acierto vale 1,5 puntos, el máximo es 90 y los errores no restan. El mínimo depende de la escala a la que postulas. Toca la tuya:");
+  main.append(escPick(()=>{FO="Prueba y puntaje mínimo";asPage()}),tabla(["Escala","Puntaje mínimo","Aciertos de 60"],ESC.map(e=>[ORD(e[0]),String(e[1]),String(Math.ceil(e[1]/1.5))]),mi));
+  P("Llegar al mínimo solo te hace pasar a la siguiente etapa. La vacante se gana por orden de mérito.","mut");
+  H("Calcula tu trayectoria");P("Vale hasta 50 puntos y la revisa el comité con tu informe escalafonario. Marca lo que ya tienes registrado en tu legajo:");
+  const tot=el("p","big"),upd=()=>{const t=trySum();tot.textContent=cm(t)+" de 50"},V=L.get("nb_mtr",{});
+  MTR.forEach(([t,mx,cs],i)=>{main.append(el("h3",null,t+" (hasta "+mx+")"));cs.forEach(([n,d,op],j)=>{const k=i+"_"+j,r=el("div","crit"),w=el("div"),c=el("div","chips");w.append(el("strong",null,n),el("small","mut",d));op.forEach(o=>{const b=btn(cm(o),null,()=>{V[k]=o;L.set("nb_mtr",V);[...c.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));upd()});b.setAttribute("aria-pressed",String((V[k]||0)===o));c.append(b)});r.append(w,c);main.append(r)})});
+  upd();main.append(tot);P("Un mismo año de trabajo no se cuenta en dos criterios. Un año de profesor equivale a 10 meses acumulados; en los otros cargos, a 12. Es una estimación: el puntaje lo pone el comité.","mut");
+  H("Quién gana la vacante");P("Se suman la prueba (90) y la trayectoria (50). Quien acredita discapacidad recibe 15 % más sobre su puntaje total. Si hay empate, deciden, en este orden:");
+  const ol=el("ol");["Mayor puntaje en la Prueba Nacional","Mayor puntaje en formación académica","Mayor puntaje en experiencia profesional","Mayor puntaje en posgrado","Más tiempo de servicios desde el nombramiento"].forEach(x=>ol.append(el("li",null,x)));main.append(ol);P("Las vacantes se asignan primero por región y después a nivel nacional.","mut");
+  H("Fechas del concurso 2026");P("Este concurso ya está en marcha: la prueba fue el 8 de noviembre y la inscripción cerró en mayo.");{const t=tabla(["Fecha","Actividad"],CRA);t.classList.add("izq");main.append(t)}P("No encontré todavía la convocatoria del siguiente. En 2026 la inscripción fue del 16 de abril al 4 de mayo.","mut");
+  H("Documentos oficiales");const dl=el("ul");[["Página del concurso 2026","https://evaluaciondocente.perueduca.pe/ascenso26/"],["Norma: RVM N.° 044-2026-MINEDU","https://evaluaciondocente.perueduca.pe/media/11775834019RVM-044-2026-MINEDU.pdf"],["Matriz de trayectoria profesional","https://evaluaciondocente.perueduca.pe/media/11780934778matriz-de-valoraci%C3%B3n.pdf"],["Temario de Primaria","https://evaluaciondocente.perueduca.pe/media/11777567715Primaria_EBR_2026.pdf"],["Cronograma","https://evaluaciondocente.perueduca.pe/ascenso26/cronograma/"]].forEach(([t,u])=>{const li=el("li"),a=el("a",null,t);a.href=u;a.target="_blank";a.rel="noopener";a.style.color="var(--gi)";li.append(a);dl.append(li)});main.append(dl);
+  fold("as");const bk=btn("Volver",null,()=>{FO=null;render()});bk.style.marginTop="14px";main.append(bk);
+  const o=main.querySelector(".folds>details[open]");o?o.scrollIntoView({block:"start"}):scrollTop()}
 /* ---------- las que el Minedu repite ---------- */
 function repList(){const seen=new Set(),out=[];Q.filter(q=>rpm(q).length>1).sort((a,b)=>rpm(b).length-rpm(a).length||(a.y>2100?a.y-100:a.y)-(b.y>2100?b.y-100:b.y)).forEach(q=>{const k=q.o.slice().sort().join("|");if(seen.has(k))return;seen.add(k);out.push(q)});return out}
 function repTile(){const l=repList(),dom=l.filter(q=>state(q)==="m").length,n3=l.filter(q=>rpm(q).length>=3).length;
@@ -997,6 +1063,7 @@ function check(q,sel,sure,s,conf){
   if(q.r){const d2=el("details");d2.append(el("summary",null,RETRO.n),strat("retro"));w.append(d2)}
   const tk=q.m&&trick(q.m);if(tk){const d3=el("details");d3.append(el("summary",null,"Truco para recordar: "+tk.m),el("p",null,tk.t),trickBody(tk));w.append(d3)}
   if(!ok){w.append(el("h3",null,"¿Por qué fallaste?"));const ch=el("div","chips");let cur=null;WHYS.forEach(([k,n])=>{const b=btn(n,null,()=>{if(cur)WHY[cur]=Math.max(0,(WHY[cur]||0)-1);if(cur===k){cur=null}else{cur=k;WHY[k]=(WHY[k]||0)+1}L.set("nb_why",WHY);[...ch.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b&&cur===k)))});b.setAttribute("aria-pressed","false");ch.append(b)});w.append(ch);if(again)w.append(el("p","mut","Esta pregunta volverá al final de la ronda."))}
+  {const fq=qFte(q);if(fq)w.append(fq)}
   w.append(el("p","mut","Tardaste "+mmss(ms)+". La meta es 3:00 por pregunta."));
   const tw=el("div","two"),fv=btn(null,"flag",()=>{const on=!FAV.includes(q.id);FAV=on?[...FAV,q.id]:FAV.filter(x=>x!==q.id);L.set("nb_fav",FAV);fv.setAttribute("aria-pressed",String(on));fv.lastChild.textContent=on?"Guardada":"Guardar"});
   fv.append(icon("star"),el("span",null,FAV.includes(q.id)?"Guardada":"Guardar"));fv.setAttribute("aria-pressed",String(FAV.includes(q.id)));fv.style.cssText="display:flex;gap:8px;align-items:center;justify-content:center";
@@ -1065,6 +1132,7 @@ function route(v){ROUTING=true;try{
   if(a==="t"&&["hoy","prac","mem","estr","av"].includes(b)){tab=b;render()}
   else if(a==="type"&&(T[b]||b==="retro"))typePage(b);
   else if(a==="exam"&&+b)examPage(+b);
+  else if(a==="as")asPage();
   else if(a==="simh")simHub();
   else if(a==="sim")simPage();
   else if(a==="plan")planPage();
