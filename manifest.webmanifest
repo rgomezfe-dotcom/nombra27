@@ -1,10 +1,10 @@
 {
- "name": "Práctica para el nombramiento",
- "short_name": "Nombramiento",
+ "name": "Nombra27: Nombramiento y Ascenso docente",
+ "short_name": "Nombra27",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color":"#1550e0",
+ "background_color": "#050b20",
+ "theme_color": "#050b20",
  "lang": "es",
  "icons": [
   {
@@ -23,7 +23,7 @@
  "id": "/",
  "scope": "./",
  "orientation": "any",
- "description": "Practica para el examen de nombramiento docente de primaria: preguntas de exámenes 2018 a 2024 con explicación, repaso diario, simulacros, trucos para memorizar y lectura en voz alta. Funciona sin internet.",
+ "description": "Practica para el Nombramiento y el Ascenso docente de Primaria: preguntas oficiales explicadas, diagnóstico, repaso diario, exámenes similares, guía del concurso 2027 y archivos para imprimir. Funciona sin internet.",
  "categories": [
   "education"
  ],
@@ -42,6 +42,23 @@
    "type": "image/png",
    "form_factor": "wide",
    "label": "Pantalla Hoy en la computadora"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Guía del Nombramiento",
+   "short_name": "Guía",
+   "url": "./#ng"
+  },
+  {
+   "name": "Simulacros",
+   "short_name": "Simulacros",
+   "url": "./#simh"
+  },
+  {
+   "name": "Mi plan",
+   "short_name": "Mi plan",
+   "url": "./#plan"
   }
  ]
 }
