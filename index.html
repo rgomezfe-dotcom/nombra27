@@ -287,6 +287,15 @@ details.fold{box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -5px 0 rgba(
 @media (min-width:700px){.quick button,.quick button:not(.pri){min-height:140px}.quick .i3{width:68px;height:68px}}
 @media (prefers-reduced-motion:reduce){.scene .bob{animation:none}}
 </style>
+<style>
+/* ===== movimiento sobrio y niveles de logro ===== */
+@keyframes okb{0%{transform:scale(.7)}60%{transform:scale(1.14)}100%{transform:none}}@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opt.ok .b{animation:okb .32s ease-out}.verdict{animation:entra .28s ease-out}
+.shake{animation:none;border-color:var(--no)!important;background:var(--nob)!important}
+.nivel{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.nivel .i3{width:64px;height:64px;transform:scale(1.3)}.meta .row{flex-wrap:nowrap}.meta .facts{flex:none}.nivel .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.nivel .meter{height:10px;margin:6px 0 4px}.nivel small{display:block}.nivel b{color:var(--gi)}
+.sube{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;animation:entra .35s ease-out;border:2px solid var(--gi)}.sube .i3{width:72px;height:72px;transform:scale(1.25)}.sube p{margin:2px 0 0}
+@media (prefers-reduced-motion:reduce){.opt.ok .b,.verdict,.sube{animation:none}}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -378,7 +387,7 @@ function grade(q,ok,sure,ms){
   s.n++;s.l=ok?1:0;s.u=sure?1:0;if(ms>0){s.t+=Math.min(ms,600000);s.c++}
   if(ok){s.k++;if(sure){s.b=Math.min(5,s.b+1);s.d=k+IV[s.b]}else{s.b=Math.max(1,Math.min(s.b,2));s.d=k+1}}else{s.b=0;s.d=k}
   SR[q.id]=s;L.set("nb_srs",SR);
-  const v=DAYS[k]||[0,0];v[0]++;if(ok)v[1]++;DAYS[k]=v;for(const d in DAYS)if(+d<k-90)delete DAYS[d];L.set("nb_days",DAYS);
+  const v=DAYS[k]||[0,0];v[0]++;if(ok)v[1]++;DAYS[k]=v;if(v[0]===L.get("nb_goal",20))setTimeout(()=>toast("Meta del día cumplida: "+pct(v[1],v[0])+" % de aciertos"),400);for(const d in DAYS)if(+d<k-90)delete DAYS[d];L.set("nb_days",DAYS);
   if(STK.d!==k){STK={d:k,c:STK.d===k-1?STK.c+1:1};L.set("nb_streak",STK)}
 }
 function tier(q){const s=st(q);if(!s)return 1;if(s.l===0||s.d<=day())return 0;return s.b<3?2:3}
@@ -411,7 +420,7 @@ const PERS=(sh)=>'<path d="M-6 0v-13a6 6 0 0 1 12 0V0z" fill="'+sh+'"/><circle c
 const FLAGP='<path d="M0 0v-34" stroke="#6b4a2e" stroke-width="2.200"/><path d="M1-34h7v14H1zM15-34h7v14h-7z" fill="#c8202f"/><path d="M8-34h7v14H8z" fill="#fff"/>';
 const PALM=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M0 0c2-16 1-28-2-42" stroke="#6b4a2e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-2-42c-8-10-20-10-27-1 9-3 17-2 27 1M-2-42c-10-1-19 6-20 17 6-8 12-13 20-17M-2-42c8-11 19-11 27-3-10-2-18-1-27 3M-2-42c10 0 18 6 20 16-6-7-12-12-20-16M-2-42c-3-9-1-17 5-22 1 8-1 15-5 22" fill="var(--h3)"/></g>';
 const STARS='<g fill="#fff" style="opacity:var(--star)">'+[[40,44],[96,26],[150,50],[214,22],[262,58],[330,86],[18,82],[180,78]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.500"/>').join("")+'</g>';
-const I3=new Set(["rep","fix","timer","clock","cal","estr","school","bolt","exam","book","calc","star","mem","steps","ok","no","mix","prac","sheet","flag","vol","hoy","play"]);
+const I3=new Set(["rep","fix","timer","clock","cal","estr","school","bolt","exam","book","calc","star","mem","steps","ok","no","mix","prac","sheet","flag","vol","hoy","play","nivel3"]);
 function ic3(n){if(!I3.has(n))return icon(n);const i=el("img","i3");i.src="img/3d-"+n+".webp";i.alt="";i.width=i.height=208;i.decoding="async";return i}
 const STEPS3=[[42.3, -5.0], [64.1, -13.0], [85.9, -21.1], [107.8, -29.2], [129.9, -37.3], [152.0, -45.4], [174.2, -53.6], [196.5, -61.8]],BOAT3=218.8;
 function scene(t){t=Math.max(0,Math.min(1,t));const m=MODE==="a"?"a":"n",k=Math.round(t*8),P0=m==="a"?(k?STEPS3[k-1]:[0,0]):[BOAT3*t,0],im=(n,c)=>'<image href="img/3d-s_'+n+'.webp" width="390" height="200" class="'+c+'"/>',sx=m==="a"?[226,98,18]:[282,50,20];
@@ -426,13 +435,13 @@ const AIC={H:["book","k3"],R:["calc","k4"],P:["school","k5"]};
 /* ---------- pantallas ---------- */
 function hoy(){
   const sk=streak(),goal=L.get("nb_goal",20),done=todayN(),dom=Q.filter(q=>state(q)==="m").length;
-  const pl=MODE==="n"?planCalc():null,hr=el("header","hero"),tx=el("div","tx"),bd=band("","");
+  lvBase();const pl=MODE==="n"?planCalc():null,hr=el("header","hero"),tx=el("div","tx"),bd=band("","");
   tx.append(el("h1",null,MODE==="a"?"Sube de escala":pl.left>1?"Faltan "+pl.left+" días":pl.left===1?"Es mañana":pl.left===0?"Hoy es el examen":"Hoy"),el("p",null,MODE==="a"?"Practica con las pruebas de Ascenso":pl.left>0?"para tu examen de nombramiento":pl.left===0?"Calma, lee despacio":"Práctica para el nombramiento"));
   const sc=scene(goal?done/goal:0);hr.append(tx,sc,bd.querySelector(".thm"));setTop(hr);
   const mv=sc.querySelector(".mv");setTimeout(()=>{mv.style.transform=mv.dataset.to},120);
   const mt=el("section","meta"),mr=el("div","row"),fc=el("div","facts");
-  mr.append(el("strong",null,done>=goal?"Meta de hoy cumplida":"Hoy llevas "+done+" de "+goal),fc);
-  [["fire",sk+(sk===1?" día seguido":" días seguidos")]].forEach(([k,t])=>{const x=el("span");x.append(icon(k),t);fc.append(x)});
+  mr.append(el("strong",null,done>=goal?"Meta cumplida · "+pct((DAYS[day()]||[0,0])[1],done)+" % aciertos":"Hoy llevas "+done+" de "+goal),fc);
+  [["fire",sk+(done>=goal?(sk===1?" día":" días"):sk===1?" día seguido":" días seguidos")]].forEach(([k,t])=>{const x=el("span");x.append(icon(k),t);fc.append(x)});
   mt.append(mr,meter(Math.min(100,pct(done,goal))));
   const r=resume(),list=todayList(),due=list.filter(q=>st(q)).length;main.replaceChildren(mt);
   if(r)main.append(go("play",r.mode==="exam"?"Seguir mi examen":"Seguir donde quedaste",r.name+" · pregunta "+(r.n+1)+" de "+r.ids.length,resumeSession));
@@ -448,6 +457,15 @@ function hoy(){
   for(const a of AREAS()){const x=areaStats(a),b=btn(null,{H:"k3",R:"k4",P:"k5"}[a],()=>start(order(Q.filter(q=>q.t===a)).slice(0,20),"prac",AREA[a]));b.append(el("strong",null,NM[a]),meter(pct(x.m,x.total)),el("small",null,x.m+" de "+x.total));b.setAttribute("aria-label","Practicar "+AREA[a]+", "+x.m+" dominadas de "+x.total);ar.append(b)}
   main.append(qk,ar);
 }
+const NIV=["En inicio","En proceso","Logro esperado","Logro destacado"],COR=[0,25,60,90];
+function nivel(a){const s=areaStats(a),p=s.total?s.m/s.total*100:0,i=p>=90?3:p>=60?2:p>=25?1:0;return {...s,i,falta:i<3?Math.ceil(s.total*COR[i+1]/100)-s.m:0}}
+function lvImg(i){const e=el("img","i3");e.src="img/3d-nivel"+i+".webp";e.alt="";e.width=e.height=208;return e}
+function nivelBox(){const w=el("div");for(const a of AREAS()){const n=nivel(a),r=el("div","nivel"),d=el("div"),h=el("div","row");h.append(el("strong",null,AREA[a]),el("b",null,NIV[n.i]));
+    d.append(h,meter(pct(n.m,n.total)),el("small",null,n.m+" de "+n.total+" dominadas"+(n.n?" · "+n.acc+" % de aciertos":"")+(n.avg?" · "+mmss(n.avg)+" por pregunta":"")),el("small","mut",n.i<3?"Faltan "+n.falta+" para «"+NIV[n.i+1]+"»":"Nivel más alto. Mantenlo con el repaso diario"));r.append(lvImg(n.i),d);w.append(r)}
+  w.append(el("p","mut","Usa los nombres de la escala del CNEB, pero los cortes son de esta app: 25 %, 60 % y 90 % de preguntas dominadas. Una pregunta queda dominada cuando la aciertas con seguridad en días distintos."));return w}
+const lvKey=()=>"nb_lv_"+MODE;
+function lvBase(){if(!L.get(lvKey(),null)){const o={};for(const a of AREAS())o[a]=nivel(a).i;L.set(lvKey(),o)}}
+function lvUps(){const o=L.get(lvKey(),null)||{},r=[],z={};for(const a of AREAS()){const n=nivel(a);z[a]=n.i;if(o[a]!=null&&n.i>o[a]){const c=el("section","card sube"),d=el("div");d.append(el("strong",null,AREA[a]+": pasaste a «"+NIV[n.i]+"»"),el("p","mut",n.m+" de "+n.total+" preguntas dominadas"+(n.n?", con "+n.acc+" % de aciertos":"")));c.append(lvImg(n.i),d);r.push(c)}}L.set(lvKey(),z);return r}
 function goSpeed(){const l=speed();l.length?start(l,"exam","Reto de velocidad",{rest:900000}):toast("Primero responde unas preguntas")}
 function simHub(){mark("simh");document.body.classList.remove("focus");setTop(band("Simulacros","Practica con tiempo, como en la prueba"));
   const s=el("div","stack");s.append(tile("mix","Arma tu simulacro","Tú eliges cuántas y cuáles: años, áreas, errores",simPage),
@@ -460,7 +478,7 @@ function sheetBox(){const c=el("div");c.append(el("p","mut","Cada burbuja es una
   const key=el("div","key");[["m","dominada"],["p","en camino"],["x","por repasar"],["n","sin ver"]].forEach(([k,l])=>{const x=el("span"),d=el("span","dots");d.append(el("i",k));x.append(d,l);key.append(x)});c.append(key);return c}
 /* ---------- carpetas ---------- */
 let FO=null;
-const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Aprende una sigla a fondo":["steps","k2"],"Juegos rápidos":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"]};
+const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Aprende una sigla a fondo":["steps","k2"],"Juegos rápidos":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"],"Niveles de logro":["nivel3","k3"]};
 const FAR={"Comprensión":["book","k3"],"Pedagogía":["school","k5"],[AREA.H]:["book","k3"],[AREA.R]:["calc","k4"],[AREA.P]:["school","k5"]},FCY=["k3","k2","k5","k1","k6","k4","k7"],FGI=["estr","school","ok","exam","flag","vol","calc","hoy","clock"];
 function fold(key){
   const G=[];let g=null;[...main.children].forEach(e=>{
@@ -527,8 +545,7 @@ function av(){
   const stats=el("div","stats");[[seen,"vistas de "+Q.length],[dom,"dominadas"],[w[0]?pct(w[1],w[0])+" %":"–","aciertos en 7 días"]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
   setTop(band("Mi avance","Lo que llevas hasta hoy",stats));main.replaceChildren();
   main.append(MODE==="a"?ascBox():estBox(),el("h2",null,"Mis puntos débiles"),weakBox());
-  main.append(el("h2",null,"Mi hoja de respuestas"),sheetBox(),el("h2",null,"Por área"));const ag=el("div","g3 cards");main.append(ag);
-  for(const a of AREAS()){const s=areaStats(a),c=el("div","card"),hd=el("div","row");hd.append(el("strong",null,AREA[a]),el("span","num",(s.n?s.acc:0)+" %"));c.append(hd,bar(s.n?s.acc:0,"ar-"+a),el("small",null,pl(s.seen,"vista","vistas")+" · "+s.m+" dominadas de "+s.total+(s.avg?" · "+mmss(s.avg)+" por pregunta (meta 3:00)":"")));ag.append(c)}
+  main.append(el("h2",null,"Mi hoja de respuestas"),sheetBox(),el("h2",null,"Niveles de logro"),nivelBox());
   const ts=Object.keys(T).map(k=>({k,...typeStats(k)})).filter(x=>x.n>=2).sort((a,b)=>a.acc-b.acc);
   main.append(el("h2",null,"Por tipo de pregunta"));
   if(!ts.length)main.append(el("p","mut","Responde unas cuantas preguntas y aquí verás qué tipos te cuestan más."));
@@ -1019,7 +1036,7 @@ function finish(){
   const tb=el("table","res"),tr=el("tr");(MODE==="a"?["Área","Correctas"]:["Área","Correctas","Puntos"]).forEach(x=>tr.append(el("th",null,x)));tb.append(tr);
   for(const a of "HRP"){const v=A[a];if(!v[2])continue;const r=el("tr");r.append(el("td",null,AREA[a]),el("td",null,v[0]+"/"+v[2]));if(MODE!=="a")r.append(el("td",null,(v[0]*PTS[a])+"/"+(v[2]*PTS[a])));tb.append(r)}
   main.append(tb);if(full&&MODE==="n")main.append(el("p","mut","Referencia: en el concurso de 2022, pedagogía exigía al menos 84 de 150 puntos."));
-  const s=el("div","stack");if(wrong.length)s.append(go("redo",exam?"Repasar las que fallé o dejé en blanco":"Repasar las que fallé",pl(wrong.length,"pregunta","preguntas")+", con explicación",()=>start(wrong.map(x=>x[0]),"prac","Repaso de fallos")));s.append(btn("Volver al inicio",wrong.length?"":"pri",render));main.append(s);
+  main.append(...lvUps());const s=el("div","stack");if(wrong.length)s.append(go("redo",exam?"Repasar las que fallé o dejé en blanco":"Repasar las que fallé",pl(wrong.length,"pregunta","preguntas")+", con explicación",()=>start(wrong.map(x=>x[0]),"prac","Repaso de fallos")));s.append(btn("Volver al inicio",wrong.length?"":"pri",render));main.append(s);
   if(exam&&wrong.length){main.append(el("h2",null,"Revisa cada error"));wrong.forEach(([q,i])=>{const d=el("details");d.append(el("summary",null,(i+1)+". "+q.q.slice(0,90)+(q.q.length>90?"…":"")),el("p",null,"Marcaste: "+(ans[i]||"nada")),el("p",null,"Correcta: "+q.a));const w=el("p");w.append(el("strong",null,"Por qué: "),document.createTextNode(q.e||""));d.append(w);const wo=others(q,q.o);if(wo)d.append(wo);main.append(d)})}
   if(done)main.append(reflectBox(name));
   scrollTop();
