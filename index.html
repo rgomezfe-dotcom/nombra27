@@ -360,6 +360,17 @@ details.fold,details.fold:last-child{background:var(--bg);color:var(--ink);borde
 .regla{border-left:4px solid var(--gi);background:var(--gt);border-radius:0 12px 12px 0;padding:12px 14px;margin:8px 0 4px;line-height:1.5}.regla strong{display:block;color:var(--gi);font-size:.92rem}
 .why .pienso>div{animation:sube .32s ease-out backwards}.why .pienso>div:nth-child(2){animation-delay:.12s}.why .pienso>div:nth-child(3){animation-delay:.24s}
 </style>
+<style>
+/* ===== alineación y corrección completa ===== */
+.alin{display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 4px;font-size:.92rem;line-height:1.45}.alin strong{color:var(--gi)}
+.subp{display:block;margin:0 0 10px;font-size:.88rem;color:var(--mut)}
+.cor{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px;background:var(--card,transparent)}.cor>summary{display:grid;grid-template-columns:28px 1fr 18px;gap:8px;align-items:start;padding:12px 0;font-weight:500;line-height:1.4}
+.cor .m{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:#fff;background:var(--no)}.cor.ok .m{background:var(--ok)}.cor.bl .m{background:var(--mut)}.cor2>summary{font-weight:600;padding:4px 0;line-height:1.4}
+.cor .op{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);margin:6px 0;line-height:1.45}.cor .op.si{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.cor .op.mal{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}.cor .op small{display:block;font-weight:700}
+.subp .lnk{display:inline;width:auto;min-height:0;padding:0 2px;border:0;background:none;box-shadow:none;color:var(--gi);text-decoration:underline;font:inherit}
+.rep td,.rep th{padding:8px 5px;font-size:.86rem;white-space:normal!important}
+.cmp td:nth-child(n+2),.cmp th:nth-child(n+2){text-align:right;white-space:nowrap}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><small>Concurso de nombramiento · primaria</small><h1>Práctica para el nombramiento</h1></div></header></div>
@@ -561,7 +572,7 @@ function sheetBox(){const c=el("div");c.append(el("p","mut","Cada burbuja es una
   const key=el("div","key");[["m","dominada"],["p","en camino"],["x","por repasar"],["n","sin ver"]].forEach(([k,l])=>{const x=el("span"),d=el("span","dots");d.append(el("i",k));x.append(d,l);key.append(x)});c.append(key);return c}
 /* ---------- carpetas ---------- */
 let FO=null;
-const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Lecturas":["book","k3"],"Exámenes completos":["exam","k1"],"Razonamiento":["calc","k4"],"Pedagogía":["school","k5"],"Mis errores aquí":["fix","k6"],"Más pedagogía":["flag","k5"],"Juegos en orden":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"],"Fuentes y referencias":["book","k7"],"¿Puedo postular?":["ok","k1"],"Prueba y puntaje mínimo":["exam","k2"],"Calcula tu trayectoria":["steps","k5"],"Quién gana la vacante":["star","k6"],"Fechas del concurso 2026":["cal","k3"],"Documentos oficiales":["mem","k7"],"Niveles de logro":["nivel3","k3"]};
+const FIC={"Por área":["school","k3"],"Mis listas":["star","k6"],"Por examen":["exam","k1"],"De tus clases":["mem","k7"],"Lecturas":["book","k3"],"Exámenes completos":["exam","k1"],"Razonamiento":["calc","k4"],"Pedagogía":["school","k5"],"Casos por área":["school","k2"],"Repaso de conceptos":["mem","k6"],"Mis errores aquí":["fix","k6"],"Más pedagogía":["flag","k5"],"Juegos en orden":["bolt","k6"],"Cómo estudiar con esta app":["book","k3"],"Seis reglas para las preguntas de pedagogía":["ok","k2"],"El día del examen":["cal","k6"],"En todas las áreas":["rep","k7"],"Mis puntos débiles":["fix","k6"],"Por tipo de pregunta":["mix","k2"],"Por qué fallas":["no","k5"],"Simulacros y prácticas":["timer","k1"],"Ajustes":["mix","k7"],"Mi diario":["prac","k2"],"Mi hoja de respuestas":["sheet","k4"],"Fuentes y referencias":["book","k7"],"¿Puedo postular?":["ok","k1"],"Prueba y puntaje mínimo":["exam","k2"],"Calcula tu trayectoria":["steps","k5"],"Quién gana la vacante":["star","k6"],"Fechas del concurso 2026":["cal","k3"],"Documentos oficiales":["mem","k7"],"Niveles de logro":["nivel3","k3"]};
 const FAR={"Comprensión":["book","k3"],"Pedagogía":["school","k5"],[AREA.H]:["book","k3"],[AREA.R]:["calc","k4"],[AREA.P]:["school","k5"]},FCY=["k3","k2","k5","k1","k6","k4","k7"],FGI=["estr","star","school","exam","book","flag","vol","calc","hoy","clock"];
 function fold(key){
   const G=[];let g=null;[...main.children].forEach(e=>{
@@ -588,18 +599,24 @@ const PV=()=>L.get("nb_pv","o"),MV=()=>L.get("nb_mv","t"),AV=()=>L.get("nb_av","
 /* ---------- exámenes similares: nada de aquí cuenta como oficial ---------- */
 const SIM=()=>QALL.filter(q=>!q.y&&(MODE==="n"||q.t==="P"));
 const LTK={"La campana de Pampa Verde":"Cuento inventado","El corrector":"Cuento inventado","El agua de la calle Broad":"Informativo, hechos reales","La danza de las abejas":"Informativo, hechos reales","Los nudos del valle del Santa":"Informativo, hechos reales","La mujer de la escoba":"Informativo, hechos reales","Contra el «muy bien»":"Opinión, autor inventado","Defensa de la memoria":"Opinión, autor inventado"};
-function simEx(n){const A=SIM(),P=A.filter(q=>q.t==="P").sort((a,b)=>(a.n*37%211)-(b.n*37%211));
-  if(MODE==="a")return P.slice(n*60,n*60+60);
-  const Rz=A.filter(q=>q.t==="R").sort((a,b)=>(a.n*29%97)-(b.n*29%97)),lt=[...new Set(A.filter(q=>q.lt).map(q=>q.lt))],nl=[[0,2],[1,3],[4,6,7]][n],nr=[[0,15],[15,30],[30,40]][n];
-  return [...nl.flatMap(i=>A.filter(q=>q.lt===lt[i])),...Rz.slice(...nr),...P.slice(n*50,n*50+50)]}
+const ARS=[["Comunicación",["p_sis","p_lee","p_esc","p_oral"]],["Ciencia y Tecnología",["p_cyt"]],["Personal Social",["p_id","p_conv","p_hist","p_amb"]],["Matemática",["p_cant","p_reg","p_forma","p_datos"]]];
+const casos=n=>QALL.filter(q=>q.ex===n).sort((a,b)=>a.po-b.po);
+function simEx(n){const A=SIM(),c=casos(n+1);
+  if(MODE==="a"){const o=casos(2).filter((q,i)=>i%5===2);return n?casos(2).filter(q=>!o.includes(q)):[...casos(1),...o]}
+  const Rz=A.filter(q=>q.t==="R").sort((a,b)=>(a.n*29%97)-(b.n*29%97)),lt=[...new Set(A.filter(q=>q.lt).map(q=>q.lt))],nl=[[0,2],[1,3]][n],nr=[[0,15],[15,30]][n];
+  return [...nl.flatMap(i=>A.filter(q=>q.lt===lt[i])),...Rz.slice(...nr),...c]}
+function reparto(){const t=el("table","res cmp rep"),of=y=>QALL.filter(q=>q.y===y&&q.t==="P"),y=[[of(2024),casos(1),"2024 y similar 1"],[of(2022),casos(2),"2022 y similar 2"]],h=el("tr"),c=(l,k)=>l.filter(q=>k.includes(q.s)).length;["Área",...y.map(x=>x[2])].forEach(x=>h.append(el("th",null,x)));t.append(h);ARS.forEach(([n,k])=>{const r=el("tr");r.append(el("td",null,n));y.forEach(([a,b])=>r.append(el("td",null,c(a,k)+" y "+c(b,k))));t.append(r)});return t}
 function sims(){const A=SIM(),v=A.filter(q=>st(q)).length;
   setTop(band("Practicar","Exámenes similares, hechos para esta app"));
-  main.replaceChildren(vista([["o","Oficiales"],["s","Similares"]],"nb_pv"),el("p","nota","Tienen la forma del examen, pero no son del Minedu. Van aparte: no entran en tu repaso diario ni en tu puntaje estimado. Llevas "+v+" de "+A.length+"."));
-  main.append(el("h2",null,"Exámenes completos"));const ex=el("div","stack g3"),full=MODE==="n"?3:2;
-  for(let n=0;n<full;n++)ex.append(tile("exam","Examen similar "+(n+1),MODE==="n"?"75 preguntas · 3 h 45 min":"60 preguntas · 3 h",()=>start(simEx(n),"exam","Examen similar "+(n+1))));main.append(ex);
+  main.replaceChildren(vista([["o","Oficiales"],["s","Similares"]],"nb_pv"),el("p","nota","Tienen la forma del examen, pero los escribimos para esta app: no son del Minedu. No entran en tu repaso diario ni en tu puntaje estimado. Llevas "+v+" de "+A.length+"."));
+  {const u=L.get("nb_last_"+MODE,null);if(u)main.append(go("sheet","Mi última corrección",u.t+" · "+u.f,ultima,"alt"))}
+  main.append(el("h2",null,"Exámenes completos"));const ex=el("div","stack g3");
+  if(MODE==="n"){for(let n=0;n<2;n++)ex.append(tile("exam","Examen similar "+(n+1),"75 preguntas · 3 h 45 min · como el de "+[2024,2022][n],()=>start(simEx(n),"exam","Examen similar "+(n+1),{fijo:1})));main.append(ex);const d=el("details","card");d.append(el("summary",null,"Cómo se parecen al oficial"),el("p",null,"Mismo orden, mismas subpruebas y el mismo número de preguntas por área que el cuadernillo real. Cada pregunta parte de un caso, tiene tres alternativas y dice qué tema del temario evalúa."),reparto(),el("p","mut","Los casos son inventados y un poco más cortos que los del Minedu."));main.append(d)}
+  else{ex.append(tile("exam","Examen similar 1","60 preguntas · 3 h",()=>start(simEx(0),"exam","Examen similar 1",{fijo:1})),tile("play","Más casos","40 preguntas, con explicación al marcar",()=>start(simEx(1),"prac","Más casos")));main.append(ex)}
+  const cs0=A.filter(q=>q.ex),ca=el("div","stack g3");ARS.forEach(([n,k],i)=>{const q=cs0.filter(x=>k.includes(x.s));ca.append(tile(["book","mix","school","calc"][i],n,q.length+" casos",()=>start(cluster(q),"prac",n)))});main.append(el("h2",null,"Casos por área"),ca);
   const lt=[...new Set(A.filter(q=>q.lt).map(q=>q.lt))];if(lt.length){main.append(el("h2",null,"Lecturas"));const l=el("div","stack g3");lt.forEach(n=>{const qs=A.filter(q=>q.lt===n),h=qs.filter(q=>st(q)).length;l.append(tile("book",n,LTK[n]+" · "+(h?h+" de 5":"5 preguntas"),()=>start(qs,"prac",n)))});main.append(l)}
   const rs=A.filter(q=>q.t==="R");if(rs.length){main.append(el("h2",null,"Razonamiento"));const l=el("div","stack g3");l.append(tile("play","10 al azar",rs.length+" en total",()=>start(order(rs).slice(0,10),"prac","Razonamiento similar")));Object.keys(T).filter(k=>T[k].a==="R").forEach(k=>{const q=rs.filter(x=>x.s===k);if(q.length)l.append(tile("calc",T[k].n,pl(q.length,"pregunta","preguntas"),()=>start(order(q),"prac",T[k].n)))});main.append(l)}
-  const ps=A.filter(q=>q.t==="P");main.append(el("h2",null,"Pedagogía"));const l=el("div","stack g3");l.append(tile("play","10 al azar",ps.length+" en total",()=>start(order(ps).slice(0,10),"prac","Pedagogía similar")));Object.keys(T).filter(k=>T[k].a==="P").forEach(k=>{const q=ps.filter(x=>x.s===k);if(q.length)l.append(tile("school",T[k].n,pl(q.length,"pregunta","preguntas"),()=>start(order(q),"prac",T[k].n)))});main.append(l);
+  const ps=A.filter(q=>q.cn);if(ps.length){main.append(el("h2",null,"Repaso de conceptos"),el("p","mut","Preguntas cortas de definiciones. El examen no pregunta así: sirven para afirmar la teoría."));const l=el("div","stack g3");l.append(tile("play","10 al azar",ps.length+" en total",()=>start(order(ps).slice(0,10),"prac","Conceptos")),...["p_gen","p_conv","p_id"].map(k=>[k,ps.filter(x=>x.s===k)]).filter(x=>x[1].length).map(([k,q])=>tile("mem",T[k].n,pl(q.length,"pregunta","preguntas"),()=>start(order(q),"prac",T[k].n))));main.append(l)}
   const er=A.filter(q=>state(q)==="x");if(er.length){main.append(el("h2",null,"Mis errores aquí"));const e=el("div","stack");e.append(tile("fix","Repasar los que fallaste",pl(er.length,"pregunta","preguntas"),()=>start(cluster(shuf(er)),"prac","Errores en similares")));main.append(e)}
   const cl=A.filter(q=>q.src);if(cl.length){main.append(el("h2",null,"De tus clases"),el("p","mut","Preguntas de tus clases y semanas de repaso, con su explicación."));const cs=el("div","stack g3");cs.append(tile("play","Todas las de tus clases",cl.length+" preguntas",()=>start(order(cl),"prac","Tus clases")));[...new Set(cl.map(q=>q.src))].forEach(n=>{const qs=cl.filter(q=>q.src===n);cs.append(tile("exam",n,qs.length+" preguntas",()=>start(qs,"prac","Tus clases")))});main.append(cs)}
 }
@@ -631,7 +648,7 @@ function prac(){
   main.append(el("h2",null,"Mis listas"));const ls=el("div","stack g3");lists.forEach(([n,ic,qs])=>{const b=tile(ic,n,pl(qs.length,"pregunta","preguntas"),()=>start(cluster(shuf(qs)),"prac",n));b.disabled=!qs.length;ls.append(b)});main.append(ls);
   for(const a of AREAS()){main.append(el("h2",null,"Tipos: "+({H:"Comprensión",R:"Razonamiento",P:"Pedagogía"})[a]));const s=el("div","stack g3");Object.keys(T).filter(k=>T[k].a===a).forEach(k=>{const x=typeStats(k),b=btn(null,"",()=>typePage(k)),hd=el("div","row");hd.append(el("span",null,T[k].n),el("small",null,x.n?x.acc+" %":x.total+" preg."));b.append(hd);if(x.n)b.append(bar(x.acc));s.append(b)});main.append(s)}
   const rq=Q.filter(q=>q.r);const rb=tile("exam",RETRO.n,rq.length+" preguntas de varias áreas",()=>typePage("retro"));main.append(rb);
-  main.append(el("h2",null,"Por examen"));const ex=el("div","two g4");MY().forEach(y=>ex.append(tile("exam",yn(y),Q.filter(q=>q.y===y).length+" preguntas",()=>examPage(y))));main.append(ex);
+  {const u=L.get("nb_last_"+MODE,null);if(u)main.append(go("sheet","Mi última corrección",u.t+" · "+u.f,ultima,"alt"))}main.append(el("h2",null,"Por examen"));const ex=el("div","two g4");MY().forEach(y=>ex.append(tile("exam",yn(y),Q.filter(q=>q.y===y).length+" preguntas",()=>examPage(y))));main.append(ex);
   if(MODE==="n"){const a=RES(),v=a.filter(q=>st(q)).length,mp=Q.filter(q=>q.t==="P"),mv=mp.filter(q=>st(q)).length;main.append(el("h2",null,"Más pedagogía"),el("p","mut","Son las preguntas oficiales de Ascenso. Evalúan los mismos temas y te sirven de reserva para cuando termines las tuyas. Van aparte: no entran en el repaso diario ni en tu puntaje de Nombramiento."),el("p",null,mv<mp.length?"Vas "+mv+" de "+mp.length+" de Nombramiento. Termina esas primero.":"Ya respondiste todas las de Nombramiento. Sigue con estas."));const ps=el("div","stack");ps.append(tile("play","Practicar 20",v+" de "+a.length+" respondidas",startRes));main.append(ps)}
 }
 function strat(k,open){const t=k==="retro"?RETRO:T[k],w=el("div","strat");if(t.d)w.append(el("p",null,t.d));const ol=el("ol");t.p.forEach(x=>ol.append(el("li",null,x)));w.append(ol);const o=el("p","ojo");o.append(el("strong",null,"Ojo: "),document.createTextNode(t.o));w.append(o);if(t.f){const f=el("p","fast");f.append(el("strong",null,"Para ir rápido: "),document.createTextNode(t.f));w.append(f)}w.prepend(spk("Escuchar",()=>stratText(k)));return w}
@@ -650,8 +667,8 @@ function examPage(y){
   const l=Q.filter(q=>q.y===y).sort((a,b)=>a.n-b.n),by=a=>l.filter(q=>q.t===a);
   setTop(band(yn(y),l.length+" preguntas"+(y>=2025?" · prueba oficial de Ascenso, primaria"+(y===2026?" (sin las 9 que se repiten de 2025)":y>2100?" (sin las que se repiten de otras pruebas)":""):"")));
   const s=el("div","stack");
-  s.append(go("clock","Dar el examen","Marcas todo y ves tu nota al final · "+hm(l.length*3),()=>start(l,"exam",yn(y))),
-    tile("play","Practicar en orden","Ves la respuesta al marcar",()=>start(l,"prac","En orden")),
+  s.append(go("clock","Dar el examen","Marcas todo y ves tu nota al final · "+hm(l.length*3),()=>start(l,"exam",yn(y),{fijo:1})),
+    tile("play","Practicar en orden","Ves la respuesta al marcar",()=>start(l,"prac","En orden",{fijo:1})),
     ...(by("H").length?[tile("book","Solo comprensión",by("H").length+" preguntas",()=>start(by("H"),"prac","Comprensión "+y)),
     tile("calc","Solo razonamiento",by("R").length+" preguntas",()=>start(by("R"),"prac","Razonamiento "+y)),
     tile("school","Solo pedagogía",by("P").length+" preguntas",()=>start(by("P"),"prac","Pedagogía "+y))]:[]),btn("Volver",null,render));
@@ -1112,7 +1129,7 @@ function resume(){const x=L.get("nb_cur",null);if(!x||!Array.isArray(x.ids))retu
 function keep(){if(!S)return;L.set("nb_cur",{md:MODE,ids:S.ids,n:S.mode==="exam"||S.res[S.n]===undefined?S.n:Math.min(S.n+1,S.ids.length-1),res:S.res,ans:S.ans,flag:S.flag,rq:S.rq,mode:S.mode,rest:S.mode==="exam"?Math.max(0,S.end-Date.now()):0,name:S.name,kind:S.kind})}
 function areaOrder(list){const o="PRH";return cluster(list.slice().sort((a,b)=>o.indexOf(a.t)-o.indexOf(b.t)))}
 function start(list,mode,name,o={}){
-  if(!list.length)return;list=areaOrder(list);
+  if(!list.length)return;if(!o.fijo)list=areaOrder(list);
   S={ids:list.map(q=>q.id),mode,name,n:0,res:[],ans:[],flag:[],rq:[],kind:o.kind||"",end:mode==="exam"?Date.now()+(o.rest!=null?o.rest:list.length*180000):0,t0:Date.now(),done:false};
   clearInterval(timer);timer=setInterval(tick,500);document.body.classList.add("focus");mark("ses");show();
 }
@@ -1145,7 +1162,7 @@ function check(q,sel,sure,s,conf){
   const again=!ok&&!S.rq.includes(q.id);if(again){S.rq.push(q.id);S.ids.push(q.id)}keep();
   [...s.children].forEach(b=>{b.disabled=true;b.style.opacity=1;if(b.dataset.o===q.a)b.classList.add("ok");else if(b.dataset.o===sel)b.classList.add("no")});
   const v=el("div","verdict "+(ok?"ok":"no"));v.append(icon(ok?"ok":"no"),el("span",null,ok?(sure?"Correcto":"Correcto, pero dudaste: volverá mañana"):(sure?"Esa no es, y estabas seguro: revísala con calma":"Esa no es. La correcta está en verde")));
-  const w=el("div","why");if(q.pa){const ol=el("ol","pasos");q.pa.forEach(x=>ol.append(el("li",null,x)));w.append(el("h3",null,"Paso a paso"),ol);if(q.at){const a=el("p","atajo");a.append(el("strong",null,"Camino corto: "),q.at);w.append(a)}}else if(q.x)w.append(el("h3",null,"Así se piensa"),pienso(q));else w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));const wo=others(q,[...s.children].map(b=>b.dataset.o));if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);if(q.x){const r=el("p","regla");r.append(el("strong",null,"Para otra pregunta parecida"),q.x[3]);w.append(r)}const expT=()=>v.textContent+(q.pa?". Paso a paso: "+q.pa.join(" ")+(q.at?" Camino corto: "+q.at:""):q.x?". Qué te piden: "+q.x[0]+" La pista: "+q.x[1]+" Por qué gana: "+q.x[2]:". Por qué: "+(q.e||""))+(wo?" Por qué no las otras. "+[...wo.children].map(p=>p.textContent).join(" "):"");w.prepend(spk("Escuchar la explicación",expT));if(TV.auto)say(expT(),"Explicación");else ttsStop();
+  const w=el("div","why");if(q.pa){const ol=el("ol","pasos");q.pa.forEach(x=>ol.append(el("li",null,x)));w.append(el("h3",null,"Paso a paso"),ol);if(q.at){const a=el("p","atajo");a.append(el("strong",null,"Camino corto: "),q.at);w.append(a)}}else if(q.x)w.append(el("h3",null,"Así se piensa"),pienso(q));else w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));const wo=others(q,[...s.children].map(b=>b.dataset.o));if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);if(q.x){const r=el("p","regla");r.append(el("strong",null,"Para otra pregunta parecida"),q.x[3]);w.append(r)}{const al=alinea(q);if(al)w.append(al)}const expT=()=>v.textContent+(q.pa?". Paso a paso: "+q.pa.join(" ")+(q.at?" Camino corto: "+q.at:""):q.x?". Qué te piden: "+q.x[0]+" La pista: "+q.x[1]+" Por qué gana: "+q.x[2]:". Por qué: "+(q.e||""))+(wo?" Por qué no las otras. "+[...wo.children].map(p=>p.textContent).join(" "):"");w.prepend(spk("Escuchar la explicación",expT));if(TV.auto)say(expT(),"Explicación");else ttsStop();
   const dt=el("details");dt.open=!ok&&!q.x;dt.append(el("summary",null,"Cómo pensar: "+T[q.s].n),strat(q.s));w.append(dt);
   if(q.r){const d2=el("details");d2.append(el("summary",null,RETRO.n),strat("retro"));w.append(d2)}
   const tk=q.m&&trick(q.m);if(tk){const d3=el("details");d3.append(el("summary",null,"Truco para recordar: "+tk.m),el("p",null,tk.t),trickBody(tk));w.append(d3)}
@@ -1158,12 +1175,16 @@ function check(q,sel,sure,s,conf){
   conf.replaceWith(v);v.after(w);v.scrollIntoView({block:"start",behavior:"smooth"});
   const c=document.getElementById("clock");if(c){c.textContent=mmss(ms);c.classList.toggle("late",ms>180000)}
 }
+const CMP={p_sis:"Lee y escribe diversos tipos de textos en su lengua materna",p_lee:"Lee diversos tipos de textos escritos en su lengua materna",p_esc:"Escribe diversos tipos de textos en su lengua materna",p_oral:"Se comunica oralmente en su lengua materna",p_cant:"Resuelve problemas de cantidad",p_reg:"Resuelve problemas de regularidad, equivalencia y cambio",p_forma:"Resuelve problemas de forma, movimiento y localización",p_datos:"Resuelve problemas de gestión de datos e incertidumbre",p_id:"Construye su identidad",p_conv:"Convive y participa democráticamente en la búsqueda del bien común",p_hist:"Construye interpretaciones históricas",p_amb:"Gestiona responsablemente el espacio y el ambiente",Indaga:"Indaga mediante métodos científicos para construir sus conocimientos",Explica:"Explica el mundo físico basándose en conocimientos científicos","Diseña":"Diseña y construye soluciones tecnológicas","Economía":"Gestiona responsablemente los recursos económicos"};
+const TMR={eir:"Obtiene, infiere y evalúa información del texto",niv_esc:"Apropiación del sistema de escritura",revision:"Producción de textos escritos",cohes:"Adecuación, coherencia y cohesión",oral:"Comunicación oral",conflicto:"Conflicto cognitivo",andam:"Andamiaje",demanda:"Demanda cognitiva",colab:"Trabajo colaborativo",niveles:"Evaluación y retroalimentación",retro:"Evaluación y retroalimentación",error:"Evaluación y retroalimentación",indaga:"Diseño y evaluación de una indagación",variables:"Hipótesis y variables",plantas:"Funciones de las plantas",tierra:"Sol, Tierra y Luna",cyt3:"Seres vivos, materia y energía",cpa:"Números, operaciones y fracciones",polya:"Resolución de problemas de cantidad",patrones:"Patrones, igualdad y proporcionalidad",area:"Perímetro y área",datos:"Gráficos, tendencia central y probabilidad",emoc:"Desarrollo personal y habilidades socioemocionales",publico:"Asuntos públicos",intercult:"Ciudadanía intercultural, prejuicios y estereotipos",regul:"Manejo de conflictos",enfoques:"Bien común",fuentes:"Interpretación crítica de fuentes",tiempo:"Tiempo y explicaciones históricas",riesgo:"Gestión de riesgos y cambio climático"};
+function alinea(q){const c=CMP[q.s==="p_cyt"||q.cp?q.cp:q.s];if(q.t!=="P"||q.cn||!c)return null;const a=el("div","alin"),r=(k,v)=>{const p=el("span");p.append(el("strong",null,k+": "),v);a.append(p)};r("Competencia del CNEB",c);const t=q.tp||(q.x?TMR[q.m]||{p_reg:"Relaciones de igualdad y equivalencia",p_forma:"Formas, ubicación y medida",p_cant:"Resolución de problemas de cantidad"}[q.s]||"":"");if(t)r("Tema del temario 2024",t);return a}
 function pienso(q){const d=el("div","pienso");[["Qué te piden",q.x[0]],["La pista",q.x[1]],["Por qué gana",q.x[2],"gana"]].forEach(([a,b,c])=>{const z=el("div",c||"");z.append(el("strong",null,a),el("p",null,b));d.append(z)});return d}
 function others(q,order){if(!q.w)return null;const d=el("div","wrong");order.filter(o=>o!==q.a&&q.w[o]).forEach(o=>{const p=el("p");p.append(el("strong",null,"«"+(o.length>80?o.slice(0,78)+"…":o)+"» "),document.createTextNode(q.w[o]));d.append(p)});return d.children.length?d:null}
 function speed(){const seen=shuf(Q.filter(q=>q.t!=="H"&&st(q))).sort((a,b)=>tier(a)-tier(b)),pool=seen.length>=10?seen:[...seen,...shuf(Q.filter(q=>q.t!=="H"&&!st(q)))];return pool.slice(0,10)}
 function next(){S.n++;if(S.n>=S.ids.length)finish();else{keep();show()}}
 const marked=()=>S.ans.filter(v=>v!==undefined).length;
 function showExam(q,s,R){
+  if(S.ids.length>=60&&MODE==="n"){const g=q.t==="P",in1=S.ids.filter(i=>(byId[i].t==="P")===g),k=in1.indexOf(q.id)+1;R.prepend(el("span","subp",(g?"Conocimientos pedagógicos, curriculares y disciplinares":"Habilidades generales")+" · "+k+" de "+in1.length+(S.ids.length===75?g?" · vale 3 puntos":" · vale 2 puntos":""))); const ot=S.ids.findIndex((i,j)=>(byId[i].t==="P")!==g&&S.ans[j]===undefined);if(ot>=0)R.querySelector(".subp").append(" ",btn(g?"Ir a habilidades":"Ir a pedagógicas","lnk",()=>{S.n=ot;keep();show()}))}
   q.o.forEach((o,n)=>{const b=btn(null,"opt"+(S.ans[S.n]===o?" sel":""),()=>{S.ans[S.n]=o;S.res[S.n]=o===q.a;[...s.children].forEach(x=>x.classList.toggle("sel",x===b));cnt.textContent=countTxt();keep()});b.append(el("span","b","ABC"[n]),el("span",null,o));s.append(b)});
   const fl=btn(null,"flag",()=>{S.flag[S.n]=!S.flag[S.n];fl.setAttribute("aria-pressed",String(!!S.flag[S.n]));keep()});fl.append(icon("flag"),el("span",null,"Marcar para volver a revisar"));fl.style.cssText="display:flex;gap:10px;align-items:center;margin-top:12px";fl.setAttribute("aria-pressed",String(!!S.flag[S.n]));
   const nav=el("div","two"),pv=btn("Anterior",null,()=>{S.n--;keep();show()}),nx=btn("Siguiente","pri",()=>{S.n++;keep();show()});pv.dataset.k="eprev";nx.dataset.k="enext";pv.disabled=S.n===0;nx.disabled=S.n===S.ids.length-1;nav.append(pv,nx);
@@ -1177,14 +1198,28 @@ function sheet(){
   const g=el("div","grid");S.ids.forEach((id,i)=>{const b=btn(null,(S.ans[i]!==undefined?"a":"")+(S.flag[i]?" f":"")+(i===S.n?" c":""),()=>{S.n=i;keep();show()});b.append(el("span",null,String(i+1)),el("i"));b.setAttribute("aria-label","Pregunta "+(i+1)+(S.ans[i]!==undefined?", marcada":", sin marcar")+(S.flag[i]?", por revisar":""));g.append(b)});
   const back=btn("Volver a la pregunta "+(S.n+1),"pri",show);back.style.marginTop="16px";main.append(g,back);scrollTop();
 }
+function corr(q,marc,i){const ok=marc===q.a,bl=marc===undefined||marc===null,d=el("details","cor "+(ok?"ok":bl?"bl":"no")),sm=el("summary");sm.append(el("span","m",String(i+1)),el("span",null,q.q.length>110?q.q.slice(0,108)+"…":q.q));sm.setAttribute("aria-label",(i+1)+(ok?", correcta":bl?", en blanco":", fallada")+": "+q.q);d.append(sm);let hecho=false;
+  d.addEventListener("toggle",()=>{if(!d.open||hecho)return;hecho=true;const c=context(q);if(c){if(q.c.length>500)c.open=false;else c.open=true;d.append(c)}d.append(el("p","pre qtxt",q.q));
+    q.o.forEach((o,n)=>{const p=el("div","op"+(o===q.a?" si":o===marc?" mal":"")),t=el("span",null,o);if(o===q.a||o===marc)t.append(el("small",null,o===q.a?(ok?"Tu respuesta, correcta":"Correcta"):"Tu respuesta"));p.append(el("strong",null,"ABC"[n]),t);d.append(p)});
+    const w=el("div","why");if(q.pa){const ol=el("ol","pasos");q.pa.forEach(x=>ol.append(el("li",null,x)));w.append(el("h3",null,"Paso a paso"),ol);if(q.at){const a=el("p","atajo");a.append(el("strong",null,"Camino corto: "),q.at);w.append(a)}}else if(q.x)w.append(el("h3",null,"Así se piensa"),pienso(q));else w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));
+    const wo=others(q,q.o);if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);if(q.x){const r=el("p","regla");r.append(el("strong",null,"Para otra pregunta parecida"),q.x[3]);w.append(r)}const al=alinea(q);if(al)w.append(al);d.append(w)});return d}
+const compDe=q=>q.t!=="P"?AREA[q.t]:CMP[q.s==="p_cyt"||q.cp?q.cp:q.s]||T[q.s].n;
+function correccion(ids,ans){const box=el("section"),L0=ids.map((id,i)=>[byId[id],ans[i]===null?undefined:ans[i],i]).filter(x=>x[0]),fal=L0.filter(([q,a])=>a!==undefined&&a!==q.a),bl=L0.filter(([q,a])=>a===undefined);
+  box.append(el("h2",null,"Corrección completa"));const lista=el("div"),opc=[["f","Falladas ("+fal.length+")",fal],["b","En blanco ("+bl.length+")",bl],["t","Todas ("+L0.length+")",L0]].filter(x=>x[2].length),ch=el("div","chips");let cur=opc[0][0];
+  const pinta=()=>{[...ch.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(opc[i][0]===cur)));lista.replaceChildren(...opc.find(x=>x[0]===cur)[2].map(([q,a,i])=>corr(q,a,i)))};
+  opc.forEach(([k,n])=>ch.append(btn(n,null,()=>{cur=k;pinta()})));box.append(el("p","mut","Toca una pregunta para ver la situación, tu respuesta y la explicación completa."),ch,lista);pinta();
+  const C={};L0.forEach(([q,a])=>{const k=compDe(q);(C[k]=C[k]||[0,0]);C[k][1]++;if(a===q.a)C[k][0]++});const ks=Object.keys(C).sort((x,y)=>C[x][0]/C[x][1]-C[y][0]/C[y][1]);
+  if(ks.length>2){const d=el("details","cor2 card"),t=el("table","res cmp"),h=el("tr");["Competencia","Bien"].forEach(x=>h.append(el("th",null,x)));t.append(h);ks.forEach(k=>{const r=el("tr");r.append(el("td",null,k),el("td",null,C[k][0]+" de "+C[k][1]));t.append(r)});d.append(el("summary",null,"Resultado por competencia, de la más baja a la más alta"),t);box.insertBefore(d,box.firstChild)}
+  return box}
+function ultima(){const u=L.get("nb_last_"+MODE,null);if(!u)return;mark("corr");document.body.classList.remove("focus");setTop(band("Mi última corrección",u.t+" · "+u.f));main.className="";const s=el("div","stack");s.append(btn("Volver",null,render));main.replaceChildren(correccion(u.ids,u.ans),s);scrollTop()}
 function finish(){
   clearInterval(timer);L.del("nb_cur");const exam=S.mode==="exam",seen=new Set(),A={H:[0,0,0],R:[0,0,0],P:[0,0,0]},wrong=[];let got=0,max=0,ok=0,done=0;
   S.ids.forEach((id,i)=>{if(seen.has(id))return;seen.add(id);const q=byId[id],a=A[q.t],answered=S.ans[i]!==undefined;
     if(exam){a[2]++;max+=PTS[q.t];if(answered)grade(q,S.res[i],!S.flag[i],0)}else{if(!answered)return;a[2]++;max+=PTS[q.t]}
     if(answered){a[1]++;done++}if(S.res[i]){a[0]++;ok++;got+=PTS[q.t]}else if(answered||exam)wrong.push([q,i])});
-  const p=pct(got,max);
+  const p=pct(got,max),total0=seen.size;
   if(done&&/imulacro/.test(S.name)){const D=L.get("nb_simd",[]);D.push(day());L.set("nb_simd",D.slice(-60))}if(done){const h=L.get("nb_hist",[]);h.unshift({f:new Date().toLocaleDateString("es-PE",{day:"numeric",month:"short"}),t:S.name+" ("+done+")",p});L.set("nb_hist",h.slice(0,10))}
-  const name=S.name,full=name==="Simulacro completo",ans=S.ans.slice();S=null;document.body.classList.remove("focus");setNav();
+  const name=S.name,full=MODE==="n"&&(name==="Simulacro completo"||/^Examen similar/.test(name)||total0===75),ans=S.ans.slice(),ids0=S.ids.slice();S=null;document.body.classList.remove("focus");setNav();
   const head=el("div");const total=seen.size;head.append(el("span","big",p+" %"),el("p",null,ok+" de "+(exam?total:done)+" correctas"+(MODE==="a"?"":" · "+got+" de "+max+" puntos")+(exam&&done<total?" · "+pl(total-done,"quedó","quedaron")+" sin marcar":"")));
   setTop(band("Resultado",name,head));
   main.replaceChildren(el("p",null,MODE==="a"?"Repasa las que fallaste; cada error trae su explicación.":(full?"En el examen real serían "+Math.round(got/max*200)+" de 200 puntos. "+(got/max*200>=140?"Pasarías a la etapa descentralizada (piden 140). ":"Te faltan "+Math.ceil(140-got/max*200)+" para los 140. "):"")+(p>=70?"Pasas la meta de 70 %. Sigue así.":"La meta es 70 % (140 de 200). Repasa las que fallaste y vuelve a intentar.")));
@@ -1192,7 +1227,7 @@ function finish(){
   for(const a of "HRP"){const v=A[a];if(!v[2])continue;const r=el("tr");r.append(el("td",null,AREA[a]),el("td",null,v[0]+"/"+v[2]));if(MODE!=="a")r.append(el("td",null,(v[0]*PTS[a])+"/"+(v[2]*PTS[a])));tb.append(r)}
   main.append(tb);if(full&&MODE==="n")main.append(el("p","mut","Referencia: en el concurso de 2022, pedagogía exigía al menos 84 de 150 puntos."));
   main.append(...lvUps());const s=el("div","stack");if(wrong.length)s.append(go("redo",exam?"Repasar las que fallé o dejé en blanco":"Repasar las que fallé",pl(wrong.length,"pregunta","preguntas")+", con explicación",()=>start(wrong.map(x=>x[0]),"prac","Repaso de fallos")));s.append(btn("Volver al inicio",wrong.length?"":"pri",render));main.append(s);
-  if(exam&&wrong.length){main.append(el("h2",null,"Revisa cada error"));wrong.forEach(([q,i])=>{const d=el("details");d.append(el("summary",null,(i+1)+". "+q.q.slice(0,90)+(q.q.length>90?"…":"")),el("p",null,"Marcaste: "+(ans[i]||"nada")),el("p",null,"Correcta: "+q.a));const w=el("p");w.append(el("strong",null,"Por qué: "),document.createTextNode(q.e||""));d.append(w);const wo=others(q,q.o);if(wo)d.append(wo);main.append(d)})}
+  if(exam){main.append(correccion(ids0,ans));L.set("nb_last_"+MODE,{t:name,f:new Date().toLocaleDateString("es-PE",{day:"numeric",month:"short"}),ids:ids0,ans:ids0.map((x,i)=>ans[i]===undefined?null:ans[i])})}
   if(done)main.append(reflectBox(name));
   scrollTop();
 }
@@ -1213,8 +1248,8 @@ document.addEventListener("keydown",e=>{
 let ROUTING=false,lastBack=0;
 function mark(v){L.set("nb_view",v);if(ROUTING)return;if(location.hash!=="#"+v)history.pushState(null,"","#"+v)}
 function toast(t){const d=el("div","toast",t);document.body.append(d);setTimeout(()=>d.remove(),2300)}
-function resumeSession(){const r=resume();if(!r)return false;start(r.ids.map(i=>byId[i]),r.mode,r.name,{rest:r.rest,kind:r.kind});Object.assign(S,{n:r.n,res:r.res,ans:r.ans,flag:r.flag||[],rq:r.rq||[]});show();return true}
-function route(v){ROUTING=true;try{
+function resumeSession(){const r=resume();if(!r)return false;start(r.ids.map(i=>byId[i]),r.mode,r.name,{fijo:1,rest:r.rest,kind:r.kind});Object.assign(S,{n:r.n,res:r.res,ans:r.ans,flag:r.flag||[],rq:r.rq||[]});show();return true}
+function route(v){ROUTING=true;try{if(v==="corr"&&L.get("nb_last_"+MODE,null)){tab="prac";setNav();return ultima()}
   if(S)keep();
   const [a,b]=String(v||"").split(":");
   if(a==="t"&&["hoy","prac","mem","estr","av"].includes(b)){tab=b;render()}
@@ -1249,7 +1284,7 @@ function enter(){
 document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";document.body.dataset.mode=MODE;
 const pT=fetch("trucos.json").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
 fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  QALL=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:TAL[x.m]||x.m||"",mm:(x.mm||[]).map(y=>TAL[y]||y),src:x.src||"",pa:x.pa||null,x:x.x||null,at:x.at||"",lt:x.lt||"",rp:x.rp||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
+  QALL=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:TAL[x.m]||x.m||"",mm:(x.mm||[]).map(y=>TAL[y]||y),src:x.src||"",pa:x.pa||null,x:x.x||null,tp:x.tp||"",cp:x.cp||"",ex:x.ex||0,po:x.po||0,cn:x.cn||0,at:x.at||"",lt:x.lt||"",rp:x.rp||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
   if(!L.get("nb_g10",0)){L.set("nb_goal",10);L.set("nb_g10",1)}
   Q=QALL.filter(q=>q.y&&inMode(q,MODE));QALL.forEach(q=>{q.g=q.t==="H"?q.y+"|"+q.c.slice(0,80):"";byId[q.id]=q});
   const old=L.get("nb_bad2",null);if(Array.isArray(old)&&!Object.keys(SR).length){old.forEach(id=>{if(byId[id])SR[id]={b:0,d:day(),n:1,k:0,l:0,u:0,t:0,c:0}});L.set("nb_srs",SR)}
