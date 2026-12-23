@@ -3,8 +3,8 @@
  "short_name": "Nombra27",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#050b20",
- "theme_color": "#050b20",
+ "background_color": "#e8ecf3",
+ "theme_color": "#1550e0",
  "lang": "es",
  "icons": [
   {
@@ -34,14 +34,14 @@
    "sizes": "1080x1920",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "Pantalla Hoy en el celular"
+   "label": "Inicio en el celular"
   },
   {
    "src": "shot-pc.png",
    "sizes": "1920x1080",
    "type": "image/png",
    "form_factor": "wide",
-   "label": "Pantalla Hoy en la computadora"
+   "label": "Inicio en la computadora"
   }
  ],
  "shortcuts": [
