@@ -696,6 +696,9 @@ main>.pub{border-radius:.8rem;margin:.3rem 0 .8rem}main>.pub.estp{margin-top:.8r
 .finm{padding:.6rem .85rem 1rem;text-align:center}.finm .stack{text-align:left}.finm .stack>p{text-align:center;margin:0}.finm .mas{margin:0;width:100%}
 @media(prefers-reduced-motion:no-preference){body:not(.nomov) .actb:active svg{transform:rotate(180deg);transition:transform .2s}}
 </style>
+<style>
+.nuevav{position:fixed;left:.7rem;right:.7rem;bottom:calc(4.4rem + env(safe-area-inset-bottom));z-index:65;display:flex;align-items:center;justify-content:space-between;gap:.7rem;background:#14224d;color:#fff;border-radius:.8rem;padding:.6rem .6rem .6rem .9rem;box-shadow:0 6px 22px rgba(0,0,0,.35);max-width:34rem;margin:0 auto}.nuevav button{width:auto;flex:none;background:#fff!important;color:#14224d!important;border:0!important;border-radius:.6rem!important;font-weight:700;min-height:2.5rem;padding:.4rem .9rem;box-shadow:none!important}body.focus .nuevav{bottom:calc(5.2rem + env(safe-area-inset-bottom))}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><h1>Nombra27</h1></div></header></div>
@@ -966,7 +969,7 @@ function hoy(){lvBase();if(!TANDA||TANDA.m!==MODE||TANDA.d!==day()||(TANDA.inc&&
       fecha:()=>MODE==="n"?fechaPub():pub({ic:"steps",k:"a6",quien:"Guía del Ascenso",sub:"Puntaje, trayectoria y fechas",cuerpo:[el("p","pubt","Revisa cuántos aciertos necesitas para tu escala.")],acc:[acc("flag","Ver la guía",asPage)]})},
     arma=l=>l.map(([t,i])=>{try{return ARMA[t](i)}catch(e){return null}}).filter(Boolean);
   col.append(repasoPub());const cb=copiaPub();if(cb)col.append(cb);
-  const ac=el("div","actu"),ab=btn(null,"actb",()=>actualiza());ab.append(icon("rep"),el("span",null,"Actualizar"));ac.append(el("strong",null,"Publicaciones"),ab);col.append(ac);
+  const ac=el("div","actu"),ab=btn(null,"actb",()=>{miraV();actualiza()});ab.append(icon("rep"),el("span",null,"Actualizar"));ac.append(el("strong",null,"Publicaciones"),ab);col.append(ac);
   const L1=arma(TANDA.p);col.append(L1.shift());
   if(!TANDA.n&&!L.get("nb_diag_"+MODE,null)&&Q.filter(st).length<60){const b=btnP("Empezar el diagnóstico",MODE==="n"?"15 preguntas, unos 35 minutos":"10 preguntas, unos 25 minutos",diagStart);col.append(pub({ic:"brujula",k:"a6",quien:"¿Por dónde empiezo?",sub:"Diagnóstico",cuerpo:[el("p","pubt","Responde unas pocas de cada área y te digo cuál reforzar primero."),b]}))}
   col.append(...L1);
@@ -1150,7 +1153,7 @@ function ordAv(){const K=[...main.children],V=K[0],g=[];let c=null;K.slice(1).fo
   const G={};let h=null;[...aj.k[1].children].forEach(e=>{if(e.tagName==="STRONG"){h=e.textContent;G[h]=[]}if(e.tagName==="BUTTON"&&/^Borrar/.test(e.textContent))h="_b",G._b=[];if(h)G[h].push(e)});
   const w=el("div","aj"),card=(t,...l)=>{const d=el("section","card");d.append(el("h3",null,t),...l.flat().filter(Boolean));w.append(d);return d};
   card("Preguntas por día",G["Preguntas por día"].slice(1));card("Pantalla y letra",G["Tamaño de letra"],G["Apariencia"],G["Movimiento"],G["Película al terminar"]);card("Lectura en voz alta",G["Lectura en voz alta"].slice(1));
-  card("Mis datos",el("p","mut","Tu avance se guarda solo en este celular."),cp?cp.k.slice(1).flatMap(e=>e.classList.contains("card")?[...e.children]:[e]):[],G._b||[]);main.replaceChildren(V,w)}
+  card("Mis datos",el("p","mut","Tu avance se guarda solo en este celular."),cp?cp.k.slice(1).flatMap(e=>e.classList.contains("card")?[...e.children]:[e]):[],G._b||[]);card("Versión de la app",el("p","mut","Tienes la versión "+(NBV||"de prueba")+". Se actualiza sola cuando hay internet."),btn("Buscar una versión nueva",null,()=>buscaV()));main.replaceChildren(V,w)}
 function av(){
   const all=Q.map(st).filter(Boolean),seen=all.length,dom=all.filter(s=>s.b>=3).length,k=day();let w=[0,0];for(let i=0;i<7;i++){const v=DAYS[k-i];if(v){w[0]+=v[0];w[1]+=v[1]}}
   const stats=el("div","stats");[[seen,"vistas de "+Q.length],[dom,"dominadas"],[w[0]?pct(w[1],w[0])+" %":"–","aciertos en 7 días"]].forEach(([v,l])=>{const d=el("div");d.append(el("span","num",String(v)),el("small",null,l));stats.append(d)});
@@ -2099,6 +2102,16 @@ function ganaPage(id){const i=Math.max(0,GP.findIndex(j=>j.id===id)),g=GP[i],n=G
 function gpL(){const w=el("div","gpl");GP.forEach(g=>{const d=el("details");d.append(el("summary",null,g.s),gpB(g));w.append(d)});return w}
 /* mis notas */
 function notasL(){const w=el("div","notl"),pinta=()=>{const N=Object.entries(NT()).sort((a,b)=>b[1].d-a[1].d);if(!N.length)return w.replaceChildren(el("p","mut","Todavía no escribes ninguna. En el inicio, toca «Mi nota» debajo de una publicación."));w.replaceChildren(...N.map(([id,n])=>{const c=el("div","noti"),h=el("div","two"),q=btn("Borrar",null,()=>{if(q.dataset.s!=="1"){q.dataset.s="1";q.textContent="¿Borrar? Toca otra vez";return}const z=NT();delete z[id];L.set("nb_not",z);pinta()});h.append(btn("Abrir",null,()=>abreId(id)),q);const o=id[0]==="q"&&id[1]===":"?byId[id.slice(2)]:null;c.append(el("small",null,o?T[o.s].n+" · "+(o.y?yn(o.y)+", n.º "+o.n:"similar"):n.t),el("p",null,n.x),h);return c}))};pinta();return w}
+/* ---------- versión de la app: se revisa al abrir, al volver y cada media hora ---------- */
+const NBV=69;let REGI=null,ultV=0,vueV=0;
+const miraV=()=>{if(!REGI||Date.now()-ultV<6e4)return;ultV=Date.now();REGI.update().catch(()=>{})};
+function cambiaV(v){try{if(sessionStorage.nb_rv===String(v))return;const li=!S&&!CAPA&&!document.body.classList.contains("focus")&&!main.querySelector("textarea");if(li&&(performance.now()<15e3||document.hidden||Date.now()-vueV<6e3)){sessionStorage.nb_rv=String(v);sessionStorage.nb_nueva="1";location.reload();return}}catch(e){}
+  if(document.querySelector(".nuevav"))return;const d=el("div","nuevav");d.setAttribute("role","status");d.append(el("span",null,"Hay una versión nueva de la app."),btn("Cambiar ahora",null,()=>location.reload()));document.body.append(d)}
+async function buscaV(){try{const t=await(await fetch("sw.js",{cache:"no-store"})).text(),n=+(/const N=(\d+)/.exec(t)||[])[1];if(n>NBV){toast("Encontré la versión "+n);setTimeout(()=>location.reload(),700)}else toast("Ya tienes la última versión")}catch(e){toast("No hay conexión. Prueba más tarde")}}
+if("serviceWorker"in navigator&&(location.protocol==="https:"||window.__sw)){const W=navigator.serviceWorker;let habia=!!W.controller;const preg=()=>W.controller&&W.controller.postMessage("v");
+  W.addEventListener("message",e=>{if(e.data&&e.data.v>NBV)cambiaV(e.data.v)});W.addEventListener("controllerchange",()=>{if(habia)preg();habia=true});
+  addEventListener("load",()=>W.register("sw.js").then(r=>{REGI=r;ultV=Date.now();document.addEventListener("visibilitychange",()=>{if(!document.hidden){vueV=Date.now();miraV();preg()}});setInterval(miraV,18e5);setTimeout(()=>W.controller&&W.controller.postMessage("img"),9e3)}).catch(()=>{}));
+  try{if(sessionStorage.nb_nueva){sessionStorage.removeItem("nb_nueva");setTimeout(()=>toast("La app se actualizó"),1200)}}catch(e){}}
 /* ---------- entrada ---------- */
 const CODE="MAESTRO2027";
 /* ---------- portada con el código ---------- */
@@ -2113,8 +2126,8 @@ function enter(){
   const ins=el("details","card"),ol=el("ol");ins.append(el("summary",null,"Cómo instalarla en el celular"));["En Android, abre el enlace en Chrome, toca los tres puntos y elige «Agregar a la pantalla principal».","En iPhone, ábrelo en Safari, toca Compartir y elige «Agregar a inicio»."].forEach(x=>ol.append(el("li",null,x)));ins.append(ol);
   w.append(el("p","lema","10 preguntas al día, bien pensadas"),el("p",null,"Practica con las pruebas del Minedu y entiende por qué gana cada respuesta."),f,c,el("h2",null,"También trae"),g,ins,el("p","mut","Hecha para docentes. No es una app del Minedu. Las preguntas oficiales son de sus cuadernillos publicados; las explicaciones, los trucos y los exámenes similares son nuestros. Tu avance se guarda solo en tu celular."));main.replaceChildren(w)}
 document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";document.body.dataset.mode=MODE;
-const pT=fetch("trucos.json").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
-fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+const pT=fetch("trucos.json?h=85d4090f17").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
+fetch("preguntas.json?h=e656637eb5").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   QALL=d.map(x=>({id:x.y?x.y+"-"+x.n:"x"+(x.n-1),y:x.y,n:x.n,t:x.t,s:x.s,r:x.r,c:x.c||"",i:x.i||[],tb:x.tb||null,q:x.q,o:x.o,a:x.o[x.k],e:x.e,m:TAL[x.m]||x.m||"",mm:(x.mm||[]).map(y=>TAL[y]||y),src:x.src||"",pa:x.pa||null,x:x.x||null,tp:x.tp||"",cp:x.cp||"",ex:x.ex||0,po:x.po||0,cn:x.cn||0,es:x.es||0,kw:x.kw||null,at:x.at||"",lt:x.lt||"",rp:x.rp||[],w:x.w?Object.fromEntries(x.o.map((o,i)=>[o,x.w[i]])):null}));
   if(!L.get("nb_g10",0)){L.set("nb_goal",10);L.set("nb_g10",1)}
   Q=QALL.filter(q=>q.y&&inMode(q,MODE));QALL.forEach(q=>{q.g=q.t==="H"?q.y+"|"+q.c.slice(0,80):"";byId[q.id]=q});
@@ -2123,5 +2136,5 @@ fetch("preguntas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
 }).catch(()=>{main.replaceChildren(el("p",null,"No se pudieron cargar las preguntas. Revisa tu conexión y recarga la página."))});
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
+</body>
 </html>
