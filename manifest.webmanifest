@@ -30,21 +30,26 @@
  "dir": "ltr",
  "screenshots": [
   {
-   "src": "shot-celular.png",
+   "src": "shot-celular.jpg",
    "sizes": "1080x1920",
-   "type": "image/png",
+   "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Inicio en el celular"
+   "label": "Tu colegio en 3D, en el celular"
   },
   {
-   "src": "shot-pc.png",
+   "src": "shot-pc.jpg",
    "sizes": "1920x1080",
-   "type": "image/png",
+   "type": "image/jpeg",
    "form_factor": "wide",
-   "label": "Inicio en la computadora"
+   "label": "Tu colegio en 3D, en la computadora"
   }
  ],
  "shortcuts": [
+  {
+   "name": "Tu colegio",
+   "short_name": "Tu colegio",
+   "url": "./#cole"
+  },
   {
    "name": "Guía del Nombramiento",
    "short_name": "Guía",
