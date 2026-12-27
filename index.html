@@ -1209,6 +1209,74 @@ html[data-vt=tema]::view-transition-new(root){z-index:1;animation:vtema .52s eas
 @keyframes vtema{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0px))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0px))}}
 html[data-vt=tema] main.ent>*,html[data-vt=tema] main.ent .fold{animation:none}
 </style>
+<style>/* pregunta tranquila: cada parte en su sitio y todas en la misma línea */
+:root{--ho:#eff3fa;--ta:#fff;--tx:#26304a;--pq:#dfe9ff;--rec:#fff5d1;--ret:#7a5200;--vs:#e8f6ee;--bo:#dbe3f1}
+html[data-theme=dark]:not([data-neon]){--ho:var(--bg);--ta:var(--panel);--tx:var(--ink);--pq:#1d2d5c;--rec:#332a10;--ret:#ffdc7a;--vs:var(--okb);--bo:var(--line)}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]):not([data-theme=dark]):not([data-neon]){--ho:var(--bg);--ta:var(--panel);--tx:var(--ink);--pq:#1d2d5c;--rec:#332a10;--ret:#ffdc7a;--vs:var(--okb);--bo:var(--line)}}
+html[data-neon][data-theme]{--ho:#070e24;--ta:#0c1736;--tx:#e3eaff;--pq:#12265a;--rec:#2b2510;--ret:#ffe14d;--vs:#07291f;--bo:#22356c}
+html body.focus:has(main.qa){background:var(--ho)}
+main.qa{--pad:.95rem}
+main.qa .chip{background:var(--ta);margin-bottom:.3rem}
+main.qa .ctx,main.qa .ctx:last-child{background:var(--ta);border:1px solid var(--bo);border-radius:.95rem;padding:0 var(--pad);margin:.6rem 0 0;box-shadow:none}
+main.qa .ctx>summary{padding:.75rem 0;color:var(--gi)}
+.ctxh{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .7rem}
+.ctxh .spk,main.qa .qtl .spk,main.qa .why>.spk{margin:0;border:0;box-shadow:none;background:var(--pq);color:var(--gi);font-weight:700}
+.est .ctxh{display:none}
+main.qa .ctx .pre{font-size:1rem;line-height:1.62;color:var(--tx);padding-bottom:.85rem}
+.txt>div+div{margin-top:.7rem}
+.txt>.ins{font-size:.9rem;color:var(--mut)}
+.txt>.fue{font-size:.84rem;color:var(--mut)}
+.txt>.vi{padding-left:.72rem;text-indent:-.72rem}.txt>.vi+.vi{margin-top:.4rem}
+.txt>.hab strong:first-child{color:var(--gi)}
+.enun{background:var(--pq);border-radius:.95rem;padding:.85rem var(--pad);margin:.7rem 0 0}
+main.qa .enun .qtxt{margin:0;font-size:1.06rem;line-height:1.5;font-weight:700;color:var(--ink)}
+main.qa .enun .qtl{margin:.75rem 0 0;gap:.4rem}
+main.qa .enun .qtl .spk{background:var(--ta);min-height:2.35rem;font-size:.86rem}
+main.qa .enun .tacb[aria-pressed=true]{background:var(--gi);color:var(--ta)}
+main.qa .qright>.stack{gap:.5rem;margin-top:.7rem}
+html main.qa .opt{background:var(--ta);border:1.5px solid var(--bo);box-shadow:none;border-radius:.95rem;padding:.75rem var(--pad);gap:.75rem;align-items:flex-start;line-height:1.45}
+main.qa .opt>span:last-child{padding-top:.2rem;min-width:0}
+html main.qa .opt .b{background:var(--pq);color:var(--gi);border:0}
+html main.qa .opt.sel{border-color:var(--gi);background:var(--pq)}
+html main.qa .opt.sel .b{background:var(--gi);color:var(--ta)}
+html main.qa .opt.ok{background:var(--vs);border-color:var(--ok)}html main.qa .opt.no{background:var(--nob);border-color:var(--no)}
+html main.qa .opt.ok .b{background:var(--ok);color:var(--ta)}html main.qa .opt.no .b{background:var(--no);color:var(--ta)}
+main.qa .conf{background:var(--ta);border:1px solid var(--bo);border-radius:.95rem;padding:.8rem var(--pad)}
+main.qa .vcor{background:var(--vs);border:0;border-radius:.95rem;padding:.75rem var(--pad)}
+/* explicación por bloques */
+.why .bl{background:var(--ta);border:1px solid var(--bo);border-radius:.95rem;padding:.8rem .95rem;margin:.7rem 0 0}
+.why .bl>h3,.why .bl>h3:first-child{margin:0 0 .55rem;font-size:1.06rem;color:var(--ink)}
+.why .bl p{line-height:1.55;color:var(--tx)}
+.bl .pienso{margin:0;gap:.75rem}
+.bl .pienso>div,.bl .pienso>div:last-child{border:0;margin:0;padding:0}
+.bl .pienso>div::before{display:none}
+.bl .pienso strong{font-size:.88rem;margin-bottom:.1rem}
+.bl .pienso>div.gana,.bl .pienso>div.gana:last-child{background:var(--vs);border-radius:.7rem;padding:.65rem .75rem;margin:0}
+.bl .wrong p,.wrong .oth{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:0 .65rem;margin:0;padding:.65rem 0;border-top:1px solid var(--bo)}
+.wrong .oth:first-child{border-top:0;padding-top:0}.wrong .oth:last-child{padding-bottom:0}
+.oth .le1{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sua);color:var(--mut);display:grid;place-items:center;font:700 .9rem/1 "Barlow Condensed",sans-serif}
+html[data-neon][data-theme] .oth .le1,html[data-theme=dark] .oth .le1{background:var(--pq)}
+.oth strong{display:block;color:var(--mut);font-weight:400;font-size:.94rem;line-height:1.42;margin-bottom:.15rem}
+.why .regla{background:var(--rec);border:0;border-radius:.95rem;padding:.8rem .95rem;margin:.7rem 0 0;color:var(--ink)}
+.why .regla strong{color:var(--ret)}
+.why .bl .alin{border:0;padding:0;margin:0 0 .7rem;gap:.3rem}
+.why .bl.repa{padding-bottom:0}
+.why .bl.repa>details,.why .bl.repa>details:last-child{border:0;border-top:1px solid var(--bo);padding:.7rem 0;margin:0;background:none;border-radius:0;box-shadow:none}
+.why .bl .pasos li{padding-top:.1rem}.why .bl .atajo{background:var(--rec)}.why .bl .atajo strong{color:var(--ret)}
+main.qa .why>.mut{font-size:.88rem;margin:.6rem .95rem 0}
+.v3~.why>.two:last-child{background:linear-gradient(transparent,var(--ho) .55rem)}
+main.qa.est .qright.le>.qtxt{background:var(--pq);border-radius:.95rem;padding:.85rem .95rem;margin-top:.7rem;line-height:1.5}
+main.qa.est .le .op{background:var(--ta);border:1px solid var(--bo);border-radius:.95rem;padding:.75rem .95rem;margin:.5rem 0 0}
+main.qa.est .le .op.si{background:var(--vs);border-color:transparent}
+main.qa.est .why .bl .op{border:0;border-top:1px solid var(--bo);border-radius:0;padding:.65rem 0;margin:0}
+@media(min-width:1000px){main.qa.twoc .enun{margin-top:0}main.qa.twoc .ctx{margin-top:.6rem}main.qa .ctx .pre{max-width:42rem}}
+.why .bl.repa .fte{margin:0;padding:.7rem 0;border-top:1px solid var(--bo);font-size:.9rem}.why .bl.repa>h3+details{border-top:0;padding-top:0}
+main.qa .verdict.v3{padding-left:var(--pad)}
+html[data-theme=dark]:not([data-neon]) main.qa .chip.rp{color:#ffc46b;border-color:#ffc46b}
+@media(min-width:1000px){main.qa.twoc .irp{display:none}}
+main.qa .enun .qtxt.qlar{font-weight:400}
+main.qa .qtxt.qlar strong{display:block;margin-top:.5rem}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><h1>Nombra27</h1></div></header></div>
@@ -2175,12 +2243,12 @@ function context(q){
   if(!q.c&&!q.i.length&&!q.tb)return null;
   const prev=S&&S.n>0?byId[S.ids[S.n-1]]:null,same=prev&&prev.c===q.c&&q.c;
   const d=el("details","ctx");d.open=!same||wide();d.append(el("summary",null,same?"Ver la misma situación":"Situación o texto"));
-  if(q.c){d.append(spk("Escuchar el texto",()=>q.c.replace(/\*\*/g,"")));d.append(rico("pre",q.c))}if(q.tb){const w=el("div","tw"),t=el("table","res");q.tb.forEach((r,i)=>{const tr=el("tr");r.forEach(v=>tr.append(el(i?"td":"th",null,v)));t.append(tr)});w.append(t);d.append(w)}q.i.forEach(f=>{const m=el("img");m.src="img/"+f;m.alt="Figura de la pregunta";m.loading="lazy";d.append(m)});return d;
+  if(q.c){const h=el("div","ctxh");h.append(spk("Escuchar el texto",()=>q.c.replace(/\*\*/g,"")));if(q.c.length>700){const b=btn("Ir a la pregunta","spk irp",()=>{const z=main.querySelector(".enun");if(z)scrollTo({top:z.getBoundingClientRect().top+scrollY-90,behavior:movOn()?"smooth":"auto"})});h.append(b)}d.append(h,texto(q))}if(q.tb){const w=el("div","tw"),t=el("table","res");q.tb.forEach((r,i)=>{const tr=el("tr");r.forEach(v=>tr.append(el(i?"td":"th",null,v)));t.append(tr)});w.append(t);d.append(w)}q.i.forEach(f=>{const m=el("img");m.src="img/"+f;m.alt="Figura de la pregunta";m.loading="lazy";d.append(m)});return d;
 }
 function show(){
   cron();const q=byId[S.ids[S.n]];S.t0=Date.now();S.done=false;setTop(sessionBar(q));
   const chip=el("span","chip a-"+q.t,S.mode==="exam"?AREA[q.t]:T[q.s].n),c=context(q),Lf=el("div","qleft"),R=el("div","qright");
-  Lf.append(chip,el("span","chip "+(q.y?"of":"sim"),q.y?"Oficial":"Similar"));if(S.mode!=="exam"&&rpm(q).length>1)Lf.append(el("span","chip rp","Salió en "+rpm(q).length+" pruebas: "+rpm(q).join(", ")));if(c)Lf.append(c);main.replaceChildren(Lf,R);main.className=c?"qa twoc":"qa";ttsStop();R.append(herrQ(spk("Escuchar la pregunta",()=>"Pregunta. "+q.q+" "+[...main.querySelectorAll(".opt")].map((b,i)=>"Alternativa "+"ABC"[i]+": "+b.lastChild.textContent+".").join(" ")),...(S.mode!=="exam"&&hayK(q)?[pistaB(q,R)]:[]),tacB()),el("p","pre qtxt",q.q));
+  Lf.append(chip,el("span","chip "+(q.y?"of":"sim"),q.y?"Oficial":"Similar"));if(S.mode!=="exam"&&rpm(q).length>1)Lf.append(el("span","chip rp","Salió en "+rpm(q).length+" pruebas: "+rpm(q).join(", ")));if(c)Lf.append(c);main.replaceChildren(Lf,R);main.className=c?"qa twoc":"qa";ttsStop();const EN=el("section","enun");R.append(EN);EN.append(preg(q),herrQ(spk("Escuchar la pregunta",()=>"Pregunta. "+q.q+" "+[...main.querySelectorAll(".opt")].map((b,i)=>"Alternativa "+"ABC"[i]+": "+b.lastChild.textContent+".").join(" ")),...(S.mode!=="exam"&&hayK(q)?[pistaB(q,R)]:[]),tacB()));
   const s=el("div","stack");R.append(s);
   if(S.mode==="exam")return showExam(q,s,R);
   let sel=null;const conf=el("div","conf");conf.hidden=true;
@@ -2198,7 +2266,7 @@ function check(q,sel,sure,s,conf){
   {const lt=repasaT(q);if(lt){lt.open=false;w.append(lt)}}
   const tk=q.m&&trick(q.m);if(tk){const d3=el("details");d3.append(el("summary",null,"Truco para recordar: "+tk.m),el("p",null,tk.t),trickBody(tk));w.append(d3)}
   if(!ok){w.append(el("h3",null,"¿Por qué fallaste?"));const ch=el("div","chips");let cur=null;WHYS.forEach(([k,n])=>{const b=btn(n,null,()=>{if(cur)WHY[cur]=Math.max(0,(WHY[cur]||0)-1);if(cur===k){cur=null}else{cur=k;WHY[k]=(WHY[k]||0)+1}L.set("nb_why",WHY);[...ch.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b&&cur===k)))});b.setAttribute("aria-pressed","false");ch.append(b)});w.append(ch);if(again)w.append(el("p","mut","Esta pregunta volverá al final de la ronda."))}
-  {const fq=qFte(q);if(fq)w.append(fq)}
+  {const fq=qFte(q);if(fq)w.append(fq)}bloques(w);
   w.append(el("p","mut","Tardaste "+mmss(ms)+". La meta es 3:00 por pregunta."));
   const tw=el("div","two"),fv=btn(null,"flag",()=>{const on=!FAV.includes(q.id);FAV=on?[...FAV,q.id]:FAV.filter(x=>x!==q.id);L.set("nb_fav",FAV);fv.setAttribute("aria-pressed",String(on));fv.lastChild.textContent=on?"Guardada":"Guardar"});
   fv.append(icon("star"),el("span",null,FAV.includes(q.id)?"Guardada":"Guardar"));fv.setAttribute("aria-pressed",String(FAV.includes(q.id)));fv.style.cssText="display:flex;gap:8px;align-items:center;justify-content:center";
@@ -2210,7 +2278,7 @@ const CMP={p_sis:"Lee y escribe diversos tipos de textos en su lengua materna",p
 const TMR={eir:"Obtiene, infiere y evalúa información del texto",niv_esc:"Apropiación del sistema de escritura",revision:"Producción de textos escritos",cohes:"Adecuación, coherencia y cohesión",oral:"Comunicación oral",conflicto:"Conflicto cognitivo",andam:"Andamiaje",demanda:"Demanda cognitiva",colab:"Trabajo colaborativo",niveles:"Evaluación y retroalimentación",retro:"Evaluación y retroalimentación",error:"Evaluación y retroalimentación",indaga:"Diseño y evaluación de una indagación",variables:"Hipótesis y variables",plantas:"Funciones de las plantas",tierra:"Sol, Tierra y Luna",cyt3:"Seres vivos, materia y energía",cpa:"Números, operaciones y fracciones",polya:"Resolución de problemas de cantidad",patrones:"Patrones, igualdad y proporcionalidad",area:"Perímetro y área",datos:"Gráficos, tendencia central y probabilidad",emoc:"Desarrollo personal y habilidades socioemocionales",publico:"Asuntos públicos",intercult:"Ciudadanía intercultural, prejuicios y estereotipos",regul:"Manejo de conflictos",enfoques:"Bien común",fuentes:"Interpretación crítica de fuentes",tiempo:"Tiempo y explicaciones históricas",riesgo:"Gestión de riesgos y cambio climático"};
 function alinea(q){const c=CMP[q.s==="p_cyt"||q.cp?q.cp:q.s];if(q.t!=="P"||q.cn||!c)return null;const a=el("div","alin"),r=(k,v)=>{const p=el("span");p.append(el("strong",null,k+": "),v);a.append(p)};r("Competencia del CNEB",c);const t=q.tp||(q.x&&!isAsc(q.y)?TMR[q.m]||{p_reg:"Relaciones de igualdad y equivalencia",p_forma:"Formas, ubicación y medida",p_cant:"Resolución de problemas de cantidad"}[q.s]||"":"");if(t)r("Tema del temario 2024",t);return a}
 function pienso(q){const d=el("div","pienso");[["Qué te piden",q.x[0]],["La pista",q.x[1]],["Por qué gana",q.x[2],"gana"]].forEach(([a,b,c])=>{const z=el("div",c||"");z.append(el("strong",null,a),el("p",null,b));d.append(z)});return d}
-function others(q,order){if(!q.w)return null;const d=el("div","wrong");order.filter(o=>o!==q.a&&q.w[o]).forEach(o=>{const p=el("p");p.append(el("strong",null,"«"+(o.length>80?o.slice(0,78)+"…":o)+"» "),document.createTextNode(q.w[o]));d.append(p)});return d.children.length?d:null}
+function others(q,order){if(!q.w)return null;const d=el("div","wrong");order.filter(o=>o!==q.a&&q.w[o]).forEach(o=>{const p=el("p","oth"),z=el("span");z.append(el("strong",null,(o.length>90?o.slice(0,88)+"…":o)+" "),q.w[o]);p.append(el("span","le1","ABC"[order.indexOf(o)]+" "),z);d.append(p)});return d.children.length?d:null}
 function speed(){const seen=shuf(Q.filter(q=>q.t!=="H"&&st(q))).sort((a,b)=>tier(a)-tier(b)),pool=seen.length>=10?seen:[...seen,...shuf(Q.filter(q=>q.t!=="H"&&!st(q)))];return pool.slice(0,10)}
 function next(){S.n++;if(S.n>=S.ids.length)finish();else{keep();show()}}
 const marked=()=>S.ans.filter(v=>v!==undefined).length;
@@ -2226,7 +2294,7 @@ function corr(q,marc,i){const ok=marc===q.a,bl=marc===undefined||marc===null,d=e
   d.addEventListener("toggle",()=>{if(!d.open||hecho)return;hecho=true;const c=context(q);if(c){if(q.c.length>500)c.open=false;else c.open=true;d.append(c)}d.append(el("p","pre qtxt",q.q));
     oP(q).forEach((o,n)=>{const p=el("div","op"+(o===q.a?" si":o===marc?" mal":"")),t=el("span",null,o);if(o===q.a||o===marc)t.append(el("small",null,o===q.a?(ok?"Tu respuesta, correcta":"Correcta"):"Tu respuesta"));p.append(el("strong",null,"ABC"[n]),t);d.append(p)});
     const w=el("div","why");if(q.pa){const ol=el("ol","pasos");q.pa.forEach(x=>ol.append(el("li",null,x)));w.append(el("h3",null,"Paso a paso"),ol);if(q.at){const a=el("p","atajo");a.append(el("strong",null,"Camino corto: "),q.at);w.append(a)}}else if(q.x)w.append(el("h3",null,"Así se piensa"),pienso(q));else w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));
-    const wo=others(q,q.o);if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);if(q.x){const r=el("p","regla");r.append(el("strong",null,"Para otra pregunta parecida"),q.x[3]);w.append(r)}const al=alinea(q);if(al)w.append(al);const lt=repasaT(q);if(lt)w.append(lt);d.append(w);marcaQ(q,d,1)});return d}
+    const wo=others(q,oP(q));if(wo)w.append(el("h3",null,"Por qué no las otras"),wo);if(q.x){const r=el("p","regla");r.append(el("strong",null,"Para otra pregunta parecida"),q.x[3]);w.append(r)}const al=alinea(q);if(al)w.append(al);const lt=repasaT(q);if(lt)w.append(lt);bloques(w);d.append(w);marcaQ(q,d,1)});return d}
 const compDe=q=>q.t!=="P"?AREA[q.t]:CMP[q.s==="p_cyt"||q.cp?q.cp:q.s]||T[q.s].n;
 function correccion(ids,ans){const box=el("section"),L0=ids.map((id,i)=>[byId[id],ans[i]===null?undefined:ans[i],i]).filter(x=>x[0]),fal=L0.filter(([q,a])=>a!==undefined&&a!==q.a),bl=L0.filter(([q,a])=>a===undefined);
   box.append(el("h2",null,"Corrección completa"));const mY=L0.length>1&&L0.every(([q])=>q.y&&q.y===L0[0][0].y);if(mY)[L0,fal,bl].forEach(l=>l.sort((a,b)=>a[0].n-b[0].n));const lista=el("div"),opc=[["f","Falladas ("+fal.length+")",fal],["b","En blanco ("+bl.length+")",bl],["t","Todas ("+L0.length+")",L0]].filter(x=>x[2].length),ch=el("div","chips");let cur=opc[0][0];
@@ -2472,7 +2540,7 @@ function estVer(){mark("leer");S=null;clearInterval(timer);ttsStop();const q=byI
   const c=context(q);if(c){c.open=true;const e=q.c?extracto(q):null,pre=c.querySelector(".pre");if(e&&pre){const b=el("div","exc"),v=btn("Ver el texto completo","vermas",()=>{b.replaceWith(pre);v.remove();if(on)resalta(pre,q.kw.c)});b.append(...e.map(t=>rico("pre","… "+t+" …")));pre.replaceWith(b);b.after(v);c.querySelector("summary").textContent=ig?"La misma lectura: donde está la clave":"Donde está la clave"}else if(ig)c.querySelector("summary").textContent="La misma situación";Lf.append(c)}
   R.append(el("p","pre qtxt",q.q));const op=(o,i)=>{const si=o===q.a,d=el("div","op"+(si?" si":"")),z=el("div");z.append(el("span",null,o));if(si)z.prepend(el("small",null,"La respuesta"));else if(q.w&&q.w[o])z.append(el("small","pno",q.w[o]));d.append(el("strong",null,si?"✓":"ABC"[i]),z);return d},co=el("div","cor");co.append(op(q.a));R.append(co);
   if(on){if(c)c.querySelectorAll(".pre").forEach(z=>resalta(z,q.kw&&q.kw.c));resalta(R.querySelector(".qtxt"),q.kw&&q.kw.q);resalta(co.querySelector(".op.si span"),q.kw&&q.kw.a)}
-  const w=el("div","why");if(q.pa){const ol=el("ol","pasos");q.pa.forEach(z=>ol.append(el("li",null,z)));w.append(el("h3",null,"Paso a paso"),ol);if(q.at){const a=el("p","atajo");a.append(el("strong",null,"Camino corto: "),q.at);w.append(a)}}else if(q.x)w.append(el("h3",null,"Así se piensa"),pienso(q));else w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));if(q.x&&q.x[3]){const r=el("p","regla");r.append(el("strong",null,"Para otra pregunta parecida"),q.x[3]);w.append(r)}{const ot=el("div","cor");q.o.forEach((o,i)=>{if(o!==q.a)ot.append(op(o,i))});w.append(el("h3",null,"Las otras y por qué no"),ot);const lt=repasaT(q);if(lt)w.append(lt)}
+  const w=el("div","why");if(q.pa){const ol=el("ol","pasos");q.pa.forEach(z=>ol.append(el("li",null,z)));w.append(el("h3",null,"Paso a paso"),ol);if(q.at){const a=el("p","atajo");a.append(el("strong",null,"Camino corto: "),q.at);w.append(a)}}else if(q.x)w.append(el("h3",null,"Así se piensa"),pienso(q));else w.append(el("h3",null,"Por qué"),el("p",null,q.e||"Esta pregunta todavía no tiene explicación."));if(q.x&&q.x[3]){const r=el("p","regla");r.append(el("strong",null,"Para otra pregunta parecida"),q.x[3]);w.append(r)}{const ot=el("div","cor");q.o.forEach((o,i)=>{if(o!==q.a)ot.append(op(o,i))});w.append(el("h3",null,"Las otras y por qué no"),ot);const lt=repasaT(q);if(lt)w.append(lt);bloques(w)}
   const ac=el("div","pubf");ac.append(guardQ(q),acc("vol","Escuchar",()=>say("Pregunta. "+q.q+". La respuesta es: "+q.a+". "+(q.pa?q.pa.join(" "):q.x?"Qué te piden: "+q.x[0]+" La pista: "+q.x[1]+" Por qué gana: "+q.x[2]:q.e||""),"Pregunta explicada")));w.append(ac);R.append(w);
   const b=el("div","lbar"),a1=btn("Anterior",null,()=>{LE.i--;estVer()}),a2=btn(LE.i+1<n?"Siguiente":"Terminar","pri",()=>{if(LE.i+1<n){LE.i++;estVer()}else estFin()});a1.disabled=!LE.i;a1.dataset.k="ant";a2.dataset.k="sig";if(LE.key==="paso"+MODE&&LE.i+1===n)pasoOk("b");b.append(a1,a2);
   main.className="est "+(c?"qa twoc":"qa");main.replaceChildren(Lf,R,b);scrollTop()}
@@ -2568,7 +2636,7 @@ function gpL(){const w=el("div","gpl");GP.forEach(g=>{const d=el("details");d.ap
 /* mis notas */
 function notasL(){const w=el("div","notl"),pinta=()=>{const N=Object.entries(NT()).sort((a,b)=>b[1].d-a[1].d);if(!N.length)return w.replaceChildren(el("p","mut","Todavía no escribes ninguna. En el inicio, toca «Mi nota» debajo de una publicación."));w.replaceChildren(...N.map(([id,n])=>{const c=el("div","noti"),h=el("div","two"),q=btn("Borrar",null,()=>{if(q.dataset.s!=="1"){q.dataset.s="1";q.textContent="¿Borrar? Toca otra vez";return}const z=NT();delete z[id];L.set("nb_not",z);pinta()});h.append(btn("Abrir",null,()=>abreId(id)),q);const o=id[0]==="q"&&id[1]===":"?byId[id.slice(2)]:null;c.append(el("small",null,o?T[o.s].n+" · "+(o.y?yn(o.y)+", n.º "+o.n:"similar"):n.t),el("p",null,n.x),h);return c}))};pinta();return w}
 /* ---------- versión de la app: se revisa al abrir, al volver y cada media hora ---------- */
-const NBV=80;let REGI=null,ultV=0,vueV=0;
+const NBV=81;let REGI=null,ultV=0,vueV=0;
 const miraV=()=>{if(!REGI||Date.now()-ultV<6e4)return;ultV=Date.now();REGI.update().catch(()=>{})};
 function cambiaV(v){try{if(sessionStorage.nb_rv===String(v))return;const li=!S&&!CAPA&&!document.body.classList.contains("focus")&&!main.querySelector("textarea");if(li&&(performance.now()<15e3||document.hidden||Date.now()-vueV<6e3)){sessionStorage.nb_rv=String(v);sessionStorage.nb_nueva="1";location.reload();return}}catch(e){}
   if(document.querySelector(".nuevav"))return;const d=el("div","nuevav");d.setAttribute("role","status");d.append(el("span",null,"Hay una versión nueva de la app."),btn("Cambiar ahora",null,()=>location.reload()));document.body.append(d)}
@@ -3335,6 +3403,22 @@ function evG(){const z=notaE(),l=L.get(evK(),[]);if(!z)return null;const me=z.m|
 function vtr(f,k,a,sel){const h=document.documentElement;if(!document.startViewTransition||!movOn()||document.hidden||h.dataset.vt)return f();const N="foco";if(a)a.style.viewTransitionName=N;h.dataset.vt=k||"pag";let z=null;
   const t=document.startViewTransition(()=>{if(a)a.style.viewTransitionName="";f();z=sel&&main.querySelector(sel);if(z&&a)z.style.viewTransitionName=N}),no=()=>{},fin=()=>{if(z)z.style.viewTransitionName="";delete h.dataset.vt};t.ready.catch(no);t.updateCallbackDone.catch(no);t.finished.then(fin,fin)}
 const vtTema=(b,f)=>{const r=b.getBoundingClientRect(),h=document.documentElement;h.style.setProperty("--vx",r.left+r.width/2+"px");h.style.setProperty("--vy",r.top+r.height/2+"px");vtr(f,"tema")};
+/* ---------- el texto, separado para leerlo con calma: no cambia ninguna palabra ---------- */
+/* en negrita, solo lo que preguntan */
+function preg(q){const t=q.q,p=el("p","pre qtxt"),i=t.lastIndexOf("¿");if(t.length>130&&i>40&&/\?\s*$/.test(t)&&t.length-i>25&&!cruza(t,i,q.kw&&q.kw.q)){p.classList.add("qlar");p.append(t.slice(0,i),el("strong",null,t.slice(i)))}else{if(t.length>260)p.classList.add("qlar");p.append(t)}return p}
+function bloques(w){let b=null,m=null;[...w.children].forEach(n=>{if(n.tagName==="H3"){b=el("section","bl");n.before(b);b.append(n)}else if(n.matches(".regla,.spk"))b=null;else if(n.matches("details,.alin,.fte,.fteq")){if(!m){m=el("section","bl repa");n.before(m);m.append(el("h3",null,"Para repasar"))}m.append(n);b=null}else if(b)b.append(n)})}
+let PARR=null;
+const conParr=c=>{if(!PARR){PARR=new Set();Q.forEach(q=>{if(q.c&&/p[áa]rrafo/i.test(q.q+q.o.join(" ")))PARR.add(q.c)})}return PARR.has(c)};
+/* comienzos de párrafo tomados del cuadernillo oficial */
+const CORT=["Nació en el seno de una familia bu", "Cuando sobrevino la Revolución fra", "En 1791, Olympe decidió responder ", "Alineada ideológicamente con los g", "El fervor ha llevado a muchos a cr", "En primer lugar, existe una difere", "En segundo lugar, encontramos una ", "En tercer lugar, observamos una di", "En cuarto lugar, hay que considera", "Una consideración final es la equi", "Para que un mercado de servicios e", "Los documentos muestran que un gru", "Aunque el tráfico de influencias d", "Las revelaciones de JAMA son impor", "En 1965, Hickson reclutó a los inv", "Según apunta hoy un investigador d", "Si bien en nuestros tiempos la dis", "Lamentablemente, mucha de esta inv", "Según el Informe sobre el desarrol", "El mensaje central del informe es ", "El informe del Banco Mundial enfat", "Ante todo lo expuesto, ¿qué se deb", "Para ayudarlos a preparar la entre", "Julio: \"Dice 'El sueño de las jira", "Docente: \"¿Y qué opina el resto? ¿", "Patricia: \"Sí, porque tiene los oj", "Docente: \"Y en el título, ¿dónde e", "Malena: \"Creo que no está, profeso", "Docente: \"A ver, voy a leer lo que", "Durante la plenaria, tres estudian", "Lucía: \"Yo vi un video en el que e", "En verdad, tan pequeño era el otro", "Nada hacía sin llevarlo consigo. S", "Nada faltaba a los dos hermanos.", "Pero en las noches, sentados frent", "Durante el día, los dos hermanos s", "Montado encima de la cabeza del he", "Tanto subieron un día que, de repe", "Qué bonito era. En la distancia, t", "Alegres, los dos hermanos comenzar", "Casi estaban llegando a la primera", "Sin entender lo que sucedía, el he", "A través de la hendija que se abri", "En ese momento, el mundo, descubri", "Ante esto, uno se pregunta por las", "La respuesta es sencilla. En lugar", "Así pues, se nos presenta una visi", "¿De verdad se puede pensar que exc", "Ahora bien, no se trata tan solo d", "Para que ello ocurra, la educación", "En la educación básica, cada día m", "Desde nuestro quehacer, los docent", "En este sentido, es necesario prom", "Así, en lugar de asumir el papel d", "Ese mismo año, Arguedas sería invi", "Además, se implementaron los núcle", "De otro lado, el despliegue presup", "Estas medidas sembraron la esperan", "¿Qué ocasionaba que esta nueva ref", "Otro hecho que influyó en los resu", "Un tercer obstáculo fue la dificul", "A pesar de que existieron estos ob", "Nuestras decisiones más básicas co", "Si en las escuelas y en las univer", "Este aspecto de la educación requi", "Quizás es difícil imaginar que, en", "En 1901, en una época en la que no", "Ejemplos como estos demuestran que", "Desde el descubrimiento de las min", "Heredia no cuestiona que el litio,", "Asimismo, Heredia destacó la neces", "Lo cierto es que, \"aunque nadie se", "Después de visitar una reserva nat", "Hola, soy la tortuga taricaya. Mi ", "Si estás cerca de un río selvático", "Algunas veces me acerco a la orill", "Finalmente, quiero decirte algo mu", "Las investigaciones de Vicente, si", "Vicente, entonces, decidió emigrar", "Al llegar a la gran ciudad, su pri", "Al mes, Vicente consideró que esta", "Así, pronto contó con ingresos est", "En poco tiempo, Vicente Holgado ll", "Pese a todo esto, él se cansaría d", "Su novia, horrorizada, lo abandonó", "Algunas décadas más tarde, y ante ", "Hay autoridades educativas, sobre ", "Dentro de lo que perdimos, se encu", "Por otro lado, las salas de estudi", "Según expertos en educación y psic", "Pese a ello, es indudable que la e", "En este sentido, considero que, en", "Durante más de dos décadas, he sid", "Como parte del monitoreo de la act", "Comentario 2. Lo que hacen las ley", "Datos tomados del Conadis (2013) y", "En Perú, existe una ley que obliga", "María dice: \"'Aleta'\".", "La docente dice: \"'Aleta'. Muy bie", "Mateo dice: \"Con la 'eme'\".", "La docente dice: \"¿Con la 'eme'? ¿", "Mateo dice: \"Sí\".", "La docente señala 'M' en 'COPULM' ", "Mateo dice: \"¿Sí?\".", "La docente se dirige a María y le ", "La docente dice: \"¿Con la de 'papá", "Una estudiante señala la letra ini", "La docente dice: \"¿Sí?\".", "Varios estudiantes dicen: \"Sí\".", "La docente dice: \"¿Con la 'a', 'al"];
+const cruza=(l,k,kw)=>(kw||[]).some(f=>{let i=-1;while((i=l.indexOf(f,i+1))>=0)if(i<k&&i+f.length>k)return true;return false});
+function reales(l,kw){if(l.length<420)return[l];const ps=CORT.map(f=>l.indexOf(f)).filter(i=>i>1&&/[.?!…"”»)]\s$/.test(l.slice(i-2,i))&&!cruza(l,i,kw)).sort((a,b)=>a-b);if(!ps.length)return[l];return[0,...ps].map((a,i)=>l.slice(a,ps[i]===undefined?l.length:ps[i]).trimEnd())}
+function trozos(l,kw){if(l.length<420)return[l];const fr=l.replace(/([a-záéíóúñü0-9)%]{2}[.!?…]+["”»)]*) (?=[¿¡“"«(]*[A-ZÁÉÍÓÚÑ])/g,"$1 \u0001").split("\u0001"),out=[];let b="";
+  const suelto=()=>{const n=x=>b.split(x).length-1;return n("“")===n("”")&&n("«")===n("»")&&n("(")===n(")")&&n('"')%2===0&&n("**")%2===0&&!/\b(Sr|Sra|Srta|Dr|Dra|Ud|Uds|Prof|Lic|art|vol|ed|pp|etc)\.\s$/.test(b)};let pos=0;
+  fr.forEach(f=>{b+=f;pos+=f.length;if(b.length>=250&&l.length-pos>=130&&suelto()&&!cruza(l,pos,kw)){out.push(b.trimEnd());b=""}});if(b)out.push(b);return out}
+function texto(q){const c=q.c,kw=(q.kw&&q.kw.c)||[],ls=c.split("\n");if(ls.some(l=>(l.split("**").length-1)%2)||kw.some(f=>f.includes("\n")))return rico("pre",c);
+  const d=el("div","pre txt"),fijo=conParr(c);ls.filter(l=>l.trim()).flatMap(l=>{const r=reales(l,kw);return r.map(x=>[x,r.length>1])}).forEach(([l,real])=>{const ins=/^Le[ae] (la|las|el|los) siguientes? /.test(l)&&l.length<130,fue=/^\(?(Adaptado|Tomado|Extraído|Fuente)\b/.test(l),vi=/^\s*([•\-–]|\d{1,2}\.|[a-z]\))\s/.test(l),h=!vi&&l.match(/^([A-ZÁÉÍÓÚÑ][^:.¿?¡!“"«*]{0,26}):\s/),et=h&&!kw.some(f=>f.includes(h[1]+":")||h[1].includes(f))&&h[1].split(" ").length<4;
+    (vi||h||fijo||real?[l]:trozos(l,kw)).forEach(t=>{const p=rico(ins?"ins":fue?"fue":vi?"vi":et?"hab":"",t);if(et){const n=p.firstChild;if(n&&n.nodeType===3){const r=n.data.slice(h[1].length+1);n.replaceWith(el("strong",null,h[1]+":"),r)}}d.append(p)})});return d}
 /* ---------- entrada ---------- */
 const CODE="MAESTRO2027";
 /* ---------- portada con el código ---------- */
