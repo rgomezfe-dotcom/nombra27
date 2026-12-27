@@ -1298,6 +1298,22 @@ main.qa .qtxt.qlar strong{display:block;margin-top:.5rem}
 @keyframes cgr{to{transform:rotate(1turn)}}@keyframes cgf{from{transform:translateY(.25rem)}to{transform:translateY(-.4rem)}}@keyframes cgl{from{transform:scaleX(.04)}}
 @media(max-height:520px){.cgi{width:5rem;height:5rem}.cgi .d3{width:3.8rem;height:3.8rem}.carga{gap:.4rem}}
 </style>
+<style>
+body.focus:has(.una){--ca:40rem}
+body.focus:has(.una) main{padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}
+.port.una{display:flex;flex-direction:column;height:calc(100dvh - 4.05rem);min-height:26rem;padding:.8rem 0 .6rem}
+.port.una .pth{flex:1 1 0;min-height:11rem;margin:0;padding:1.25rem 1.2rem 0}
+.port.una .pth{display:flex;flex-direction:column}.port.una .pth>.mqe{position:relative;inset:auto;order:2;flex:1 1 0;min-height:0;margin:.2rem -1.2rem 2.4rem;border-radius:0}.port.una .pth>div:last-child{flex:none;max-width:none}.port.una .pth p:not(.lema){max-width:27rem;text-wrap:balance}
+.port.una>form,html:not([data-neon]) .port.una>form{flex:none;margin:-2.3rem .8rem .5rem;max-width:none}
+.port.una .ctya{flex:none;margin:0;min-height:2.6rem;background:none!important;border:0!important;box-shadow:none!important;color:var(--gi)!important;font-weight:700}
+.dz{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.dz button{display:flex;align-items:center;gap:.5rem;text-align:left;padding:.45rem .6rem .45rem .4rem;min-height:3.9rem;background:var(--bg);border:0;border-radius:.95rem;box-shadow:var(--sob);color:var(--ink)}
+.dz .d3{width:2.7rem;height:2.7rem}.dz strong{display:block;font-size:.95rem;line-height:1.2}.dz small{display:block;color:var(--mut);font-size:.8rem;line-height:1.25;margin-top:.1rem}
+.port.una .pie{flex:none;margin:.55rem 0 0;text-align:center;font-size:.8rem}
+.port.trae .cuad{margin-top:.4rem;grid-template-columns:1fr 1fr}.port.trae .ptl{margin:.6rem 0;grid-template-columns:1fr}.port.trae .cuad>div,.port.trae .ptl>div{background:var(--sua,var(--fon))!important;box-shadow:none!important}
+@media(max-height:600px){.port.una .pie{display:none}.port.una .pth{min-height:9rem}}
+@media(max-height:480px){.port.una .pth>.mqe,.port.una .pth p:not(.lema){display:none}.port.una .pth{flex:none;min-height:0;padding-bottom:3rem}.port.una{height:auto;min-height:0}}
+</style>
 </head>
 <body>
 <div id="top"><header class="band"><div><h1>Nombra27</h1></div></header></div>
@@ -2658,7 +2674,7 @@ function gpL(){const w=el("div","gpl");GP.forEach(g=>{const d=el("details");d.ap
 /* mis notas */
 function notasL(){const w=el("div","notl"),pinta=()=>{const N=Object.entries(NT()).sort((a,b)=>b[1].d-a[1].d);if(!N.length)return w.replaceChildren(el("p","mut","Todavía no escribes ninguna. En el inicio, toca «Mi nota» debajo de una publicación."));w.replaceChildren(...N.map(([id,n])=>{const c=el("div","noti"),h=el("div","two"),q=btn("Borrar",null,()=>{if(q.dataset.s!=="1"){q.dataset.s="1";q.textContent="¿Borrar? Toca otra vez";return}const z=NT();delete z[id];L.set("nb_not",z);pinta()});h.append(btn("Abrir",null,()=>abreId(id)),q);const o=id[0]==="q"&&id[1]===":"?byId[id.slice(2)]:null;c.append(el("small",null,o?T[o.s].n+" · "+(o.y?yn(o.y)+", n.º "+o.n:"similar"):n.t),el("p",null,n.x),h);return c}))};pinta();return w}
 /* ---------- versión de la app: se revisa al abrir, al volver y cada media hora ---------- */
-const NBV=82;let REGI=null,ultV=0,vueV=0;
+const NBV=83;let REGI=null,ultV=0,vueV=0;
 const miraV=()=>{if(!REGI||Date.now()-ultV<6e4)return;ultV=Date.now();REGI.update().catch(()=>{})};
 function cambiaV(v){try{if(sessionStorage.nb_rv===String(v))return;const li=!S&&!CAPA&&!document.body.classList.contains("focus")&&!main.querySelector("textarea");if(li&&(performance.now()<15e3||document.hidden||Date.now()-vueV<6e3)){sessionStorage.nb_rv=String(v);sessionStorage.nb_nueva="1";location.reload();return}}catch(e){}
   if(document.querySelector(".nuevav"))return;const d=el("div","nuevav");d.setAttribute("role","status");d.append(el("span",null,"Hay una versión nueva de la app."),btn("Cambiar ahora",null,()=>location.reload()));document.body.append(d)}
@@ -3325,7 +3341,7 @@ async function colFoto(b){if(!MAQ.vivo)return toast("La maqueta todavía no carg
 /* cuántas piezas había al empezar el día */
 const colDia=()=>{const k="nb_col0_"+MODE,z=L.get(k,null);if(!z||z[0]!==day())L.set(k,[day(),colT(colC()).v])};
 /* en la portada, el colegio terminado se arma solo mientras escribes tu código */
-function colPta(){const h=el("div","mq mqe"),n=[38,38,38,36,78,72];h.append(escalera(5,900));return colPon(h,()=>({m:"n",n,v:n,b:n,w:n.map(()=>0),dias:30,dias0:0,bandera:1,grua:-1,noche:isDark()?1:0,neon:neon()?1:0,dura:7.5,espera:.4,gira:1,arco:12,vivo:24000,caja:innerWidth>700?[-.06,1.0,-.98,.92]:[-1.02,1.02,-.82,.06],vista:{az:-34,el:27,fv:23,x:0,y:1,z:0}}),null,600)}
+function colPta(){const h=el("div","mq mqe"),n=[38,38,38,36,78,72];h.append(escalera(5,900));return colPon(h,()=>({m:"n",n,v:n,b:n,w:n.map(()=>0),dias:30,dias0:0,bandera:1,grua:-1,noche:isDark()?1:0,neon:neon()?1:0,dura:7.5,espera:.4,gira:1,arco:12,vivo:24000,caja:[-1,1,-.98,.95],vista:{az:-34,el:27,fv:23,x:0,y:1,z:0}}),null,600)}
 /* ---------- ficha de respuestas, como la de la prueba ---------- */
 const igY=()=>S.ids.every(i=>byId[i].y&&byId[i].y===byId[S.ids[0]].y),nQ=i=>S.papel||!igY()?S.papel?S.papel[S.ids[i]]||i+1:i+1:byId[S.ids[i]].n;
 function fichaB(cnt){const n=S.ids.length,co=n>45?3:n>16?2:1,l=S.ids.map((id,i)=>[nQ(i),i]).sort((a,b)=>a[0]-b[0]),al=Math.ceil(n/co),w=el("div","fic c"+co);
@@ -3430,15 +3446,18 @@ const CODE="MAESTRO2027";
 /* ---------- portada con el código ---------- */
 function enter(){
   if(sgInv===1){sgInv=2;return}if(L.get("nb_ok",null)===CODE){const d=/^#(duelo-|seg)/.test(location.hash);boot();if(!d)videoToca();return}
-  document.body.classList.add("focus");const of=QALL.filter(q=>q.y).length,w=el("div","port"),f=el("form"),i=el("input"),m=el("p","mut"),b=el("button","pri","Entrar");
+  document.body.classList.add("focus");const of=QALL.filter(q=>q.y).length,w=el("div","port"),f=el("form"),i=el("input"),m=el("p","mut"),b=el("button","pri","Empezar hoy");
   setTop(band("Nombra27","Nombramiento y Ascenso docente · Primaria"));
   i.id="code";i.placeholder="Escribe tu código";i.autocomplete="off";i.setAttribute("autocapitalize","characters");i.setAttribute("aria-label","Código de acceso");m.setAttribute("role","status");b.type="submit";f.append(i,b,m);
   f.onsubmit=e=>{e.preventDefault();if(i.value.trim().toUpperCase()===CODE){L.set("nb_ok",CODE);boot()}else m.textContent=i.value.trim()?"Ese código no es. Pídelo a quien te envió el enlace.":"Escribe el código que te dieron."};
   const c=el("div","cuad");[[of,"preguntas oficiales, con su explicación"],["2","exámenes similares, con casos nuevos"],[TEM.length,"lecciones cortas, con sus preguntas"],[TRU.M.length||"51","trucos para decidir rápido"]].forEach(([n,t],i)=>{const d=el("div");d.append(d3(["hoja","portapapeles","libro","bombilla"][i]),el("strong",null,String(n)),t);c.append(d)});
-  const g=el("div","ptl");[["brujula","Diagnóstico para saber por dónde empezar."],["calendario","Guía del concurso con las fechas y puntajes de la norma."],["repite","Repaso diario que te trae otra vez lo que fallas."],["trofeo","Medallas que se ganan estudiando."],["carpeta","Archivos en PDF para estudiar en papel."],["nube","Funciona sin internet: ábrela una vez con señal y queda guardada."]].forEach(([n,x])=>{const d=el("div");d.append(d3(n),el("span",null,x));g.append(d)});
+  const g=el("div","ptl");[["brujula","Un diagnóstico: sabes qué estudiar primero."],["calendario","Guía del concurso con las fechas y puntajes de la norma."],["repite","Lo que fallas vuelve hasta que lo domines."],["trofeo","Medallas y un colegio que levantas estudiando."],["carpeta","Exámenes en PDF para practicar en papel."],["nube","Estudia sin internet: ábrela una vez con señal."]].forEach(([n,x])=>{const d=el("div");d.append(d3(n),el("span",null,x));g.append(d)});
   const ins=el("details","card"),ol=el("ol");ins.append(el("summary",null,"Cómo instalarla en el celular"));["En Android, abre el enlace en Chrome, toca los tres puntos y elige «Agregar a la pantalla principal».","En iPhone, ábrelo en Safari, toca Compartir y elige «Agregar a inicio»."].forEach(x=>ol.append(el("li",null,x)));ins.append(ol);
   const ya=btn("Ya tengo mi cuenta","ctya",()=>{const g=w.querySelector(".ctf");if(g){g.replaceWith(f);ya.textContent="Ya tengo mi cuenta";i.focus()}else{const n=ctForm("entra");f.replaceWith(n);ya.textContent="Entrar con el código";n.querySelector("input").focus()}});
-  const he=el("section","pth"),ht=el("div"),jg=btn(null,"sgban ptj",()=>sg60({inv:1,fin:()=>{}})),jt=el("span");ht.append(el("p","lema","Ya sabes enseñar. Aprende a ganar el examen."),el("p",null,"Practica con las pruebas del Minedu y entiende por qué gana cada respuesta."));he.append(cubos(4,1),colPta(),ht);jt.append(el("strong",null,"60 segundos"),el("small",null,"Pruébalo sin código: un caso, dos respuestas."),el("i",null,"Jugar"));jg.append(cubos(4,1),jt,d3("reloj","flo3"));w.append(he,f,ya,c,jg,el("h2",null,"También trae"),g,ins,btn("Ver el video completo","ctya",()=>video(true)),el("p","mut","Hecha para docentes. No es una app del Minedu. Las preguntas oficiales son de sus cuadernillos publicados; las explicaciones, los trucos y los exámenes similares son nuestros. Tu avance se guarda en tu celular y, si creas tu cuenta, lo tienes en cualquier equipo."));main.replaceChildren(w);videoToca()}
+  const he=el("section","pth"),ht=el("div");ht.append(el("p","lema","Tu "+(MODE==="a"?"ascenso":"nombramiento")+" empieza hoy."),el("p",null,"Diez preguntas al día. Hoy fallas, mañana entiendes, y al examen llegas sabiendo decidir."));he.append(cubos(4,1),colPta(),ht);w.classList.add("una");
+  const mas=()=>{const o=capa("hojab","Qué trae Nombra27"),h=el("div","hojac"),x=btn(null,"cerr",()=>sal()),hd=el("div","row");x.append(icon("close"));x.setAttribute("aria-label","Cerrar");hd.append(el("h2",null,"Lo que te llevas"),x);const p=el("div","port trae");p.append(c,g,ins,btn("Ver el video completo","ctya",()=>sal(()=>video(true))),el("p","mut","Hecha para docentes. No es una app del Minedu. Las preguntas oficiales son de sus cuadernillos publicados; las explicaciones, los trucos y los exámenes similares son nuestros. Tu avance se guarda en tu celular y, si creas tu cuenta, lo tienes en cualquier equipo."));h.append(hd,p);o.append(h);o.onclick=e=>{if(e.target===o)sal()};x.focus({preventScroll:true})};
+  const dz=el("div","dz"),bz=(n,t,z,fn)=>{const b=btn(null,"",fn),q=el("span");q.append(el("strong",null,t),el("small",null,z));b.append(d3(n),q);return b};dz.append(bz("reloj","Pruébala","Reto de 60 segundos",()=>sg60({inv:1,fin:()=>{}})),bz("libro","Qué trae","Mírala por dentro",mas));
+  w.append(he,f,ya,dz,el("p","mut pie","Hecha para docentes. No es una app del Minedu."));main.replaceChildren(w);videoToca()}
 document.documentElement.dataset.size=L.get("nb_size","m");applyTheme();document.body.dataset.sec="hoy";document.body.dataset.mode=MODE;
 sgInvita();
 const pT=fetch("trucos.json?h=85d4090f17").then(r=>r.ok?r.json():null).then(t=>{if(t)TRU=t}).catch(()=>{});
